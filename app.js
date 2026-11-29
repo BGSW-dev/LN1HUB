@@ -1,4 +1,3 @@
-
 const NEWS_DATA = [
   { id: 1, title: 'Preview #3!', date: '28.10.2024', tag: 'Обновления', desc: '' },
   
@@ -1116,7 +1115,7 @@ function applyLanguage(lang) {
 (function () {
   const SB_URL = 'https://fcrpmlvjdcjbpbxzfuog.supabase.co';
   const SB_KEY = 'sb_publishable_Yjj7ZNCtuR59rPcEqx3uqQ_yN01LwDC'; 
-  const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js';
+  const LIB = 'supabase.min.js';
   const L = {
     ru: { login: 'Войти', logout: 'Выйти', profile: 'Мой профиль' },
     en: { login: 'Log in', logout: 'Log out', profile: 'My profile' },
