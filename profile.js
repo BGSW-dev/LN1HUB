@@ -1,4 +1,3 @@
-
 (function () {
   const root = document.getElementById('pf-root');
   if (!root) return;
@@ -149,6 +148,7 @@
 
   async function init() {
     sb = await (window.LNAuth ? window.LNAuth.ready : Promise.resolve(null));
+    if (sb && uid === undefined) { const g = await sb.auth.getSession(); uid = g.data.session ? g.data.session.user.id : null; }
     if (!sb) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'supabase')); return; }
     const { data } = await sb.auth.getSession(); me = data.session;
     if (me) { await window.LNAuth.reloadProfile(); own = window.LNAuth.profile(); if (!own) { const r = await sb.from('profiles').select('*').eq('id', me.user.id).maybeSingle(); own = r.data; } }
@@ -162,7 +162,7 @@
     if (!shown) { root.replaceChildren(el('p', 'pf-empty', tr('notFound'))); return; }
     render();
   }
-  window.LNAuth && window.LNAuth.onChange(() => { if (!document.querySelector('.pf-edit')) location.reload(); });
+  let uid; window.LNAuth && window.LNAuth.onChange(() => { const c = window.LNAuth.session(); const id = c ? c.user.id : null; if (uid === undefined) { uid = id; return; } if (id !== uid) location.reload(); });
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(() => (shown ? render() : (!me && loginView())), 80); });
   init();
 })();
