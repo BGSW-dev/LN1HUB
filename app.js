@@ -1180,7 +1180,7 @@ function applyLanguage(lang) {
   ready.then(async () => {
     if (!sb) { render(); return; }
     const { data } = await sb.auth.getSession(); session = data.session; await loadProfile(); render(); listeners.forEach((f) => f());
-    sb.auth.onAuthStateChange(async (ev, s) => { session = s; await loadProfile(); render(); listeners.forEach((f) => f()); });
+    sb.auth.onAuthStateChange((ev, s) => { session = s; setTimeout(async () => { await loadProfile(); render(); listeners.forEach((f) => f()); }, 0); });
   });
 
   window.LNAuth = {
