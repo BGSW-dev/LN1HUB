@@ -1177,9 +1177,10 @@ function applyLanguage(lang) {
   document.addEventListener('click', () => slot && slot.classList.remove('open'));
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(render, 60); });
 
+  render();
   ready.then(async () => {
     if (!sb) { render(); return; }
-    const { data } = await sb.auth.getSession(); session = data.session; await loadProfile(); render(); listeners.forEach((f) => f());
+    try { const g = await sb.auth.getSession(); session = g.data.session; } catch (e) { session = null; } await loadProfile(); render(); listeners.forEach((f) => f());
     sb.auth.onAuthStateChange((ev, s) => { session = s; setTimeout(async () => { await loadProfile(); render(); listeners.forEach((f) => f()); }, 0); });
   });
 
