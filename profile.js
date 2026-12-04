@@ -147,11 +147,17 @@
   }
 
   async function init() {
+    const fail = (m) => root.replaceChildren(el('p', 'pf-empty', tr('err') + m));
+    const timer = setTimeout(() => { if (!shown && !document.querySelector('.pf-layout') && !document.querySelector('.pf-empty')) fail('timeout'); }, 8000);
+    try { await init2(); } catch (e) { fail(e && e.message ? e.message : String(e)); }
+    clearTimeout(timer);
+  }
+  async function init2() {
     sb = await (window.LNAuth ? window.LNAuth.ready : Promise.resolve(null));
     if (sb && uid === undefined) { const g = await sb.auth.getSession(); uid = g.data.session ? g.data.session.user.id : null; }
     if (!sb) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'supabase')); return; }
     const { data } = await sb.auth.getSession(); me = data.session;
-    if (me) { await window.LNAuth.reloadProfile(); own = window.LNAuth.profile(); if (!own) { const r = await sb.from('profiles').select('*').eq('id', me.user.id).maybeSingle(); own = r.data; } }
+    if (me) { await window.LNAuth.reloadProfile(); own = window.LNAuth.profile(); if (!own) { const r = await sb.from('profiles').select('*').eq('id', me.user.id).maybeSingle(); own = r.data; if (r.error) { root.replaceChildren(el('p', 'pf-empty', tr('err') + r.error.message)); return; } } }
     const u = new URLSearchParams(location.search).get('u');
     if (u) {
       const r = await sb.from('profiles').select('*').eq('username', u).maybeSingle();
