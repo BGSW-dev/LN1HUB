@@ -1130,7 +1130,7 @@ function applyLanguage(lang) {
   try { if (/[?&]error/.test(location.search)) history.replaceState(null, '', location.pathname); } catch (e) {}
   const ready = new Promise((resolve) => {
     const go = () => {
-      try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true } }); } catch (e) { sb = null; }
+      try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, lock: async (n, t, fn) => await fn() } }); } catch (e) { sb = null; }
       resolve(sb);
     };
     if (window.supabase) return go();
