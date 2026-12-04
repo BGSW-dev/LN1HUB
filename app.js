@@ -1114,8 +1114,9 @@ function applyLanguage(lang) {
 
 (function () {
   const SB_URL = 'https://fcrpmlvjdcjbpbxzfuog.supabase.co';
-  const SB_KEY = 'sb_publishable_Yjj7ZNCtuR59rPcEqx3uqQ_yN01LwDC'; 
+  const SB_KEY = 'sb_publishable_Yjj7ZNCtuR59rPcEqx3uqQ_yN01LwDC';
   const LIB = 'supabase.min.js';
+  const CACHE_KEY = 'ln_auth_cache_v1';
   const L = {
     ru: { login: 'Войти', logout: 'Выйти', profile: 'Мой профиль' },
     en: { login: 'Log in', logout: 'Log out', profile: 'My profile' },
@@ -1127,30 +1128,82 @@ function applyLanguage(lang) {
   const listeners = [];
   const DISCORD = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>';
 
+  // ---------- helpers: timeout / cache / stored session ----------
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+
+  function readCache() {
+    try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)); return (c && c.uid) ? c : null; } catch (e) { return null; }
+  }
+  function writeCache(s, p) {
+    try {
+      const meta = (s && s.user && s.user.user_metadata) || {};
+      const name = (p && (p.display_name || p.username)) || meta.full_name || meta.name || 'user';
+      const avatar = (p && p.avatar_url) || meta.avatar_url || null;
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ uid: s.user.id, name: String(name), avatar: avatar || null, ts: Date.now() }));
+    } catch (e) {}
+  }
+  function clearCache() { try { localStorage.removeItem(CACHE_KEY); } catch (e) {} }
+
+  // Сессия, которую supabase-js сам хранит в localStorage (fallback, если refresh-токен не сработал)
+  function readStoredSession() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !/^sb-.*-auth-token$/.test(k)) continue;
+        const raw = JSON.parse(localStorage.getItem(k));
+        const s = raw && (raw.currentSession || raw);
+        if (s && s.user && s.user.id) return { user: { id: s.user.id, user_metadata: s.user.user_metadata || {} } };
+      }
+    } catch (e) {}
+    return null;
+  }
+  // Псевдо-сессия из кэша — чтобы сразу показать ник/аватар
+  function cacheSession() {
+    const c = readCache();
+    if (!c) return null;
+    return { user: { id: c.uid, user_metadata: { full_name: c.name, avatar_url: c.avatar } }, __cached: true };
+  }
+
   try { if (/[?&]error/.test(location.search)) history.replaceState(null, '', location.pathname); } catch (e) {}
+
   const ready = new Promise((resolve) => {
     const go = () => {
-      try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, lock: async (n, t, fn) => await fn() } }); } catch (e) { sb = null; }
+      try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true, lock: async (n, t, fn) => await fn() } }); } catch (e) { sb = null; }
       resolve(sb);
     };
     if (window.supabase) return go();
     const s = document.createElement('script'); s.src = LIB; s.onload = go; s.onerror = () => resolve(null); document.head.append(s);
   });
 
+  let profileToken = 0;
   async function loadProfile() {
+    const my = ++profileToken;
     profile = null;
     if (!sb || !session) return;
-    const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
-    profile = data || null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const { data } = await withTimeout(sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle(), 8000);
+        if (my !== profileToken) return;
+        profile = data || null;
+        writeCache(session, profile);
+        return;
+      } catch (e) {
+        if (my !== profileToken) return;
+        if (attempt < 2) await new Promise((r) => setTimeout(r, 800));
+      }
+    }
   }
 
   async function login() {
     if (!sb) return;
     await sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.origin + location.pathname } });
   }
-  async function logout() { if (sb) await sb.auth.signOut(); session = null; profile = null; render(); listeners.forEach((f) => f()); }
+  async function logout() {
+    clearCache();
+    if (sb) { try { await withTimeout(sb.auth.signOut(), 5000); } catch (e) {} }
+    session = null; profile = null; render(); listeners.forEach((f) => f());
+  }
 
-  
   let slot = null;
   function render() {
     const host = document.querySelector('.nav-controls'); if (!host) return;
@@ -1162,10 +1215,10 @@ function applyLanguage(lang) {
     }
     const meta = session.user.user_metadata || {};
     const name = (profile && (profile.display_name || profile.username)) || meta.full_name || meta.name || 'user';
-    const av = (profile && profile.avatar_url) || meta.avatar_url;
+    const av = (profile && profile.avatar_url) || meta.avatar_url || (readCache() || {}).avatar;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'auth-user'; b.setAttribute('aria-haspopup', 'true');
     const img = document.createElement('span'); img.className = 'auth-ava';
-    if (av && /^https:\/\//.test(av)) { const i = document.createElement('img'); i.src = av; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => i.remove(); img.append(i); } else img.textContent = name.charAt(0).toUpperCase();
+    if (av && /^https:\/\//.test(av)) { const i = document.createElement('img'); i.src = av; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => i.remove(); img.append(i); } else img.textContent = String(name).charAt(0).toUpperCase();
     const nm = document.createElement('span'); nm.className = 'auth-name'; nm.textContent = name;
     b.append(img, nm);
     const menu = document.createElement('div'); menu.className = 'auth-menu';
@@ -1177,11 +1230,29 @@ function applyLanguage(lang) {
   document.addEventListener('click', () => slot && slot.classList.remove('open'));
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(render, 60); });
 
+  // 1) Мгновенный рендер: если есть кэш — показываем ник/аватар до любых сетевых запросов
+  session = cacheSession();
   render();
+
   ready.then(async () => {
-    if (!sb) { render(); return; }
-    try { const g = await sb.auth.getSession(); session = g.data.session; } catch (e) { session = null; } await loadProfile(); render(); listeners.forEach((f) => f());
-    sb.auth.onAuthStateChange((ev, s) => { session = s; setTimeout(async () => { await loadProfile(); render(); listeners.forEach((f) => f()); }, 0); });
+    if (!sb) { session = null; render(); return; }
+    // 2) Получаем реальную сессию: таймаут 8 сек, fallback на локальную копию
+    try {
+      const g = await withTimeout(sb.auth.getSession(), 8000);
+      session = g.data.session;
+    } catch (e) {
+      session = readStoredSession();
+    }
+    // 3) Рисуем то, что уже знаем (метаданные Discord), профиль грузим в фоне
+    render(); listeners.forEach((f) => f());
+    if (session) loadProfile().then(() => { render(); listeners.forEach((f) => f()); });
+    sb.auth.onAuthStateChange((ev, s) => {
+      if (ev === 'INITIAL_SESSION') return; // уже обработали через getSession
+      if (ev === 'SIGNED_OUT') { clearCache(); session = null; profile = null; render(); listeners.forEach((f) => f()); return; }
+      session = s;
+      if (s) { writeCache(s, null); loadProfile().then(() => { render(); listeners.forEach((f) => f()); }); }
+      else { clearCache(); render(); listeners.forEach((f) => f()); }
+    });
   });
 
   window.LNAuth = {

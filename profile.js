@@ -152,15 +152,34 @@
     try { await init2(); } catch (e) { fail(e && e.message ? e.message : String(e)); }
     clearTimeout(timer);
   }
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+  function readAuthCache() {
+    try { const c = JSON.parse(localStorage.getItem('ln_auth_cache_v1')); return (c && c.uid) ? c : null; } catch (e) { return null; }
+  }
   async function init2() {
     sb = await (window.LNAuth ? window.LNAuth.ready : Promise.resolve(null));
-    if (sb && uid === undefined) { const g = await sb.auth.getSession(); uid = g.data.session ? g.data.session.user.id : null; }
     if (!sb) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'supabase')); return; }
-    const { data } = await sb.auth.getSession(); me = data.session;
-    if (me) { await window.LNAuth.reloadProfile(); own = window.LNAuth.profile(); if (!own) { const r = await sb.from('profiles').select('*').eq('id', me.user.id).maybeSingle(); own = r.data; if (r.error) { root.replaceChildren(el('p', 'pf-empty', tr('err') + r.error.message)); return; } } }
     const u = new URLSearchParams(location.search).get('u');
+    me = window.LNAuth.session();
+    if (!u && me) {
+      // Мгновенный рендер из кэша, пока грузимся
+      const c = readAuthCache();
+      if (c && c.uid === me.user.id) { shown = { id: c.uid, display_name: c.name, username: '', avatar_url: c.avatar || null }; render(); }
+      await window.LNAuth.reloadProfile();
+      me = window.LNAuth.session(); own = window.LNAuth.profile();
+      if (!own && me) {
+        try { const r = await withTimeout(sb.from('profiles').select('*').eq('id', me.user.id).maybeSingle(), 8000); own = r.data; }
+        catch (e) { own = null; }
+      }
+      if (own) { shown = own; render(); return; }
+      if (shown) { render(); return; } // остались на кэшированной версии, если сеть сбоит
+      root.replaceChildren(el('p', 'pf-empty', tr('err') + 'profile'));
+      return;
+    }
     if (u) {
-      const r = await sb.from('profiles').select('*').eq('username', u).maybeSingle();
+      let r;
+      try { r = await withTimeout(sb.from('profiles').select('*').eq('username', u).maybeSingle(), 8000); }
+      catch (e) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'timeout')); return; }
       shown = r.data;
       if (!shown) { root.replaceChildren(el('p', 'pf-empty', tr('notFound'))); return; }
     } else if (me) shown = own;
