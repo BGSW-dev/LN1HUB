@@ -162,11 +162,12 @@
     const u = new URLSearchParams(location.search).get('u');
     me = window.LNAuth.session();
     if (!u && me) {
-      // Мгновенный рендер из кэша, пока грузимся
-      const c = readAuthCache();
-      if (c && c.uid === me.user.id) { shown = { id: c.uid, display_name: c.name, username: '', avatar_url: c.avatar || null }; render(); }
+      // Мгновенный полный рендер из кэша (вся строка профиля), потом фоновое обновление
+      const cachedRow = window.LNAuth.profileCache ? window.LNAuth.profileCache() : null;
+      if (cachedRow && cachedRow.id === me.user.id) { own = cachedRow; shown = cachedRow; render(); }
+      else { const c = readAuthCache(); if (c && c.uid === me.user.id) { shown = { id: c.uid, display_name: c.name, username: '', avatar_url: c.avatar || null }; render(); } }
       await window.LNAuth.reloadProfile();
-      me = window.LNAuth.session(); own = window.LNAuth.profile();
+      me = window.LNAuth.session(); own = window.LNAuth.profile() || (window.LNAuth.profileCache ? window.LNAuth.profileCache() : null);
       if (!own && me) {
         try { const r = await withTimeout(sb.from('profiles').select('*').eq('id', me.user.id).maybeSingle(), 8000); own = r.data; }
         catch (e) { own = null; }

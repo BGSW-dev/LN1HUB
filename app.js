@@ -1139,8 +1139,13 @@ function applyLanguage(lang) {
       const meta = (s && s.user && s.user.user_metadata) || {};
       const name = (p && (p.display_name || p.username)) || meta.full_name || meta.name || 'user';
       const avatar = (p && p.avatar_url) || meta.avatar_url || null;
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ uid: s.user.id, name: String(name), avatar: avatar || null, ts: Date.now() }));
+      const row = (p && typeof p === 'object' && p.id) ? p : ((readCache() || {}).row) || null;
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ uid: s.user.id, name: String(name), avatar: avatar || null, ts: Date.now(), row }));
     } catch (e) {}
+  }
+  function profileCache() {
+    const c = readCache();
+    return (c && c.row && c.uid && c.row.id === c.uid) ? c.row : null;
   }
   function clearCache() { try { localStorage.removeItem(CACHE_KEY); } catch (e) {} }
 
@@ -1180,16 +1185,16 @@ function applyLanguage(lang) {
     const my = ++profileToken;
     profile = null;
     if (!sb || !session) return;
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const { data } = await withTimeout(sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle(), 8000);
+        const { data } = await withTimeout(sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle(), 15000);
         if (my !== profileToken) return;
         profile = data || null;
         writeCache(session, profile);
         return;
       } catch (e) {
         if (my !== profileToken) return;
-        if (attempt < 2) await new Promise((r) => setTimeout(r, 800));
+        if (attempt < 3) await new Promise((r) => setTimeout(r, attempt === 1 ? 1000 : 3000));
       }
     }
   }
@@ -1259,6 +1264,7 @@ function applyLanguage(lang) {
     ready, login, logout, render,
     sb: () => sb, session: () => session, profile: () => profile,
     reloadProfile: async () => { await loadProfile(); render(); },
+    profileCache,
     onChange: (f) => listeners.push(f),
   };
 })();
