@@ -157,6 +157,11 @@
     try { const c = JSON.parse(localStorage.getItem('ln_auth_cache_v1')); return (c && c.uid) ? c : null; } catch (e) { return null; }
   }
   async function init2() {
+    if (!new URLSearchParams(location.search).get('u') && window.LNAuth) {
+      const s0 = window.LNAuth.session();
+      const r0 = window.LNAuth.profileCache && window.LNAuth.profileCache();
+      if (s0 && r0 && r0.id === s0.user.id) { me = s0; own = r0; shown = r0; render(); }
+    }
     sb = await (window.LNAuth ? window.LNAuth.ready : Promise.resolve(null));
     if (!sb) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'supabase')); return; }
     const u = new URLSearchParams(location.search).get('u');
