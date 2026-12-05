@@ -635,7 +635,7 @@ function applyLanguage(lang) {
 
         let avatarHtml = '';
         if (p.avatar && p.avatar.trim() !== '') {
-          avatarHtml = `<img src="${esc(p.avatar)}" alt="" onerror="this.style.display='none'">`;
+          avatarHtml = `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
         } else {
           avatarHtml = `<svg style="width:24px;height:24px;fill:var(--muted);flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>`;
         }
@@ -682,7 +682,7 @@ function applyLanguage(lang) {
 
         let avatarHtml = '';
         if (p.avatar && p.avatar.trim() !== '') {
-          avatarHtml = `<img src="${esc(p.avatar)}" alt="" onerror="this.style.display='none'">`;
+          avatarHtml = `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
         } else {
           avatarHtml = `<svg style="width:24px;height:24px;fill:var(--muted);" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>`;
         }
@@ -785,7 +785,7 @@ function applyLanguage(lang) {
       const crown = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5l4.5 5L12 3l5.5 7L22 5l-2 14H4L2 5z"/></svg>';
 
       const avatar = (p) => p.avatar && /^https?:\/\//i.test(p.avatar)
-        ? `<span class="avatar"><img src="${esc(p.avatar)}" alt="" onerror="this.remove()"></span>`
+        ? `<span class="avatar"><img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>`
         : `<span class="avatar">${esc(String(p.name || '?').trim().charAt(0).toUpperCase())}</span>`;
       const links = (p) => p.links ? `<p class="player-links">${Object.entries(p.links)
         .filter(([, v]) => /^https?:\/\//i.test(v))
