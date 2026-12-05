@@ -1,8 +1,14 @@
 const NEWS_DATA = [
   { id: 1, title: 'Preview #3!', date: '28.10.2024', tag: 'Обновления', desc: '' },
+  
+  
+  
 ];
 
+
+
 const TAG_NAMES_EN = { 'Обновления': 'Updates', 'Турниры': 'Tournaments', 'Гайды': 'Guides', 'Сообщество': 'Community' };
+
 
 const TRANSLATIONS = {
   ru: {
@@ -11,7 +17,7 @@ const TRANSLATIONS = {
     nav_lb_desc: "Места и очки игроков", nav_kb_desc: "Термины, гайды, файлы", nav_hall_desc: "Игроки и история", nav_extra_desc: "Новости и анонсы",
     search_ph: "Поиск по сайту", back: "На главную",
     footer_tg: "ТГК", footer_discord: "Дискорд",
-
+    
     home_card_lb: "Лучшие результаты сообщества",
     home_card_kb: "Термины, гайды и полезные файлы",
     home_card_hall: "Великие игроки и исторические события",
@@ -23,7 +29,7 @@ const TRANSLATIONS = {
     dash_news_link: "Все новости →",
     news_title: "Новый рекорд в Little Nightmares!",
     news_desc: "Ghhhosto устанавливает новый рекорд в категории Any% — 32:35!",
-
+    
     discord_title: "Присоединяйся к нашему Discord!",
     discord_desc: "Общайся, следи за новостями и участвуй в жизни сообщества.",
     discord_btn: "Перейти →",
@@ -39,11 +45,11 @@ const TRANSLATIONS = {
     kb_terms_title: "Термины", kb_terms_sub: "Основные термины из мира Little Nightmares и спидран-сцены.", kb_terms_total: "Всего терминов:",
     kb_guides_title: "Гайды", kb_guides_sub: "Подробные руководства по прохождению и техникам.",
     kb_files_title: "Файлы", kb_files_sub: "Полезные файлы для спидраннеров.",
-
+    
     lb_title: "Лидерборд", lb_sub: "Очки по категориям: Any%, Any% Restricted, DLC и все IL (включая DLC).",
     lb_tab_ru: "Русскоязычная", lb_tab_world: "Мировая",
     th_rank: "#", th_player: "Игрок", th_total: "Сумма очков",
-
+    
     stat_title: "Статистика",
     stat_updated: "Обновлено:",
     stat_total_players: "Всего игроков",
@@ -52,10 +58,10 @@ const TRANSLATIONS = {
     hall_title: "Зал славы", hall_sub: "Известные игроки и исторические события комьюнити.",
     hall_players: "Игроки", hall_history: "История",
     hall_players_sub: "Те, кто оставил свой след в истории спидранов.", hall_history_sub: "Важные моменты в истории сообщества.", hall_empty: "Пока пусто",
-
+    
     extra_title: "Дополнительно", extra_sub: "Новости, анонсы и разные интересные материалы.",
     extra_ph: "Раздел в разработке. Здесь появятся шаблоны для новостей, статей и необычных видео.",
-
+    
     btn_info: "Доп. информация",
     modal_title: "Дополнительная информация",
     modal_p1: "Сайт разрабатывается одним человеком. Если вы нашли ошибку пишите в @GhhhostoBot в телеграмм, либо мне в дискорд - baki_drovosek.",
@@ -67,6 +73,7 @@ const TRANSLATIONS = {
     download: "Скачать",
     data_not_loaded: "Данные не загружены. Запустите update_lb.py",
 
+    
     sg_title: "Генератор Сплитов",
     sg_sub: "Собери свой идеальный лэйаут для LiveSplit в один клик.",
     sg_category: "1. Выбери категорию",
@@ -85,7 +92,7 @@ const TRANSLATIONS = {
     nav_lb_desc: "Ranks and player points", nav_kb_desc: "Terms, guides, files", nav_hall_desc: "Players and history", nav_extra_desc: "News and announcements",
     search_ph: "Search the site", back: "Home",
     footer_tg: "TG", footer_discord: "Discord",
-
+    
     home_card_lb: "Best community results",
     home_card_kb: "Terms, guides and useful files",
     home_card_hall: "Great players and historical events",
@@ -97,7 +104,7 @@ const TRANSLATIONS = {
     dash_news_link: "All news →",
     news_title: "New record in Little Nightmares!",
     news_desc: "Ghhhosto sets a new record in Any% — 32:35!",
-
+    
     discord_title: "Join our Discord!",
     discord_desc: "Chat, follow the news and participate in community life.",
     discord_btn: "Join →",
@@ -113,11 +120,11 @@ const TRANSLATIONS = {
     kb_terms_title: "Terms", kb_terms_sub: "Key terms from the world of Little Nightmares and the speedrun scene.", kb_terms_total: "Total terms:",
     kb_guides_title: "Guides", kb_guides_sub: "Detailed guides to the game and techniques.",
     kb_files_title: "Files", kb_files_sub: "Useful files for speedrunners.",
-
+    
     lb_title: "Leaderboard", lb_sub: "Points by category: Any%, Any% Restricted, DLC and all ILs (including DLC).",
     lb_tab_ru: "Russian", lb_tab_world: "World",
     th_rank: "#", th_player: "Player", th_total: "Total",
-
+    
     stat_title: "Statistics",
     stat_updated: "Updated:",
     stat_total_players: "Total players",
@@ -126,10 +133,10 @@ const TRANSLATIONS = {
     hall_title: "Hall of Fame", hall_sub: "Famous players and historical community events.",
     hall_players: "Players", hall_history: "History",
     hall_players_sub: "Those who left their mark on speedrunning history.", hall_history_sub: "Key moments in the community history.", hall_empty: "Nothing here yet",
-
+    
     extra_title: "Extras", extra_sub: "News, announcements and various interesting materials.",
     extra_ph: "Section in development. Templates for news, articles and unusual videos will appear here.",
-
+    
     btn_info: "More info",
     modal_title: "Additional Information",
     modal_p1: "The site is developed by one person. If you found a bug, write to @GhhhostoBot in Telegram, or to me on Discord - baki_drovosek.",
@@ -141,6 +148,7 @@ const TRANSLATIONS = {
     download: "Download",
     data_not_loaded: "Data not loaded. Run update_lb.py",
 
+    
     sg_title: "Split Generator",
     sg_sub: "Build your perfect LiveSplit layout in one click.",
     sg_category: "1. Select Category",
@@ -163,17 +171,17 @@ function t(key) {
 function applyLanguage(lang) {
   localStorage.setItem('siteLang', lang);
   document.documentElement.lang = lang;
-
+  
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     if (TRANSLATIONS[lang][key]) el.textContent = TRANSLATIONS[lang][key];
   });
-
+  
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     const key = el.dataset.i18nHtml;
     if (TRANSLATIONS[lang][key]) el.innerHTML = TRANSLATIONS[lang][key];
   });
-
+  
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.dataset.i18nPh;
     if (TRANSLATIONS[lang][key]) el.placeholder = TRANSLATIONS[lang][key];
@@ -190,7 +198,7 @@ function applyLanguage(lang) {
 
   const ruTabs = document.querySelectorAll('[data-lb="ru"]');
   const worldTabs = document.querySelectorAll('[data-lb="world"]');
-
+  
   if (lang === 'en') {
     ruTabs.forEach(tab => tab.style.display = 'none');
     const activeRu = document.querySelector('[data-lb="ru"].active');
@@ -376,7 +384,7 @@ function applyLanguage(lang) {
       const track = document.getElementById('terms-track');
       if (!chips || !track) return;
       const lang = localStorage.getItem('siteLang') || 'ru';
-
+      
       chips.innerHTML = '';
       track.innerHTML = '';
       const totalEl = document.getElementById('terms-total');
@@ -390,7 +398,7 @@ function applyLanguage(lang) {
 
         const slide = document.createElement('div');
         slide.className = 'slide'; slide.id = item.slug;
-
+        
         const body = getLangVal(item.body, lang) || [];
         const items = item.items || [];
 
@@ -608,7 +616,7 @@ function applyLanguage(lang) {
 
       if (playersCountEl) playersCountEl.textContent = rows.length;
       if (recordEl && rows.length > 0) {
-        recordEl.textContent = fmt(rows[0].points);
+        recordEl.textContent = fmt(rows[0].points); 
       }
       if (dateEl) {
         const now = new Date();
@@ -631,7 +639,7 @@ function applyLanguage(lang) {
         } else {
           avatarHtml = `<svg style="width:24px;height:24px;fill:var(--muted);flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>`;
         }
-
+        
         return `
           <tr>
             <td class="rank ${rankClass}">${i + 1}</td>
@@ -691,7 +699,7 @@ function applyLanguage(lang) {
     function renderDashboardLatestNews() {
       const container = document.getElementById('dash-latest-news-content');
       if (!container || NEWS_DATA.length === 0) return;
-
+      
       const news = NEWS_DATA[0];
       container.innerHTML = `
         <div class="news-img"></div>
@@ -707,12 +715,12 @@ function applyLanguage(lang) {
     function openNewsModal(news) {
       const modal = document.getElementById('news-modal');
       if (!modal) return;
-
+      
       document.getElementById('news-modal-title').textContent = newsText(news.title);
       document.getElementById('news-modal-tag').textContent = tagLabel(news.tag);
       document.getElementById('news-modal-date').textContent = news.date;
       document.getElementById('news-modal-desc').textContent = newsText(news.desc);
-
+      
       modal.showModal();
     }
 
@@ -734,7 +742,7 @@ function applyLanguage(lang) {
       categoriesEl.innerHTML = categoriesHTML;
 
       const filtered = activeTag === 'all' ? NEWS_DATA : NEWS_DATA.filter(n => n.tag === activeTag);
-
+      
       if (filtered.length === 0) {
         container.innerHTML = `<p style="color:var(--muted); text-align:center; padding: 20px;">${esc(t('news_empty'))}</p>`;
       } else {
@@ -830,18 +838,21 @@ function applyLanguage(lang) {
       }
     }
 
+    
     function initSplitGenerator() {
       const catBtns = document.querySelectorAll('#sg-categories .sg-option');
       const designBtns = document.querySelectorAll('#sg-designs .sg-design');
       const dlBtn = document.getElementById('btn-start-download');
       const chkLss = document.getElementById('chk-lss');
       const chkLsl = document.getElementById('chk-lsl');
-
-      if (!catBtns.length || !dlBtn) return;
+      
+      if (!catBtns.length || !dlBtn) return; 
 
       let currentCat = 'any';
       let currentDesign = 'default';
 
+      
+      
       const SPLIT_MAP = {
         'any': {
           'default': { splits: 'splits/any_default.lss', layout: 'splits/any_default.lsl' },
@@ -881,6 +892,7 @@ function applyLanguage(lang) {
         }
       };
 
+      
       catBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           catBtns.forEach(b => b.classList.remove('active'));
@@ -889,6 +901,7 @@ function applyLanguage(lang) {
         });
       });
 
+      
       designBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           designBtns.forEach(b => b.classList.remove('active'));
@@ -897,7 +910,9 @@ function applyLanguage(lang) {
         });
       });
 
+      
       dlBtn.addEventListener('click', () => {
+        
         const files = SPLIT_MAP[currentCat]?.[currentDesign];
 
         if (!files) {
@@ -922,11 +937,13 @@ function applyLanguage(lang) {
           document.body.removeChild(a);
         };
 
+        
         if (shouldDownloadLss) {
-          const fileName = files.splits.split('/').pop();
+          const fileName = files.splits.split('/').pop(); 
           triggerDownload(files.splits, fileName);
         }
-
+        
+        
         if (shouldDownloadLsl) {
           setTimeout(() => {
             const fileName = files.layout.split('/').pop();
@@ -942,7 +959,7 @@ function applyLanguage(lang) {
         _title: norm(e.title),
         _hay: norm([e.title, e.description, e.text].filter(Boolean).join(' ')),
       }));
-
+      
       if (document.getElementById('lb-body')) {
         const activeTab = document.querySelector('[data-lb].active');
         renderLeaderboard(activeTab ? activeTab.dataset.lb : 'world');
@@ -1010,8 +1027,8 @@ function applyLanguage(lang) {
         if (document.getElementById('guides-list')) renderGuides();
         if (document.getElementById('files-list')) renderFiles();
         if (document.getElementById('hall-players')) renderHall();
-        initSplitGenerator();
-
+        initSplitGenerator(); 
+        
         if (document.getElementById('dash-latest-news-content')) {
           renderDashboardLatestNews();
         }
@@ -1021,8 +1038,8 @@ function applyLanguage(lang) {
         }
 
         if (document.getElementById('dash-top-body')) {
-          renderDashboardTop('world');
-
+          renderDashboardTop('world'); 
+          
           const btnRu = document.getElementById('dash-tab-ru');
           const btnWorld = document.getElementById('dash-tab-world');
           if (btnRu && btnWorld) {
@@ -1044,8 +1061,8 @@ function applyLanguage(lang) {
           lbRoot.querySelectorAll('[data-lb]').forEach(b => {
             b.classList.toggle('active', b.dataset.lb === 'world');
           });
-          renderLeaderboard('world');
-
+          renderLeaderboard('world'); 
+          
           lbRoot.querySelectorAll('[data-lb]').forEach(btn => {
             btn.addEventListener('click', () => {
               lbRoot.querySelectorAll('[data-lb]').forEach(b => b.classList.toggle('active', b === btn));
@@ -1100,9 +1117,6 @@ function applyLanguage(lang) {
   const SB_KEY = 'sb_publishable_Yjj7ZNCtuR59rPcEqx3uqQ_yN01LwDC';
   const LIB = 'supabase.min.js';
   const CACHE_KEY = 'ln_auth_cache_v1';
-  const PROFILE_TIMEOUT = 8000;
-  const PROFILE_RETRIES = 2;
-
   const L = {
     ru: { login: 'Войти', logout: 'Выйти', profile: 'Мой профиль' },
     en: { login: 'Log in', logout: 'Log out', profile: 'My profile' },
@@ -1111,39 +1125,31 @@ function applyLanguage(lang) {
   const tt = (k) => (L[lang()] || L.ru)[k];
 
   let sb = null; let session = null; let profile = null;
-  let profilePromise = null;
-  let profileToken = 0;
   const listeners = [];
-
   const DISCORD = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>';
 
+  // ---------- helpers: timeout / cache / stored session ----------
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 
   function readCache() {
     try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)); return (c && c.uid) ? c : null; } catch (e) { return null; }
   }
-
   function writeCache(s, p) {
     try {
-      const prev = readCache() || {};
       const meta = (s && s.user && s.user.user_metadata) || {};
-      const hasFresh = p && typeof p === 'object' && p.id;
-      const name = (p && (p.display_name || p.username)) || meta.full_name || meta.name || prev.name || 'user';
-      const avatar = (p && p.avatar_url) || meta.avatar_url || prev.avatar || null;
-      const row = hasFresh ? p : (prev.row || null);
-      const ts = hasFresh ? Date.now() : (prev.ts || 0);
-      localStorage.setItem(CACHE_KEY, JSON.stringify({
-        uid: s.user.id, name: String(name), avatar: avatar || null, ts, row,
-      }));
+      const name = (p && (p.display_name || p.username)) || meta.full_name || meta.name || 'user';
+      const avatar = (p && p.avatar_url) || meta.avatar_url || null;
+      const row = (p && typeof p === 'object' && p.id) ? p : ((readCache() || {}).row) || null;
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ uid: s.user.id, name: String(name), avatar: avatar || null, ts: Date.now(), row }));
     } catch (e) {}
   }
-
   function profileCache() {
     const c = readCache();
     return (c && c.row && c.uid && c.row.id === c.uid) ? c.row : null;
   }
   function clearCache() { try { localStorage.removeItem(CACHE_KEY); } catch (e) {} }
 
+  // Сессия, которую supabase-js сам хранит в localStorage (fallback, если refresh-токен не сработал)
   function readStoredSession() {
     try {
       for (let i = 0; i < localStorage.length; i++) {
@@ -1156,6 +1162,7 @@ function applyLanguage(lang) {
     } catch (e) {}
     return null;
   }
+  // Псевдо-сессия из кэша — чтобы сразу показать ник/аватар
   function cacheSession() {
     const c = readCache();
     if (!c) return null;
@@ -1166,58 +1173,30 @@ function applyLanguage(lang) {
 
   const ready = new Promise((resolve) => {
     const go = () => {
-      try {
-        sb = window.supabase.createClient(SB_URL, SB_KEY, {
-          auth: {
-            flowType: 'pkce',
-            persistSession: true,
-            detectSessionInUrl: true,
-            autoRefreshToken: true,
-            lock: (name, _t, fn) =>
-              (typeof navigator !== 'undefined' && navigator.locks && navigator.locks.request)
-                ? navigator.locks.request(name, fn)
-                : fn(),
-          },
-        });
-      } catch (e) { sb = null; }
+      try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true, lock: async (n, t, fn) => await fn() } }); } catch (e) { sb = null; }
       resolve(sb);
     };
     if (window.supabase) return go();
     const s = document.createElement('script'); s.src = LIB; s.onload = go; s.onerror = () => resolve(null); document.head.append(s);
   });
 
-  function resetProfile() {
-    profileToken++;
-    profilePromise = null;
-    profile = null;
-  }
-
+  let profileToken = 0;
   async function loadProfile() {
-    if (profilePromise) return profilePromise;
-    if (!sb || !session) return;
     const my = ++profileToken;
-    const promise = (async () => {
-      for (let attempt = 1; attempt <= PROFILE_RETRIES; attempt++) {
-        try {
-          const { data, error } = await withTimeout(
-            sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle(),
-            PROFILE_TIMEOUT
-          );
-          if (my !== profileToken) return;
-          if (error) throw error;
-          profile = data || null;
-          writeCache(session, profile);
-          return;
-        } catch (e) {
-          if (my !== profileToken) return;
-          if (attempt < PROFILE_RETRIES) {
-            await new Promise((r) => setTimeout(r, 400));
-          }
-        }
+    profile = null;
+    if (!sb || !session) return;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const { data } = await withTimeout(sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle(), 15000);
+        if (my !== profileToken) return;
+        profile = data || null;
+        writeCache(session, profile);
+        return;
+      } catch (e) {
+        if (my !== profileToken) return;
+        if (attempt < 3) await new Promise((r) => setTimeout(r, attempt === 1 ? 1000 : 3000));
       }
-    })();
-    profilePromise = promise;
-    try { await promise; } finally { if (profilePromise === promise) profilePromise = null; }
+    }
   }
 
   async function login() {
@@ -1226,10 +1205,8 @@ function applyLanguage(lang) {
   }
   async function logout() {
     clearCache();
-    resetProfile();
     if (sb) { try { await withTimeout(sb.auth.signOut(), 5000); } catch (e) {} }
-    session = null;
-    render(); listeners.forEach((f) => f());
+    session = null; profile = null; render(); listeners.forEach((f) => f());
   }
 
   let slot = null;
@@ -1258,43 +1235,35 @@ function applyLanguage(lang) {
   document.addEventListener('click', () => slot && slot.classList.remove('open'));
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(render, 60); });
 
+  // 1) Мгновенный рендер: если есть кэш — показываем ник/аватар до любых сетевых запросов
   session = cacheSession();
   render();
 
   ready.then(async () => {
     if (!sb) { session = null; render(); return; }
+    // 2) Получаем реальную сессию: таймаут 8 сек, fallback на локальную копию
     try {
       const g = await withTimeout(sb.auth.getSession(), 8000);
       session = g.data.session;
     } catch (e) {
       session = readStoredSession();
     }
+    // 3) Рисуем то, что уже знаем (метаданные Discord), профиль грузим в фоне
     render(); listeners.forEach((f) => f());
     if (session) loadProfile().then(() => { render(); listeners.forEach((f) => f()); });
-
     sb.auth.onAuthStateChange((ev, s) => {
-      if (ev === 'INITIAL_SESSION') return;
-      if (ev === 'SIGNED_OUT') {
-        clearCache(); resetProfile(); session = null;
-        render(); listeners.forEach((f) => f()); return;
-      }
-      const prevId = session && session.user && session.user.id;
-      const nextId = s && s.user && s.user.id;
+      if (ev === 'INITIAL_SESSION') return; // уже обработали через getSession
+      if (ev === 'SIGNED_OUT') { clearCache(); session = null; profile = null; render(); listeners.forEach((f) => f()); return; }
       session = s;
-      if (s && prevId !== nextId) {
-        resetProfile();
-        writeCache(s, null);
-        loadProfile().then(() => { render(); listeners.forEach((f) => f()); });
-      } else {
-        render();
-      }
+      if (s) { writeCache(s, null); loadProfile().then(() => { render(); listeners.forEach((f) => f()); }); }
+      else { clearCache(); render(); listeners.forEach((f) => f()); }
     });
   });
 
   window.LNAuth = {
     ready, login, logout, render,
     sb: () => sb, session: () => session, profile: () => profile,
-    loadProfile,
+    reloadProfile: async () => { await loadProfile(); render(); },
     profileCache,
     onChange: (f) => listeners.push(f),
   };
