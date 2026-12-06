@@ -22,12 +22,14 @@
       lbn_tab_main_sub: '(все категории)', lbn_points: 'Очки', lbn_full: 'Полная таблица', lbn_collapse: 'Свернуть',
       lbn_soon: 'Скоро будет доступна!', lbn_soon_sub: 'Таблица для консолей находится в разработке.',
       lbn_empty: 'Нет данных', lbn_need_update: 'Для этой вкладки нужны обновлённые данные — запусти update_lb.py.',
+      lbn_view_profile: 'Посмотреть профиль', lbn_no_profile: 'Профиль на сайте не привязан',
     });
     Object.assign(TRANSLATIONS.en, {
       lbn_pc_sub: 'Main tables for PC players', lbn_console: 'Consoles', lbn_console_sub: 'Table for console players',
       lbn_tab_main_sub: '(all categories)', lbn_points: 'Points', lbn_full: 'Full table', lbn_collapse: 'Collapse',
       lbn_soon: 'Coming soon!', lbn_soon_sub: 'The console table is in development.',
       lbn_empty: 'No data', lbn_need_update: 'This tab needs updated data — run update_lb.py.',
+      lbn_view_profile: 'View profile', lbn_no_profile: 'Site profile is not linked',
     });
     TRANSLATIONS.ru.lb_title = 'Лидерборд'; TRANSLATIONS.en.lb_title = 'Leaderboards';
   }
@@ -45,6 +47,71 @@
   const CROWN = '<path fill="currentColor" d="M2 5l4.5 5L12 3l5.5 7L22 5l-2 14H4L2 5z"/>';
   const PERSON = '<path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>';
   const GAMEPAD = '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.5 7A3 3 0 0 0 4.2 19a3 3 0 0 0 2.4-1.2l1.6-2.3h7.6l1.6 2.3A3 3 0 0 0 19.8 19a3 3 0 0 0 2.9-3.8l-1.5-7A4 4 0 0 0 17.3 5z"/></g>';
+
+  const PROFILE_COLS = 'id,username,display_name,avatar_url,src_name,title,country_code,badges,accent,role';
+  const PROFILE_COLS_BASE = 'id,username,display_name,avatar_url,src_name,badges,accent,role';
+  let siteProfiles = []; let siteProfileMap = new Map(); let siteProfilesLoading = null; let siteProfilesLoaded = false;
+  const norm = (s) => String(s || '').trim().toLowerCase();
+  const badgeName = (b) => ({ admin: 'ADMIN', mod: 'MOD', legend: 'LEGEND', founder: 'FOUNDER', verified: 'VERIFIED' }[String(b || '').toLowerCase()] || String(b || '').toUpperCase());
+  async function loadSiteProfiles(force = false) {
+    if (siteProfilesLoading && !force) return siteProfilesLoading;
+    siteProfilesLoading = (async () => {
+      if (!window.LNAuth) return [];
+      const sb = await window.LNAuth.ready;
+      if (!sb) return [];
+      let rows = [];
+      try {
+        const r = await sb.from('profiles').select(PROFILE_COLS).limit(1000);
+        if (r.error) throw r.error;
+        rows = r.data || [];
+      } catch (e) {
+        const r = await sb.from('profiles').select(PROFILE_COLS_BASE).limit(1000);
+        rows = r.data || [];
+      }
+      siteProfiles = rows;
+      siteProfileMap = new Map();
+      rows.forEach((p) => [p.src_name, p.display_name, p.username].filter(Boolean).forEach((name) => { const k = norm(name); if (!siteProfileMap.has(k)) siteProfileMap.set(k, p); }));
+      siteProfilesLoaded = true;
+      return rows;
+    })();
+    try { return await siteProfilesLoading; } finally { setTimeout(() => { siteProfilesLoading = null; }, 100); }
+  }
+  function profileForName(name) { return siteProfileMap.get(norm(name)) || null; }
+  function profileHref(p) { return p && p.username ? 'profile.html?u=' + encodeURIComponent(p.username) : ''; }
+  function profileFlag(code) { return /^[a-z]{2}$/i.test(code || '') ? `https://flagcdn.com/w40/${String(code).toLowerCase()}.png` : ''; }
+
+  const tip = el('div', 'lbn-player-tip'); tip.setAttribute('role', 'tooltip'); tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
+  let tipShowTimer = null; let tipHideTimer = null; let tipAnchor = null;
+  function clearTipTimers() { clearTimeout(tipShowTimer); clearTimeout(tipHideTimer); tipShowTimer = null; tipHideTimer = null; }
+  function hideTip() { clearTipTimers(); tip.classList.remove('show'); tip.setAttribute('aria-hidden', 'true'); tipAnchor = null; }
+  function positionTip(anchor) {
+    const r = anchor.getBoundingClientRect(); tip.style.visibility = 'hidden'; tip.classList.add('show');
+    const tw = tip.offsetWidth; const th = tip.offsetHeight;
+    let top = r.bottom + 12; if (r.bottom + th + 12 > window.innerHeight && r.top - th - 12 > 8) top = r.top - th - 12;
+    let left = r.left + Math.min(0, window.innerWidth - r.left - tw - 12); left = Math.max(12, Math.min(left, window.innerWidth - tw - 12));
+    tip.style.left = Math.round(left) + 'px'; tip.style.top = Math.round(Math.max(8, top)) + 'px'; tip.style.visibility = '';
+  }
+  function renderTip(lbPlayer, profile) {
+    tip.replaceChildren();
+    const head = el('div', 'lbn-tip-head');
+    const fl = profileFlag(profile && profile.country_code); if (fl) { const img = el('img', 'lbn-tip-flag'); img.src = fl; img.alt = ''; img.onerror = () => img.remove(); head.append(img); }
+    const av = el('span', 'lbn-tip-ava'); const avSrc = (profile && profile.avatar_url) || lbPlayer.avatar;
+    if (avSrc && /^https?:\/\//i.test(avSrc)) { const img = el('img'); img.src = avSrc; img.alt = ''; img.onerror = () => { img.remove(); av.append(svgEl(PERSON)); }; av.append(img); } else av.append(svgEl(PERSON));
+    const meta = el('div', 'lbn-tip-meta'); meta.append(el('strong', 'lbn-tip-name', (profile && (profile.display_name || profile.username)) || lbPlayer.name));
+    if (profile && profile.title) meta.append(el('span', 'lbn-tip-title', profile.title));
+    else if (!profile) meta.append(el('span', 'lbn-tip-title muted', tr('lbn_no_profile')));
+    head.append(av, meta); tip.append(head);
+    if (profile && profile.username) { const a = el('a', 'lbn-tip-btn', tr('lbn_view_profile')); a.href = profileHref(profile); tip.append(a); }
+  }
+  function showTip(anchor, lbPlayer, profile) { clearTipTimers(); tipAnchor = anchor; tip.classList.remove('show'); renderTip(lbPlayer, profile); tipShowTimer = setTimeout(() => { positionTip(anchor); }, 250); }
+  function keepTip() { clearTimeout(tipHideTimer); tipHideTimer = null; }
+  function scheduleHideTip() { clearTimeout(tipShowTimer); tipShowTimer = null; clearTimeout(tipHideTimer); tipHideTimer = setTimeout(hideTip, 140); }
+  tip.addEventListener('mouseenter', keepTip); tip.addEventListener('mouseleave', scheduleHideTip);
+  document.addEventListener('scroll', hideTip, true); window.addEventListener('resize', hideTip);
+  function bindTip(anchor, lbPlayer, profile) {
+    anchor.addEventListener('mouseenter', () => showTip(anchor, lbPlayer, profile)); anchor.addEventListener('mouseleave', scheduleHideTip);
+    anchor.addEventListener('focus', () => showTip(anchor, lbPlayer, profile)); anchor.addEventListener('blur', scheduleHideTip);
+  }
 
   const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
@@ -111,7 +178,21 @@
     const rank = el('span', 'lbn-rank');
     if (p.rank <= 3) rank.append(svgEl(CROWN, 'lbn-rank-crown'));
     rank.append(el('b', null, String(p.rank)));
-    const name = el('span', 'lbn-name'); name.append(avatarNode(p), el('span', 'lbn-name-text', p.name));
+    const profile = profileForName(p.name);
+    const name = el('span', 'lbn-name');
+    const ava = avatarNode(p); name.append(ava);
+    let nameText;
+    if (profile && profile.username) { nameText = el('a', 'lbn-name-text lbn-profile-link', profile.display_name || profile.username); nameText.href = profileHref(profile); }
+    else { nameText = el('span', 'lbn-name-text', p.name); nameText.tabIndex = 0; nameText.setAttribute('role', 'link'); }
+    nameText.addEventListener('click', (e) => { e.stopPropagation(); if (profile && profile.username) location.href = profileHref(profile); else showTip(nameText, p, profile); });
+    nameText.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && profile && profile.username) { e.preventDefault(); location.href = profileHref(profile); } });
+    name.append(nameText);
+    if (profile && Array.isArray(profile.badges) && profile.badges.length) {
+      const badgeBox = el('span', 'lbn-mini-badges');
+      profile.badges.slice(0, 2).forEach((b) => { const badge = el('a', 'lbn-mini-badge', badgeName(b)); badge.href = profileHref(profile); badge.addEventListener('click', (e) => e.stopPropagation()); badgeBox.append(badge); bindTip(badge, p, profile); });
+      name.append(badgeBox);
+    }
+    bindTip(ava, p, profile); bindTip(nameText, p, profile);
     row.append(rank, name, el('span', 'lbn-pts', fmt(p.v)));
     row.style.setProperty('--i', Math.min(i, 8));
     if (p.det && Object.keys(p.det).length) {
@@ -123,6 +204,7 @@
       const det = detailNode(p);
       const sync = () => { const on = opened.has(id); item.classList.toggle('open', on); chev.setAttribute('aria-expanded', on); };
       row.addEventListener('click', () => { opened.has(id) ? opened.delete(id) : opened.add(id); sync(); });
+      chev.addEventListener('click', (e) => { e.stopPropagation(); opened.has(id) ? opened.delete(id) : opened.add(id); sync(); });
       const wrap = el('div', 'lbn-det-wrap'); const inner = el('div', 'lbn-det-in'); inner.append(det); wrap.append(inner);
       item.append(wrap); sync();
     }
@@ -131,6 +213,7 @@
 
   
   function renderBoard(board, moreBtn, key, result) {
+    hideTip();
     board.replaceChildren();
     moreBtn.hidden = true;
     if (result.needsCats && !result.list.length) { board.append(el('p', 'lbn-note', tr('lbn_need_update'))); return; }
@@ -221,4 +304,6 @@
   window.refreshAllContent = function (l) { if (prev) prev(l); render(); };
 
   render();
+  loadSiteProfiles().then((rows) => { if (rows.length || siteProfilesLoaded) render(); }).catch(() => {});
+  setInterval(() => loadSiteProfiles(true).then(() => render()).catch(() => {}), 300000);
 })();
