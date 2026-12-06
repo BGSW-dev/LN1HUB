@@ -118,6 +118,7 @@
     const { error } = await sb.from('profiles').update(patch).eq('id', me.user.id);
     if (error) { msg.textContent = error.code === '23505' ? tr('taken') : tr('err') + error.message; return; }
     own = { ...own, ...patch }; shown = own; notice = tr('saved');
+    try { localStorage.setItem('ln_auth_cache_v1', JSON.stringify({ uid: me.user.id, name: own.display_name || own.username || 'user', avatar: own.avatar_url || null, row: own, ts: Date.now() })); } catch (e) {}
     if (window.LNAuth) window.LNAuth.reloadProfile();
     if (patch.username !== new URLSearchParams(location.search).get('u') && new URLSearchParams(location.search).get('u')) history.replaceState(null, '', 'profile.html?u=' + encodeURIComponent(patch.username));
     render();
@@ -153,33 +154,70 @@
     clearTimeout(timer);
   }
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
-  function readAuthCache() {
-    try { const c = JSON.parse(localStorage.getItem('ln_auth_cache_v1')); return (c && c.uid) ? c : null; } catch (e) { return null; }
+
+  function applyOwn(p) {
+    if (!p || !me) return;
+    own = p;
+    if (!editing && (!shown || shown.id === p.id)) { shown = p; render(); }
+  }
+  if (window.LNAuth) window.LNAuth.onChange(() => {
+    const s = window.LNAuth.session();
+    if (s) { me = s; applyOwn(window.LNAuth.profile() || window.LNAuth.profileCache()); return; }
+    // Живой сессии нет, но токены на диске есть (сбой сети/refresh) — оставляем кэшированный вид
+    if (window.LNAuth.storedSession && window.LNAuth.storedSession()) { applyOwn(window.LNAuth.profileCache()); return; }
+    // Токенов нет, но кэш личности есть (например, supabase затирает токен при сбое) —
+    // свой профиль всё равно показываем из кэша; loginView только если кэша нет совсем.
+    const cc2 = (function () { try { return JSON.parse(localStorage.getItem('ln_auth_cache_v1')); } catch (e) { return null; } })();
+    if (cc2 && cc2.uid) {
+      me = me || { user: { id: cc2.uid, user_metadata: { full_name: cc2.name, avatar_url: cc2.avatar } }, __cached: true };
+      applyOwn(window.LNAuth.profileCache());
+      return;
+    }
+    if (me) { me = null; own = null; if (!editing) { shown = null; loginView(); } }
+  });
+
+  function currentMe() {
+    return (window.LNAuth && window.LNAuth.session())
+      || (window.LNAuth && window.LNAuth.storedSession ? window.LNAuth.storedSession() : null)
+      || (function () { try { const c = JSON.parse(localStorage.getItem('ln_auth_cache_v1')); return (c && c.uid) ? { user: { id: c.uid, user_metadata: { full_name: c.name, avatar_url: c.avatar } }, __cached: true } : null; } catch (e) { return null; } })();
+  }
+  function renderFromCache() {
+    try {
+      const m = currentMe(); if (!m) return false;
+      const u = new URLSearchParams(location.search).get('u');
+      if (u) return false;
+      const row = window.LNAuth && window.LNAuth.profileCache ? window.LNAuth.profileCache() : null;
+      if (row && row.id === m.user.id) { me = m; own = row; shown = row; render(); return true; }
+      const c = JSON.parse(localStorage.getItem('ln_auth_cache_v1') || 'null');
+      if (c && c.uid === m.user.id) { me = m; shown = { id: c.uid, display_name: c.name, username: '', avatar_url: c.avatar || null }; own = shown; render(); return true; }
+    } catch (e) {}
+    return false;
+  }
+  renderFromCache();
+
+  async function init() {
+    const fail = (m) => root.replaceChildren(el('p', 'pf-empty', tr('err') + m));
+    const timer = setTimeout(() => { if (!shown && !document.querySelector('.pf-layout') && !document.querySelector('.pf-empty')) fail('timeout'); }, 10000);
+    try { await init2(); } catch (e) { fail(e && e.message ? e.message : String(e)); }
+    clearTimeout(timer);
   }
   async function init2() {
     sb = await (window.LNAuth ? window.LNAuth.ready : Promise.resolve(null));
     if (!sb) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'supabase')); return; }
     const u = new URLSearchParams(location.search).get('u');
-    me = window.LNAuth.session();
+    me = currentMe();
     if (!u && me) {
-      // Мгновенный полный рендер из кэша (вся строка профиля), потом фоновое обновление
+      // 1) Мгновенный полный рендер из кэша — сеть вообще не участвует
       const cachedRow = window.LNAuth.profileCache ? window.LNAuth.profileCache() : null;
       if (cachedRow && cachedRow.id === me.user.id) { own = cachedRow; shown = cachedRow; render(); }
-      else { const c = readAuthCache(); if (c && c.uid === me.user.id) { shown = { id: c.uid, display_name: c.name, username: '', avatar_url: c.avatar || null }; render(); } }
-      await window.LNAuth.reloadProfile();
-      me = window.LNAuth.session(); own = window.LNAuth.profile() || (window.LNAuth.profileCache ? window.LNAuth.profileCache() : null);
-      if (!own && me) {
-        try { const r = await withTimeout(sb.from('profiles').select('*').eq('id', me.user.id).maybeSingle(), 8000); own = r.data; }
-        catch (e) { own = null; }
-      }
-      if (own) { shown = own; render(); return; }
-      if (shown) { render(); return; } // остались на кэшированной версии, если сеть сбоит
-      root.replaceChildren(el('p', 'pf-empty', tr('err') + 'profile'));
+      else { const cc = (function(){ try { return JSON.parse(localStorage.getItem('ln_auth_cache_v1')); } catch (e) { return null; } })(); if (cc && cc.uid === me.user.id) { shown = { id: cc.uid, display_name: cc.name, username: '', avatar_url: cc.avatar || null }; render(); } }
+      // 2) Фоновое обновление + подписка: onChange сам вызовет applyOwn и перерисует
+      window.LNAuth.reloadProfile();
       return;
     }
     if (u) {
       let r;
-      try { r = await withTimeout(sb.from('profiles').select('*').eq('username', u).maybeSingle(), 8000); }
+      try { r = await withTimeout(sb.from('profiles').select('*').eq('username', u).maybeSingle(), 15000); }
       catch (e) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'timeout')); return; }
       shown = r.data;
       if (!shown) { root.replaceChildren(el('p', 'pf-empty', tr('notFound'))); return; }
