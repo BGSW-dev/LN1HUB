@@ -225,3 +225,26 @@
 .pf-titles .pf-title-badge { margin: 0; vertical-align: baseline; }
 .pf-sticker-1 { top: 16px; bottom: auto; }
 .pf-sticker-2 { top: 24px; bottom: auto; }
+
+.pf-color-input, .pf-swatches input[type="color"], .pf-grad-chip input[type="color"] { -webkit-appearance: none; appearance: none; width: 34px; height: 34px; padding: 0; overflow: hidden; background: none; border: 2px solid rgba(255,255,255,0.28); border-radius: 50%; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+.pf-color-input:hover, .pf-swatches input[type="color"]:hover, .pf-grad-chip input[type="color"]:hover { transform: scale(1.1); border-color: #fff; }
+.pf-color-input::-webkit-color-swatch-wrapper, .pf-swatches input[type="color"]::-webkit-color-swatch-wrapper, .pf-grad-chip input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.pf-color-input::-webkit-color-swatch, .pf-swatches input[type="color"]::-webkit-color-swatch, .pf-grad-chip input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.pf-color-input::-moz-color-swatch, .pf-swatches input[type="color"]::-moz-color-swatch, .pf-grad-chip input[type="color"]::-moz-color-swatch { border: 0; border-radius: 50%; }
+.pf-gradient-custom { display: flex; flex-direction: column; grid-template-columns: none; align-items: stretch; gap: 14px; padding: 14px; background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 16px; }
+.pf-gradient-custom .pf-gradient-preview { width: 100%; height: 54px; border-radius: 12px; }
+.pf-grad-colors { display: flex; flex-wrap: wrap; gap: 10px; }
+.pf-grad-chip { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; font-size: 0.78rem; font-weight: 600; color: var(--muted); background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.pf-grad-angle { display: flex; align-items: center; gap: 12px; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.pf-grad-angle input[type="range"] { flex: 1; }
+.pf-grad-angle .pf-angle-val { min-width: 44px; padding: 3px 9px; text-align: center; color: var(--text); background: rgba(255,255,255,0.06); border-radius: 999px; }
+.pf-switch { display: flex; align-items: center; gap: 14px; padding: 12px 14px; cursor: pointer; background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 14px; }
+.pf-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.pf-switch-track { position: relative; flex-shrink: 0; width: 44px; height: 25px; background: rgba(255,255,255,0.14); border-radius: 999px; transition: background 0.2s; }
+.pf-switch-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; background: #fff; border-radius: 50%; transition: transform 0.2s; }
+.pf-switch input:checked + .pf-switch-track { background: var(--accent); }
+.pf-switch input:checked + .pf-switch-track::after { transform: translateX(19px); background: #1a1405; }
+.pf-switch input:focus-visible + .pf-switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pf-switch-text { display: flex; flex-direction: column; gap: 2px; }
+.pf-switch-text b { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.pf-switch-text small { font-size: 0.74rem; color: var(--muted); }

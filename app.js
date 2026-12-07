@@ -243,6 +243,10 @@ function applyLanguage(lang) {
           else if (['embed', 'shorts', 'live', 'v'].includes(u.pathname.split('/')[1])) id = u.pathname.split('/')[2];
         }
         if (id && /^[\w-]{11}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id;
+        if (host === 'twitch.tv') {
+          const m = u.pathname.match(/^\/videos\/(\d+)/);
+          if (m) return 'https://player.twitch.tv/?video=' + m[1] + '&parent=' + location.hostname + '&autoplay=false';
+        }
         if (host === 'rutube.ru') {
           const parts = u.pathname.split('/').filter(Boolean);
           if (parts[0] === 'video' && /^[0-9a-f]{32}$/i.test(parts[1] || '')) return 'https://rutube.ru/play/embed/' + parts[1];
@@ -250,6 +254,8 @@ function applyLanguage(lang) {
       } catch {}
       return null;
     }
+
+    window.LNVideoEmbed = videoEmbed;
 
     function getLangVal(obj, lang) {
       if (typeof obj === 'string') return obj;
