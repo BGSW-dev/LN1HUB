@@ -219,3 +219,9 @@
 .pf-ava-mini .pf-ava-in { font-size: 1.3rem; }
 .pf-option-grid.wide { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 .pf-option-grid.wide .pf-option-preview.font { width: 100%; font-size: 1.35rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-titles { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 4px; }
+.pf-titles .pf-name { flex: 0 0 100%; }
+.pf-titles .pf-user { margin-top: 0; }
+.pf-titles .pf-title-badge { margin: 0; vertical-align: baseline; }
+.pf-sticker-1 { top: 16px; bottom: auto; }
+.pf-sticker-2 { top: 24px; bottom: auto; }
