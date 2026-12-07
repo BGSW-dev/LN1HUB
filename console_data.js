@@ -15,37 +15,55 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 3,
-          "pts": 900.0
+          "pts": 900.0,
+          "t": 2324.92,
+          "v": "https://www.youtube.com/watch?v=4rS2H-f0DxE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/meen0rqm"
         }
       ],
       "dlc_any": [
         {
           "p": 1,
-          "pts": 600.0
+          "pts": 600.0,
+          "t": 2750.82,
+          "v": "https://www.youtube.com/watch?v=V2PL3nPekAk",
+          "w": "https://www.speedrun.com/little_nightmares/runs/ydg12vjy"
         }
       ],
       "restricted": [
         {
           "p": 3,
-          "pts": 630.0
+          "pts": 630.0,
+          "t": 2494.91,
+          "v": "https://www.youtube.com/watch?v=drQeALE-IU0",
+          "w": "https://www.speedrun.com/little_nightmares/runs/meegww0m"
         }
       ],
       "rope": [
         {
           "p": 4,
-          "pts": 85.0
+          "pts": 85.0,
+          "t": 193.56,
+          "v": "https://www.youtube.com/watch?v=eLb969I49So",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y4goqn2y"
         }
       ],
       "nomes": [
         {
           "p": 1,
-          "pts": 450.0
+          "pts": 450.0,
+          "t": 2787.54,
+          "v": "https://www.youtube.com/watch?v=3QDXje4dVKk",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z1qv56ry"
         }
       ],
       "hundred": [
         {
           "p": 1,
-          "pts": 450.0
+          "pts": 450.0,
+          "t": 3005.49,
+          "v": "https://www.youtube.com/watch?v=qHvdpXcgt3Q",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mrodqd2m"
         }
       ]
     }
@@ -66,37 +84,55 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 4,
-          "pts": 850.0
+          "pts": 850.0,
+          "t": 2344,
+          "v": "https://www.twitch.tv/videos/1194821970",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yj57p87m"
         }
       ],
       "dlc_any": [
         {
           "p": 2,
-          "pts": 570.0
+          "pts": 570.0,
+          "t": 2769.5,
+          "v": "https://www.twitch.tv/videos/1110971209",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yj54noom"
         }
       ],
       "restricted": [
         {
           "p": 1,
-          "pts": 700.0
+          "pts": 700.0,
+          "t": 2445,
+          "v": "https://www.twitch.tv/videos/2585688522",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z171q89z"
         }
       ],
       "rope": [
         {
           "p": 9,
-          "pts": 60.0
+          "pts": 60.0,
+          "t": 203.1,
+          "v": "https://www.twitch.tv/videos/1272024022",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mkeko0vm"
         }
       ],
       "nomes": [
         {
           "p": 2,
-          "pts": 427.5
+          "pts": 427.5,
+          "t": 2865.4,
+          "v": "https://www.twitch.tv/videos/1088575189",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zn1nx9lm"
         }
       ],
       "hundred": [
         {
           "p": 2,
-          "pts": 427.5
+          "pts": 427.5,
+          "t": 3113.1,
+          "v": "https://www.twitch.tv/videos/1092634677",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z0rv77jz"
         }
       ]
     }
@@ -114,19 +150,28 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 1,
-          "pts": 1000.0
+          "pts": 1000.0,
+          "t": 2278.3,
+          "v": "https://youtu.be/ThyF-Nt-cc8?si=V7ILjlOG3Uy3t3Xz",
+          "w": "https://www.speedrun.com/little_nightmares/runs/ydj7xewy"
         }
       ],
       "restricted": [
         {
           "p": 2,
-          "pts": 665.0
+          "pts": 665.0,
+          "t": 2455.833,
+          "v": "https://youtu.be/xXsoyH3aObc?si=a9UEqBucvQxWEb2i",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zqd62q1m"
         }
       ],
       "rope": [
         {
           "p": 1,
-          "pts": 100.0
+          "pts": 100.0,
+          "t": 186.383,
+          "v": "https://youtu.be/_DQyzAoWBW8?si=Vp3hNiieyKOF7VJ3",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zg8nj10y"
         }
       ]
     }
@@ -144,19 +189,28 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 2,
-          "pts": 950.0
+          "pts": 950.0,
+          "t": 2282,
+          "v": "https://m.youtube.com/watch?v=fqLhEAXOiyM&t=1228s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yv8kj9xm"
         }
       ],
       "restricted": [
         {
           "p": 4,
-          "pts": 595.0
+          "pts": 595.0,
+          "t": 2578,
+          "v": "https://m.youtube.com/watch?v=gFwgjx2nS_c",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zg20k2ny"
         }
       ],
       "rope": [
         {
           "p": 3,
-          "pts": 90.0
+          "pts": 90.0,
+          "t": 192.5,
+          "v": "https://m.youtube.com/watch?v=HhVa0rugybs",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yj8v3dnm"
         }
       ]
     }
@@ -174,19 +228,28 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 13,
-          "pts": 505.0
+          "pts": 505.0,
+          "t": 2622.36,
+          "v": "https://youtu.be/_W7HxMCFcWA?si=kwMnuAXeUxtBe998",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m32x7qwy"
         }
       ],
       "dlc_any": [
         {
           "p": 3,
-          "pts": 540.0
+          "pts": 540.0,
+          "t": 2850.19,
+          "v": "https://youtu.be/7zv6WkhkWx4?si=p_YprHgr2w_JlzXr",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yoewn77z"
         }
       ],
       "nomes": [
         {
           "p": 7,
-          "pts": 315.0
+          "pts": 315.0,
+          "t": 3258.42,
+          "v": "https://www.youtube.com/live/o4mjfa2Rr0o?si=e2WqOiN0y4PHNndn",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y2r99kwm"
         }
       ]
     }
@@ -203,13 +266,19 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 6,
-          "pts": 750.0
+          "pts": 750.0,
+          "t": 2446,
+          "v": "https://youtu.be/nNvpng9vCsU",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m3lw15dm"
         }
       ],
       "restricted": [
         {
           "p": 8,
-          "pts": 455.0
+          "pts": 455.0,
+          "t": 2721.7,
+          "v": "https://youtu.be/BYAzDEr7OiY",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zxnjk2em"
         }
       ]
     }
@@ -227,19 +296,28 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 11,
-          "pts": 535.0
+          "pts": 535.0,
+          "t": 2564.29,
+          "v": "https://www.twitch.tv/videos/969896158",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zqgojj9m"
         }
       ],
       "dlc_any": [
         {
           "p": 4,
-          "pts": 85.0
+          "pts": 85.0,
+          "t": 2851.57,
+          "v": "https://www.youtube.com/watch?v=PoPrlqBuZHk",
+          "w": "https://www.speedrun.com/little_nightmares/runs/ydr8owxz"
         }
       ],
       "nomes": [
         {
           "p": 5,
-          "pts": 360.0
+          "pts": 360.0,
+          "t": 3067.81,
+          "v": "https://www.twitch.tv/videos/1002575239",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m7d8524m"
         }
       ]
     }
@@ -257,19 +335,28 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 17,
-          "pts": 445.0
+          "pts": 445.0,
+          "t": 2687,
+          "v": "https://youtu.be/SBO33y6kn7o?si=eh6DG6F6VkcvXVU1",
+          "w": "https://www.speedrun.com/little_nightmares/runs/znxn137y"
         }
       ],
       "restricted": [
         {
           "p": 19,
-          "pts": 290.5
+          "pts": 290.5,
+          "t": 3172,
+          "v": "https://youtu.be/XTZ58L2iVu0?si=BBqMt6vq-ABCmGYO",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zpx67rxm"
         }
       ],
       "rope": [
         {
           "p": 8,
-          "pts": 65.0
+          "pts": 65.0,
+          "t": 203,
+          "v": "https://m.youtube.com/watch?v=IVc9yI751pE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zpppn0gz"
         }
       ]
     }
@@ -285,7 +372,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 5,
-          "pts": 800.0
+          "pts": 800.0,
+          "t": 2442,
+          "v": "https://m.youtube.com/watch?v=EQH_XorC7f4",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zxg5evgy"
         }
       ]
     }
@@ -302,13 +392,19 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 7,
-          "pts": 700.0
+          "pts": 700.0,
+          "t": 2478.68,
+          "v": "https://youtu.be/4XblQBq6tno",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mro2engm"
         }
       ],
       "dlc_any": [
         {
           "p": 6,
-          "pts": 75.0
+          "pts": 75.0,
+          "t": 3097.06,
+          "v": "https://youtu.be/M5ql48LMZnI",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yjw398om"
         }
       ]
     }
@@ -325,13 +421,19 @@ window.CONSOLE_DATA = [
       "nomes": [
         {
           "p": 6,
-          "pts": 337.5
+          "pts": 337.5,
+          "t": 3172.003,
+          "v": "https://www.twitch.tv/videos/345776238",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m3oqoogm"
         }
       ],
       "hundred": [
         {
           "p": 3,
-          "pts": 405.0
+          "pts": 405.0,
+          "t": 3126.024,
+          "v": "https://www.twitch.tv/videos/345777259",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y2qgqq7y"
         }
       ]
     }
@@ -348,13 +450,19 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 5,
-          "pts": 560.0
+          "pts": 560.0,
+          "t": 2621.82,
+          "v": "https://www.twitch.tv/videos/1806221851",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m701vv9y"
         }
       ],
       "rope": [
         {
           "p": 2,
-          "pts": 95.0
+          "pts": 95.0,
+          "t": 191.89,
+          "v": "https://www.twitch.tv/videos/1787110637",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m3l4l4qm"
         }
       ]
     }
@@ -370,7 +478,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 8,
-          "pts": 650.0
+          "pts": 650.0,
+          "t": 2509.511,
+          "v": "https://www.youtube.com/watch?v=e_KsnbKSFIU",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y8vkge5z"
         }
       ]
     }
@@ -387,13 +498,19 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 32,
-          "pts": 340.0
+          "pts": 340.0,
+          "t": 2937.81,
+          "v": "https://www.youtube.com/watch?v=7WH4w5kIJZA",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y27x1g7z"
         }
       ],
       "restricted": [
         {
           "p": 20,
-          "pts": 280.0
+          "pts": 280.0,
+          "t": 3207.53,
+          "v": "https://www.youtube.com/watch?v=xPIe87nOHB8",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zq15qwxm"
         }
       ]
     }
@@ -409,7 +526,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 9,
-          "pts": 600.0
+          "pts": 600.0,
+          "t": 2519.53,
+          "v": "https://youtu.be/vUyFuVIhlok?si=hkSAJ0zy5sJ-lmuY",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zp5563ny"
         }
       ]
     }
@@ -426,13 +546,19 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 12,
-          "pts": 520.0
+          "pts": 520.0,
+          "t": 2603,
+          "v": "https://youtu.be/Uwx9nQmQ5vk",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yw039o0m"
         }
       ],
       "dlc_any": [
         {
           "p": 8,
-          "pts": 65.0
+          "pts": 65.0,
+          "t": 3468.89,
+          "v": "https://youtu.be/mtJnekK7ISc",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yw8x070y"
         }
       ]
     }
@@ -449,13 +575,19 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 14,
-          "pts": 490.0
+          "pts": 490.0,
+          "t": 2623,
+          "v": "https://www.twitch.tv/royitoguzman/v/1649460680?sr=a&t=0s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m7x44xey"
         }
       ],
       "rope": [
         {
           "p": 7,
-          "pts": 70.0
+          "pts": 70.0,
+          "t": 202.2,
+          "v": "https://www.twitch.tv/videos/1655914637",
+          "w": "https://www.speedrun.com/little_nightmares/runs/znqne5lz"
         }
       ]
     }
@@ -471,7 +603,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 10,
-          "pts": 550.0
+          "pts": 550.0,
+          "t": 2562.085,
+          "v": "https://www.twitch.tv/videos/620347366",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z056829m"
         }
       ]
     }
@@ -487,7 +622,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 6,
-          "pts": 525.0
+          "pts": 525.0,
+          "t": 2694.96,
+          "v": "https://youtu.be/hwR2mfwmLMk?si=f4fksSbX-sIDiirl",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zqdo505m"
         }
       ]
     }
@@ -504,13 +642,19 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 9,
-          "pts": 420.0
+          "pts": 420.0,
+          "t": 2735.58,
+          "v": "https://youtu.be/6wYr4U7Nnk0",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yddwr9wy"
         }
       ],
       "rope": [
         {
           "p": 5,
-          "pts": 80.0
+          "pts": 80.0,
+          "t": 195.52,
+          "v": "https://youtu.be/snjKUfzChRI",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zq71939m"
         }
       ]
     }
@@ -526,7 +670,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 7,
-          "pts": 490.0
+          "pts": 490.0,
+          "t": 2721.51,
+          "v": "https://www.twitch.tv/videos/1954651683",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y8kvp11y"
         }
       ]
     }
@@ -542,7 +689,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 15,
-          "pts": 475.0
+          "pts": 475.0,
+          "t": 2651.367,
+          "v": "https://www.youtube.com/watch?v=Tu8khM03zvE&t=97s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y664xejy"
         }
       ]
     }
@@ -559,13 +709,19 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 20,
-          "pts": 400.0
+          "pts": 400.0,
+          "t": 2700.28,
+          "v": "https://youtu.be/KhHa_eujqMc",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y88v9gxy"
         }
       ],
       "dlc_any": [
         {
           "p": 7,
-          "pts": 70.0
+          "pts": 70.0,
+          "t": 3390.033,
+          "v": "https://youtu.be/4f6LszMkFJE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zgpx700z"
         }
       ]
     }
@@ -581,7 +737,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 16,
-          "pts": 460.0
+          "pts": 460.0,
+          "t": 2672.05,
+          "v": "https://www.twitch.tv/videos/719173405",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z15ek37y"
         }
       ]
     }
@@ -597,7 +756,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 18,
-          "pts": 430.0
+          "pts": 430.0,
+          "t": 2693.641,
+          "v": "https://www.youtube.com/watch?v=Ye7hy0dOSg0&t=194s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yor0xo0y"
         }
       ]
     }
@@ -613,7 +775,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 19,
-          "pts": 415.0
+          "pts": 415.0,
+          "t": 2698.67,
+          "v": "https://www.bilibili.com/video/BV1PV411d76Z/",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yw88j60y"
         }
       ]
     }
@@ -629,7 +794,10 @@ window.CONSOLE_DATA = [
       "nomes": [
         {
           "p": 3,
-          "pts": 405.0
+          "pts": 405.0,
+          "t": 2920.93,
+          "v": "https://youtu.be/wpSVCrh-m9s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zn13pq8m"
         }
       ]
     }
@@ -645,7 +813,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 21,
-          "pts": 395.0
+          "pts": 395.0,
+          "t": 2758.075,
+          "v": "https://www.twitch.tv/videos/1062267936",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yo7xn3dm"
         }
       ]
     }
@@ -661,7 +832,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 22,
-          "pts": 390.0
+          "pts": 390.0,
+          "t": 2803.3,
+          "v": "https://www.twitch.tv/videos/1274835476",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m36xxl4m"
         }
       ]
     }
@@ -677,7 +851,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 23,
-          "pts": 385.0
+          "pts": 385.0,
+          "t": 2806,
+          "v": "https://www.youtube.com/watch?v=UcOMXohrskI&list=PL-buFp9ZCSW7bGDzrsms2fDr2x0xW8eYz&index=9",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z1696gjm"
         }
       ]
     }
@@ -693,7 +870,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 10,
-          "pts": 385.0
+          "pts": 385.0,
+          "t": 2756.12,
+          "v": "https://www.twitch.tv/videos/1535708518",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yddx52wy"
         }
       ]
     }
@@ -709,7 +889,10 @@ window.CONSOLE_DATA = [
       "nomes": [
         {
           "p": 4,
-          "pts": 382.5
+          "pts": 382.5,
+          "t": 2976.499,
+          "v": "https://youtu.be/9roECzJhkLk",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zp4l5nvz"
         }
       ]
     }
@@ -725,7 +908,10 @@ window.CONSOLE_DATA = [
       "hundred": [
         {
           "p": 4,
-          "pts": 382.5
+          "pts": 382.5,
+          "t": 3391.91,
+          "v": "https://www.youtube.com/watch?v=s_lG83r8WQY",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z131k3jm"
         }
       ]
     }
@@ -741,7 +927,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 24,
-          "pts": 380.0
+          "pts": 380.0,
+          "t": 2869.72,
+          "v": "https://youtu.be/7t1g-t7zamw",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zx62kqkz"
         }
       ]
     }
@@ -757,7 +946,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 25,
-          "pts": 375.0
+          "pts": 375.0,
+          "t": 2869.72,
+          "v": "https://www.youtube.com/watch?v=7t1g-t7zamw&t=2807s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yjwqrvdm"
         }
       ]
     }
@@ -773,7 +965,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 11,
-          "pts": 374.5
+          "pts": 374.5,
+          "t": 2763.34,
+          "v": "https://www.twitch.tv/videos/1641467271",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z0l2659z"
         }
       ]
     }
@@ -789,7 +984,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 26,
-          "pts": 370.0
+          "pts": 370.0,
+          "t": 2874,
+          "v": "https://www.youtube.com/watch?v=XhpRRjBBsrE&list=PLtZRkqO7MdMn-kLFklP1cWnkhtCOeGrbW&index=5",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mk7lv73y"
         }
       ]
     }
@@ -805,7 +1003,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 27,
-          "pts": 365.0
+          "pts": 365.0,
+          "t": 2876.24,
+          "v": "https://www.twitch.tv/videos/1053024274",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y6d2jepm"
         }
       ]
     }
@@ -821,7 +1022,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 12,
-          "pts": 364.0
+          "pts": 364.0,
+          "t": 2795.52,
+          "v": "https://www.youtube.com/watch?v=7UH7EaDliAc",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z0rg129z"
         }
       ]
     }
@@ -837,7 +1041,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 28,
-          "pts": 360.0
+          "pts": 360.0,
+          "t": 2885.031,
+          "v": "https://youtu.be/FqtwAs2l3t8",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zpr766rm"
         }
       ]
     }
@@ -853,7 +1060,10 @@ window.CONSOLE_DATA = [
       "hundred": [
         {
           "p": 5,
-          "pts": 360.0
+          "pts": 360.0,
+          "t": 3481.77,
+          "v": "https://youtu.be/L0qLJs1mdS8",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yo42djjm"
         }
       ]
     }
@@ -869,7 +1079,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 29,
-          "pts": 355.0
+          "pts": 355.0,
+          "t": 2902,
+          "v": "https://youtu.be/5qD_almVkXM?si=bDFpDlcQvKrfcnN5",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y8p017wz"
         }
       ]
     }
@@ -885,7 +1098,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 13,
-          "pts": 353.5
+          "pts": 353.5,
+          "t": 2838,
+          "v": "https://www.twitch.tv/panpakez/v/1898375392?sr=a",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yon84e7z"
         }
       ]
     }
@@ -901,7 +1117,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 30,
-          "pts": 350.0
+          "pts": 350.0,
+          "t": 2904,
+          "v": "https://www.youtube.com/watch?v=huiMJU1fb8Q",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z5g79dgm"
         }
       ]
     }
@@ -917,7 +1136,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 31,
-          "pts": 345.0
+          "pts": 345.0,
+          "t": 2927.15,
+          "v": "https://youtu.be/dPI9UQa74xQ",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z0401pey"
         }
       ]
     }
@@ -933,7 +1155,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 14,
-          "pts": 343.0
+          "pts": 343.0,
+          "t": 2921.31,
+          "v": "https://www.youtube.com/watch?v=9fNKW5rZUFM",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z1xxop7m"
         }
       ]
     }
@@ -949,7 +1174,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 33,
-          "pts": 335.0
+          "pts": 335.0,
+          "t": 3038.72,
+          "v": "https://youtu.be/Cn0vFyAKBrs",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yvr47lxz"
         }
       ]
     }
@@ -965,7 +1193,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 15,
-          "pts": 332.5
+          "pts": 332.5,
+          "t": 2938.516,
+          "v": "https://youtu.be/bvqB_tJ8ojs?si=WH9RXlrAKshTv43Z",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y6jogr6m"
         }
       ]
     }
@@ -982,13 +1213,19 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 35,
-          "pts": 325.0
+          "pts": 325.0,
+          "t": 3106.49,
+          "v": "https://www.twitch.tv/videos/1424097678",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mr6wr24m"
         }
       ],
       "rope": [
         {
           "p": 12,
-          "pts": 5.2
+          "pts": 5.2,
+          "t": 231.72,
+          "v": "https://youtu.be/R4asGzazb_8",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zgdjg7dz"
         }
       ]
     }
@@ -1004,7 +1241,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 34,
-          "pts": 330.0
+          "pts": 330.0,
+          "t": 3048,
+          "v": "https://youtu.be/dA0viVkzfhs?si=gSRt7vIgX18R-Omb",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yoe7o8jz"
         }
       ]
     }
@@ -1020,7 +1260,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 16,
-          "pts": 322.0
+          "pts": 322.0,
+          "t": 2985.3,
+          "v": "https://youtu.be/WOht2vNMn6o",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zp85978y"
         }
       ]
     }
@@ -1036,7 +1279,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 36,
-          "pts": 320.0
+          "pts": 320.0,
+          "t": 3143.48,
+          "v": "https://youtu.be/PEDcPqZV9o4?t=1116",
+          "w": "https://www.speedrun.com/little_nightmares/runs/me15od3y"
         }
       ]
     }
@@ -1052,7 +1298,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 37,
-          "pts": 315.0
+          "pts": 315.0,
+          "t": 3149,
+          "v": "https://www.twitch.tv/videos/927971295",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yw0vnn3m"
         }
       ]
     }
@@ -1068,7 +1317,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 17,
-          "pts": 311.5
+          "pts": 311.5,
+          "t": 3001.76,
+          "v": "https://youtu.be/Ag9v4VEtrJE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zgg95xvz"
         }
       ]
     }
@@ -1084,7 +1336,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 38,
-          "pts": 310.0
+          "pts": 310.0,
+          "t": 3164.2,
+          "v": "https://youtu.be/fzS0ILq5gaE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/ydnv1wjm"
         }
       ]
     }
@@ -1100,7 +1355,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 39,
-          "pts": 305.0
+          "pts": 305.0,
+          "t": 3165.064,
+          "v": "https://www.twitch.tv/yumilil_/v/1139915770?sr=a",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z5dv0jgm"
         }
       ]
     }
@@ -1117,13 +1375,19 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 51,
-          "pts": 245.0
+          "pts": 245.0,
+          "t": 3407,
+          "v": "https://www.youtube.com/watch?v=qOmyGLn3dYE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m3w18vgy"
         }
       ],
       "dlc_any": [
         {
           "p": 9,
-          "pts": 60.0
+          "pts": 60.0,
+          "t": 3815,
+          "v": "https://www.youtube.com/watch?v=NwS0N9elbWE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y6glwj0m"
         }
       ]
     }
@@ -1139,7 +1403,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 18,
-          "pts": 301.0
+          "pts": 301.0,
+          "t": 3143,
+          "v": "https://www.twitch.tv/videos/1755235677",
+          "w": "https://www.speedrun.com/little_nightmares/runs/ydglp8xy"
         }
       ]
     }
@@ -1155,7 +1422,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 40,
-          "pts": 300.0
+          "pts": 300.0,
+          "t": 3171,
+          "v": "https://youtu.be/cFJ0dokvBQs?si=mcuGbTi3L6mtLO-z",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yo543l1z"
         }
       ]
     }
@@ -1171,7 +1441,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 41,
-          "pts": 295.0
+          "pts": 295.0,
+          "t": 3177.35,
+          "v": "https://youtu.be/RKM7bMPMh0w",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yww5n53y"
         }
       ]
     }
@@ -1187,7 +1460,10 @@ window.CONSOLE_DATA = [
       "nomes": [
         {
           "p": 8,
-          "pts": 292.5
+          "pts": 292.5,
+          "t": 3505,
+          "v": "https://youtu.be/dDESQWFQRrc",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y2qr6l6y"
         }
       ]
     }
@@ -1203,7 +1479,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 42,
-          "pts": 290.0
+          "pts": 290.0,
+          "t": 3179,
+          "v": "https://youtu.be/nFivg5mZO9Y?si=8rTDLCOPiuxhoFSl",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zq8od0xz"
         }
       ]
     }
@@ -1219,7 +1498,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 43,
-          "pts": 285.0
+          "pts": 285.0,
+          "t": 3183,
+          "v": "https://youtu.be/Gqb_f4xmOjo",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mk87pllm"
         }
       ]
     }
@@ -1235,7 +1517,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 44,
-          "pts": 280.0
+          "pts": 280.0,
+          "t": 3208,
+          "v": "https://youtu.be/oiflTytS6iA",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m3w0qv4y"
         }
       ]
     }
@@ -1251,7 +1536,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 21,
-          "pts": 276.5
+          "pts": 276.5,
+          "t": 3275,
+          "v": "https://youtube.com/watch?v=EvAheFolo5U&si=KPS09aIYVnQ08N72",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yvnp084m"
         }
       ]
     }
@@ -1267,7 +1555,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 45,
-          "pts": 275.0
+          "pts": 275.0,
+          "t": 3256,
+          "v": "https://m.youtube.com/watch?v=DcRqayLn0WE&t=4s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m3v3wxgz"
         }
       ]
     }
@@ -1283,7 +1574,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 22,
-          "pts": 273.0
+          "pts": 273.0,
+          "t": 3323,
+          "v": "https://youtu.be/AhvHj-CD7gg",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zgpk45nz"
         }
       ]
     }
@@ -1300,13 +1594,19 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 24,
-          "pts": 266.0
+          "pts": 266.0,
+          "t": 3476.64,
+          "v": "https://www.youtube.com/live/F3N9QGkoe5s?feature=share",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zpg7358z"
         }
       ],
       "rope": [
         {
           "p": 11,
-          "pts": 5.4
+          "pts": 5.4,
+          "t": 225.22,
+          "v": "https://youtu.be/dGvXymZjiew?si=VJVxR8VB_i75wl87",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z0xnxkez"
         }
       ]
     }
@@ -1322,7 +1622,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 46,
-          "pts": 270.0
+          "pts": 270.0,
+          "t": 3260,
+          "v": "https://www.youtube.com/watch?v=Ao-FxFphy9I",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y4evnq3m"
         }
       ]
     }
@@ -1338,7 +1641,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 23,
-          "pts": 269.5
+          "pts": 269.5,
+          "t": 3395.16,
+          "v": "https://youtu.be/79wRM71UAZo",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zppl58xz"
         }
       ]
     }
@@ -1354,7 +1660,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 47,
-          "pts": 265.0
+          "pts": 265.0,
+          "t": 3291.938,
+          "v": "https://www.youtube.com/watch?v=FkRM85FDxDA&t=1305s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z12q2ejy"
         }
       ]
     }
@@ -1370,7 +1679,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 25,
-          "pts": 262.5
+          "pts": 262.5,
+          "t": 3675.062,
+          "v": "https://youtu.be/um1DRdp4Z0A",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z1p1nxwz"
         }
       ]
     }
@@ -1386,7 +1698,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 48,
-          "pts": 260.0
+          "pts": 260.0,
+          "t": 3296.74,
+          "v": "https://youtu.be/cSjSJUJpQR0?si=7u6Y0v-RmuC90_0z",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mrpnnqgz"
         }
       ]
     }
@@ -1402,7 +1717,10 @@ window.CONSOLE_DATA = [
       "restricted": [
         {
           "p": 26,
-          "pts": 259.0
+          "pts": 259.0,
+          "t": 4027,
+          "v": "https://www.youtube.com/watch?v=QG-Dm3b1lGo&t=348s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y2xggw7m"
         }
       ]
     }
@@ -1418,7 +1736,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 49,
-          "pts": 255.0
+          "pts": 255.0,
+          "t": 3313.26,
+          "v": "https://youtu.be/JOLAvrTgjBQ",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yvr48e4z"
         }
       ]
     }
@@ -1434,7 +1755,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 50,
-          "pts": 250.0
+          "pts": 250.0,
+          "t": 3379,
+          "v": "https://youtu.be/LThHGS1UeFM?si=jy6rRKiCk4MGLNm0",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yo536g7z"
         }
       ]
     }
@@ -1450,7 +1774,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 52,
-          "pts": 240.0
+          "pts": 240.0,
+          "t": 3506,
+          "v": "https://www.twitch.tv/videos/777152844",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y91n69vm"
         }
       ]
     }
@@ -1466,7 +1793,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 53,
-          "pts": 235.0
+          "pts": 235.0,
+          "t": 3506.065,
+          "v": "https://www.twitch.tv/fishywishydoodoo/v/1224661443?sr=a&t=1s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m7w1r80z"
         }
       ]
     }
@@ -1482,7 +1812,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 54,
-          "pts": 230.0
+          "pts": 230.0,
+          "t": 3535.583,
+          "v": "https://youtu.be/m2uCnfPEgTE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yj1ode7y"
         }
       ]
     }
@@ -1498,7 +1831,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 55,
-          "pts": 225.0
+          "pts": 225.0,
+          "t": 3617.85,
+          "v": "https://youtu.be/-OdcGaEpLjU",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y8jv6k5z"
         }
       ]
     }
@@ -1514,7 +1850,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 56,
-          "pts": 220.0
+          "pts": 220.0,
+          "t": 3637.24,
+          "v": "https://www.youtube.com/watch?v=9_H4MzqFLN4&feature=youtu.be",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zgxe0k0m"
         }
       ]
     }
@@ -1530,7 +1869,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 57,
-          "pts": 215.0
+          "pts": 215.0,
+          "t": 4095,
+          "v": "https://www.twitch.tv/x_shadowgamez_x/v/1524417561?sr=a&t=5089s",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zgp6p1nz"
         }
       ]
     }
@@ -1546,7 +1888,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 58,
-          "pts": 210.0
+          "pts": 210.0,
+          "t": 4136,
+          "v": "https://youtu.be/vS0qwxXguY4",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y6694p6y"
         }
       ]
     }
@@ -1562,7 +1907,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 59,
-          "pts": 205.0
+          "pts": 205.0,
+          "t": 4275,
+          "v": "https://www.twitch.tv/kahunadude_/v/1759494534?sr=a",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mkv1w83y"
         }
       ]
     }
@@ -1578,7 +1926,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 60,
-          "pts": 200.0
+          "pts": 200.0,
+          "t": 4677.74,
+          "v": "https://youtu.be/SQvjsVpi5Ig",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yw37k83m"
         }
       ]
     }
@@ -1594,7 +1945,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 61,
-          "pts": 195.0
+          "pts": 195.0,
+          "t": 4721,
+          "v": "https://youtu.be/wheBvS0L5rY",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m77q1w4m"
         }
       ]
     }
@@ -1610,7 +1964,10 @@ window.CONSOLE_DATA = [
       "any": [
         {
           "p": 62,
-          "pts": 190.0
+          "pts": 190.0,
+          "t": 4773,
+          "v": "https://youtu.be/wXYfYIDJ-qc",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zp14l2gz"
         }
       ]
     }
@@ -1626,7 +1983,10 @@ window.CONSOLE_DATA = [
       "dlc_any": [
         {
           "p": 5,
-          "pts": 80.0
+          "pts": 80.0,
+          "t": 2932.033,
+          "v": "https://youtu.be/WzzBMqdOhsI",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y2vlv1jz"
         }
       ]
     }
@@ -1642,7 +2002,10 @@ window.CONSOLE_DATA = [
       "rope": [
         {
           "p": 6,
-          "pts": 75.0
+          "pts": 75.0,
+          "t": 196.18,
+          "v": "https://www.twitch.tv/videos/1261289066",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zp2861ny"
         }
       ]
     }
@@ -1658,7 +2021,10 @@ window.CONSOLE_DATA = [
       "rope": [
         {
           "p": 10,
-          "pts": 55.0
+          "pts": 55.0,
+          "t": 217.57,
+          "v": "https://www.youtube.com/watch?v=kwdE0Ch7KG0",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y8xo6wxm"
         }
       ]
     }
@@ -1674,7 +2040,10 @@ window.CONSOLE_DATA = [
       "rope": [
         {
           "p": 13,
-          "pts": 5.0
+          "pts": 5.0,
+          "t": 240.07,
+          "v": "https://www.youtube.com/watch?v=sAm9PTuU7QY",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mk6lo93z"
         }
       ]
     }
