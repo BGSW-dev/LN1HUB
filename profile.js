@@ -40,11 +40,11 @@
     { id: 'hazard', from: '#ffe45c', to: '#171307', angle: 120, ru: 'Опасность', en: 'Hazard' }
   ];
   const FRAMES = [
-    { id: 'none', ru: 'Без рамки', en: 'None' }, { id: 'ring', ru: 'Кольцо', en: 'Ring' }, { id: 'glow', ru: 'Свечение', en: 'Glow' }, { id: 'dash', ru: 'Пунктир', en: 'Dash' }, { id: 'spin', ru: 'Вращение', en: 'Spin' },
+    { id: 'none', ru: 'Без рамки', en: 'None' }, { id: 'ring', ru: 'Кольцо', en: 'Ring' }, { id: 'glow', ru: 'Свечение', en: 'Glow' }, { id: 'dash', ru: 'Пунктир', en: 'Dash' }, 
     { id: 'neon', ru: 'Неоновая пульсация', en: 'Neon pulse' }, { id: 'conic', ru: 'Вращающийся градиент', en: 'Conic gradient' }, { id: 'liquid', ru: 'Плавление', en: 'Liquid metal' }, { id: 'fire', ru: 'Огненное кольцо', en: 'Fire ring' }, { id: 'frost', ru: 'Ледяная корка', en: 'Frost' },
-    { id: 'glitch', ru: 'Глитч', en: 'Glitch' }, { id: 'orbit', ru: 'Орбита', en: 'Orbit' }, { id: 'double', ru: 'Двойное кольцо', en: 'Double ring' }, { id: 'triple', ru: 'Тройное кольцо', en: 'Triple ring' }, { id: 'inner', ru: 'Внутренняя тень', en: 'Inner shadow' },
+    { id: 'glitch', ru: 'Глитч', en: 'Glitch' }, { id: 'double', ru: 'Двойное кольцо', en: 'Double ring' }, { id: 'inner', ru: 'Внутренняя тень', en: 'Inner shadow' },
     { id: 'shadow', ru: 'Жёсткая тень', en: 'Hard shadow' }, { id: 'pulse', ru: 'Пульсирующее кольцо', en: 'Pulse ring' }, { id: 'comet', ru: 'Комета', en: 'Comet' }, { id: 'aurora', ru: 'Аврора', en: 'Aurora' }, { id: 'candy', ru: 'Конфета', en: 'Candy' },
-    { id: 'royal', ru: 'Королевская', en: 'Royal' }, { id: 'toxic', ru: 'Токсичная', en: 'Toxic' }, { id: 'ember', ru: 'Тлеющая', en: 'Ember' }, { id: 'cyber', ru: 'Киберпанк', en: 'Cyberpunk' }, { id: 'gold', ru: 'Золотая', en: 'Gold' },
+    { id: 'toxic', ru: 'Токсичная', en: 'Toxic' }, { id: 'gold', ru: 'Золотая', en: 'Gold' },
     { id: 'silver', ru: 'Серебряная', en: 'Silver' }, { id: 'blood', ru: 'Кровавая', en: 'Blood' }, { id: 'mono', ru: 'Монохром', en: 'Mono' }, { id: 'prism', ru: 'Призма', en: 'Prism' }, { id: 'static', ru: 'Статика', en: 'Static' }
   ];
   const SWATCHES = ['#f2c230', '#ff6b6b', '#ff9f43', '#2ecc71', '#1abc9c', '#3498db', '#9b59b6', '#ff78c4', '#e5e7eb', '#ffd700', '#00e5ff', '#00ff9d', '#7cff00', '#ff3d81', '#b537f2', '#6c7cff', '#38bdf8', '#34d399', '#f97316', '#ef4444', '#a3e635', '#22d3ee', '#f0abfc', '#facc15', '#94a3b8', '#f8fafc', '#78350f', '#312e81', '#0f766e', '#be123c'];
@@ -53,8 +53,8 @@
     { id: 'chakra', css: "'Chakra Petch', sans-serif", label: 'Chakra Petch' }, { id: 'teko', css: "'Teko', sans-serif", label: 'Teko' }, { id: 'russo', css: "'Russo One', sans-serif", label: 'Russo One' }, { id: 'bebas', css: "'Bebas Neue', sans-serif", label: 'Bebas Neue' }
   ];
   const COUNTRIES = [['',''],['RU','Russia'],['UA','Ukraine'],['BY','Belarus'],['KZ','Kazakhstan'],['US','United States'],['GB','United Kingdom'],['DE','Germany'],['FR','France'],['PL','Poland'],['NL','Netherlands'],['ES','Spain'],['IT','Italy'],['PT','Portugal'],['BR','Brazil'],['CA','Canada'],['AU','Australia'],['JP','Japan'],['KR','South Korea'],['CN','China'],['TR','Turkey'],['SE','Sweden'],['NO','Norway'],['FI','Finland'],['DK','Denmark'],['CZ','Czechia'],['SK','Slovakia'],['RO','Romania'],['BG','Bulgaria'],['RS','Serbia'],['HR','Croatia'],['SI','Slovenia'],['LV','Latvia'],['LT','Lithuania'],['EE','Estonia'],['GE','Georgia'],['AM','Armenia'],['AZ','Azerbaijan'],['UZ','Uzbekistan']];
-  const ANIMATIONS = [{ id: 'none', key: 'animNone' }, { id: 'pulse', key: 'animPulse' }, { id: 'float', key: 'animFloat' }, { id: 'glitch', key: 'animGlitch' }];
-  const PARTICLES = [{ id: 'none', key: 'particlesNone' }, { id: 'embers', key: 'particlesEmbers' }, { id: 'dust', key: 'particlesDust' }, { id: 'rain', key: 'particlesRain' }, { id: 'static', key: 'particlesStatic' }];
+  const ANIMATIONS = [{ id: 'none', key: 'animNone' }, { id: 'pulse', key: 'animPulse' }, { id: 'float', key: 'animFloat' }];
+  const PARTICLES = [{ id: 'none', key: 'particlesNone' }, { id: 'embers', key: 'particlesEmbers' }, { id: 'dust', key: 'particlesDust' }];
   const BADGES = { admin: ['Админ', 'Admin'], mod: ['Модератор', 'Moderator'], legend: ['Легенда', 'Legend'], founder: ['Основатель', 'Founder'], verified: ['Верифицирован', 'Verified'] };
   const CAT_NAMES = { any: ['Any%', 'Any%'], restricted: ['Any% Restricted', 'Any% Restricted'], rope: ['Rope%', 'Rope%'], nomes: ['All Nomes / Statues', 'All Nomes / Statues'], hundred: ['100%', '100%'], dlc_any: ['Any% All DLC', 'Any% All DLC'], il: ['IL', 'IL'], dlc_il: ['DLC IL', 'DLC IL'] };
   const CAT_ORDER = ['any', 'restricted', 'rope', 'nomes', 'hundred', 'dlc_any', 'il', 'dlc_il'];
@@ -65,7 +65,8 @@
   const cleanText = (s, max = 120) => String(s || '').replace(/[--]/g, '').trim().slice(0, max);
   const normId = (s) => String(s || '').toLowerCase();
   const optionName = (o) => o[lang()] || o.en || o.label || o.id;
-  const frameById = (id) => FRAMES.find((f) => f.id === id) || FRAMES[0];
+  const FRAME_ALIAS = { triple: 'double', royal: 'gold', orbit: 'comet', cyber: 'glitch', ember: 'fire', spin: 'conic' };
+  const frameById = (id) => FRAMES.find((f) => f.id === (FRAME_ALIAS[id] || id)) || FRAMES[0];
   const bannerById = (id) => BANNERS.find((b) => b.id === id) || BANNERS[0];
   const fontById = (id) => FONTS.find((f) => f.id === id) || FONTS[0];
   const countryName = (code) => (COUNTRIES.find((c) => c[0] === code) || [null, tr('noCountry')])[1];
@@ -82,7 +83,14 @@
   }
   function gradientCss(g) { return g && hex(g.from, '') && hex(g.to, '') ? `linear-gradient(${Number(g.angle) || 135}deg, ${hex(g.from)}, ${hex(g.to)})` : bannerById('dark').css; }
   function bannerCss(p) { const d = defaultDraft(p); return d.banner_preset === 'custom' ? gradientCss(d.banner_gradient) : bannerById(d.banner_preset).css; }
-  function stickerNode(value, cls) { if (!value) return null; const s = el('span', 'pf-sticker ' + cls); if (httpsUrl(value)) { const i = el('img'); i.src = value; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => s.remove(); s.append(i); } else s.textContent = Array.from(cleanText(value, 16)).slice(0, 4).join(''); return s; }
+  const EMOJI_RE = /\p{Extended_Pictographic}/u;
+  const graphemes = (s) => (typeof Intl !== 'undefined' && Intl.Segmenter) ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s), (x) => x.segment) : Array.from(s);
+  function normSticker(v) {
+    v = String(v || '').trim(); if (!v || /^https?:\/\//i.test(v)) return v;
+    const g = graphemes(v); const e = g.find((x) => EMOJI_RE.test(x));
+    return e ? e : g.slice(0, 3).join('');
+  }
+  function stickerNode(value, cls) { value = normSticker(value); if (!value) return null; const s = el('span', 'pf-sticker ' + cls); if (httpsUrl(value)) { const i = el('img'); i.src = value; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => s.remove(); s.append(i); } else { s.textContent = value; if (!EMOJI_RE.test(value)) s.classList.add('pf-sticker-text'); } return s; }
 
   function points(nick) {
     if (!nick) return null;
@@ -94,8 +102,9 @@
   function collectRecords(p) {
     const sources = [{ key: 'world', label: lang() === 'en' ? 'PC · World' : 'ПК · Мир', rows: window.WORLD_DATA || [] }, { key: 'ru', label: lang() === 'en' ? 'PC · Russian' : 'ПК · Русскоязычная', rows: window.RU_DATA || [] }, { key: 'console', label: lang() === 'en' ? 'Consoles' : 'Консоли', rows: window.CONSOLE_DATA || [] }];
     const out = [];
+    const seen = new Set();
     sources.forEach((src) => src.rows.filter((row) => recordMatches(row, p)).forEach((row) => {
-      Object.entries(row.det || {}).forEach(([cat, list]) => (list || []).forEach((d) => out.push({ cat, source: src.label, level: d.l || '', place: d.p || 0, pts: d.pts || 0 })));
+      Object.entries(row.det || {}).forEach(([cat, list]) => (list || []).forEach((d) => { const key = (src.key === 'console' ? 'c|' : 'p|') + cat + '|' + (d.l || ''); if (seen.has(key)) return; seen.add(key); out.push({ cat, source: src.label, level: d.l || '', place: d.p || 0, pts: d.pts || 0 }); }));
     }));
     const catIndex = (cat) => { const i = CAT_ORDER.indexOf(cat); return i < 0 ? 99 : i; };
     return out.sort((a, b) => catIndex(a.cat) - catIndex(b.cat) || (a.place || 9999) - (b.place || 9999) || b.pts - a.pts);
@@ -109,8 +118,8 @@
     if (d.name_color) w.style.setProperty('--pf-name', hex(d.name_color, '#f0f1f4'));
     if (d.username_color) w.style.setProperty('--pf-user', hex(d.username_color, '#a3a8b3'));
     w.style.setProperty('--pf-font', fontById(d.display_font).css);
-    if (d.profile_animation && d.profile_animation !== 'none') w.classList.add('fx-' + d.profile_animation);
-    if (d.particle_effect && d.particle_effect !== 'none') w.classList.add('fx-' + d.particle_effect);
+    if (ANIMATIONS.some((a) => a.id === d.profile_animation) && d.profile_animation !== 'none') w.classList.add('fx-' + d.profile_animation);
+    if (PARTICLES.some((x) => x.id === d.particle_effect) && d.particle_effect !== 'none') w.classList.add('fx-' + d.particle_effect);
     w.append(el('div', 'pf-card-fx'));
 
     const ban = el('div', 'pf-banner'); ban.style.background = bannerCss(d);
@@ -139,10 +148,8 @@
     if (bdBadges.children.length) head.append(bdBadges);
 
     const body = el('div', 'pf-body');
-    const tabs = el('div', 'pf-card-tabs'); tabs.setAttribute('role', 'tablist');
-    [['overview', tr('overview')], ['records', tr('records')]].forEach(([id, label]) => { const b = el('button', 'pf-card-tab', label); b.type = 'button'; b.dataset.tab = id; b.setAttribute('role', 'tab'); b.classList.toggle('active', cardTab === id); b.setAttribute('aria-selected', cardTab === id); b.addEventListener('click', () => { cardTab = id; cardTabSync(w); }); tabs.append(b); });
 
-    const overview = el('div', 'pf-pane-overview'); overview.hidden = cardTab !== 'overview';
+    const overview = el('div', 'pf-pane-overview');
     const bio = el('p', 'pf-bio', p.bio || tr('empty')); if (!p.bio) bio.classList.add('muted'); overview.append(bio);
     const st = el('div', 'pf-stats'); const pt = points(p.src_name);
     const s1 = el('div', 'pf-stat'); s1.append(el('span', 'pf-stat-l', tr('pts')), el('b', null, pt ? String(pt.pts) : '—'), el('small', null, pt ? tr('world') + ' · #' + pt.place : tr('noPts'))); st.append(s1);
@@ -150,13 +157,13 @@
     overview.append(st);
     if (p.created_at) overview.append(el('p', 'pf-since', tr('since') + new Date(p.created_at).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ru-RU')));
 
-    const records = el('div', 'pf-pane-records'); records.hidden = cardTab !== 'records';
+    const records = el('div', 'pf-pane-records'); records.append(el('h3', 'pf-section-title', tr('records')));
     const list = el('div', 'pf-records'); const recs = collectRecords(p);
     if (!recs.length) list.append(el('p', 'pf-bio muted', tr('noRecords')));
     recs.forEach((r) => { const row = el('div', 'pf-record'); const main = el('span', 'pf-record-main'); main.append(el('span', 'pf-record-cat', catLabel(r.cat, r.level)), el('span', 'pf-record-src', r.source)); row.append(main, el('span', 'pf-record-place', r.place ? '#' + r.place : '—'), el('span', 'pf-record-pts', '+' + (Number.isInteger(r.pts) ? r.pts : Number(r.pts || 0).toFixed(1)))); list.append(row); });
     records.append(list);
 
-    body.append(tabs, overview, records);
+    body.append(overview, records);
     w.append(ban, head, body);
     const s1n = stickerNode(d.sticker_1, 'pf-sticker-1'); if (s1n) w.append(s1n);
     const s2n = stickerNode(d.sticker_2, 'pf-sticker-2'); if (s2n) w.append(s2n);
@@ -173,10 +180,11 @@
     const close = el('button', 'pf-modal-close', '×'); close.type = 'button'; close.setAttribute('aria-label', tr('close')); close.addEventListener('click', () => m.close());
     head.append(title, close); const grid = el('div', 'pf-option-grid'); shell.append(head, grid); m.replaceChildren(shell);
     const add = (label, preview, selected, onSelect) => { const b = el('button', 'pf-option' + (selected ? ' selected' : '')); b.type = 'button'; b.append(preview, el('span', null, label)); b.addEventListener('click', () => { onSelect(); refreshEditorSelections(); m.close(); }); grid.append(b); };
-    if (type === 'frames') { title.textContent = tr('frame'); FRAMES.forEach((f) => { const p = el('span', 'pf-option-preview frame frame-' + f.id); if (f.id !== 'none') p.style.setProperty('--pf', hex(draft.accent)); add(optionName(f), p, draft.frame === f.id, () => { draft.frame = f.id; refreshPreview(); }); }); }
+    const ini = (draft.display_name || draft.username || '?').charAt(0).toUpperCase();
+    if (type === 'frames') { title.textContent = tr('frame'); FRAMES.forEach((f) => { const p = el('span', 'pf-ava pf-ava-mini frame-' + f.id); p.style.setProperty('--pf', hex(draft.accent)); const pin = el('span', 'pf-ava-in'); if (httpsUrl(draft.avatar_url)) { const im = el('img'); im.src = draft.avatar_url; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = () => { im.remove(); pin.textContent = ini; }; pin.append(im); } else pin.textContent = ini; p.append(pin); add(optionName(f), p, draft.frame === f.id, () => { draft.frame = f.id; refreshPreview(); }); }); }
     if (type === 'banners') { title.textContent = tr('banner'); BANNERS.forEach((b) => { const p = el('span', 'pf-option-preview banner'); p.style.background = b.css; add(optionName(b), p, draft.banner_preset === b.id, () => { draft.banner_preset = b.id; refreshPreview(); }); }); }
     if (type === 'accents') { title.textContent = tr('accent'); SWATCHES.forEach((c) => { const p = el('span', 'pf-option-preview swatch'); p.style.background = c; add(c, p, hex(draft.accent) === c, () => { draft.accent = c; refreshPreview(); }); }); }
-    if (type === 'fonts') { title.textContent = tr('font'); FONTS.forEach((f) => { const p = el('span', 'pf-option-preview font', 'Aa'); p.style.fontFamily = f.css; add(f.label, p, draft.display_font === f.id, () => { draft.display_font = f.id; refreshPreview(); }); }); }
+    if (type === 'fonts') { title.textContent = tr('font'); grid.classList.add('wide'); FONTS.forEach((f) => { const p = el('span', 'pf-option-preview font', draft.display_name || draft.username || 'Aa'); p.style.fontFamily = f.css; add(f.label, p, draft.display_font === f.id, () => { draft.display_font = f.id; refreshPreview(); }); }); }
     if (!m.open) m.showModal();
   }
   function refreshEditorSelections() { document.querySelectorAll('[data-picker-group]').forEach((g) => markSelected(g, g.dataset.pickerGroup, draft[g.dataset.pickerGroup])); }
@@ -212,7 +220,8 @@
       const fr = el('div', 'pf-field'); fr.append(el('span', null, tr('frame'))); const fl = el('div', 'pf-frames'); fl.dataset.pickerGroup = 'frame';
       FRAMES.slice(0, 8).forEach((f) => { const b = el('button', 'pf-frame-b', optionName(f)); b.type = 'button'; b.dataset.value = f.id; b.addEventListener('click', () => { draft.frame = f.id; refreshPreview(); markSelected(fl, 'frame', f.id); }); fl.append(b); });
       const moreF = el('button', 'pf-more-btn', tr('more')); moreF.type = 'button'; moreF.addEventListener('click', () => openPicker('frames')); fl.append(moreF); fr.append(fl); pane.append(fr);
-      pane.append(field(tr('sticker1'), bind(el('input'), 'sticker_1', 300)), field(tr('sticker2'), bind(el('input'), 'sticker_2', 300)));
+      const stIn = (k) => { const i = bind(el('input'), k, 300); i.addEventListener('change', () => { draft[k] = normSticker(i.value); i.value = draft[k]; refreshPreview(); }); return i; };
+      pane.append(field(tr('sticker1'), stIn('sticker_1')), field(tr('sticker2'), stIn('sticker_2')));
     }
 
     if (editTab === 'colors') {
@@ -278,7 +287,7 @@
     for (const k of ['avatar_url', 'banner_url']) if (d[k] && !httpsUrl(d[k])) { msg.textContent = tr('https'); return; }
     for (const k of ['sticker_1', 'sticker_2']) if (d[k] && /^(https?:)?\/\//i.test(d[k]) && !httpsUrl(d[k])) { msg.textContent = tr('https'); return; }
     if (d.country_code && !COUNTRIES.some((c) => c[0] === d.country_code)) d.country_code = '';
-    const patch = { username: d.username, display_name: cleanText(d.display_name, 40) || null, bio: cleanText(d.bio, 500) || null, src_name: cleanText(d.src_name, 40) || null, country_code: d.country_code || null, accent: hex(d.accent), banner_preset: d.banner_preset === 'custom' || BANNERS.some((b) => b.id === d.banner_preset) ? d.banner_preset : 'dark', frame: frameById(d.frame).id, card_style: d.card_style === 'glass' ? 'glass' : 'default', banner_url: d.banner_url || null, avatar_url: d.avatar_url || null, banner_gradient: d.banner_preset === 'custom' ? (d.banner_gradient || null) : null, name_color: d.name_color ? hex(d.name_color, '#f0f1f4') : null, username_color: d.username_color ? hex(d.username_color, '#a3a8b3') : null, display_font: fontById(d.display_font).id, sticker_1: cleanText(d.sticker_1, 300) || null, sticker_2: cleanText(d.sticker_2, 300) || null, profile_animation: ANIMATIONS.some((a) => a.id === d.profile_animation) ? d.profile_animation : 'none', particle_effect: PARTICLES.some((p) => p.id === d.particle_effect) ? d.particle_effect : 'none' };
+    const patch = { username: d.username, display_name: cleanText(d.display_name, 40) || null, bio: cleanText(d.bio, 500) || null, src_name: cleanText(d.src_name, 40) || null, country_code: d.country_code || null, accent: hex(d.accent), banner_preset: d.banner_preset === 'custom' || BANNERS.some((b) => b.id === d.banner_preset) ? d.banner_preset : 'dark', frame: frameById(d.frame).id, card_style: d.card_style === 'glass' ? 'glass' : 'default', banner_url: d.banner_url || null, avatar_url: d.avatar_url || null, banner_gradient: d.banner_preset === 'custom' ? (d.banner_gradient || null) : null, name_color: d.name_color ? hex(d.name_color, '#f0f1f4') : null, username_color: d.username_color ? hex(d.username_color, '#a3a8b3') : null, display_font: fontById(d.display_font).id, sticker_1: normSticker(cleanText(d.sticker_1, 300)) || null, sticker_2: normSticker(cleanText(d.sticker_2, 300)) || null, profile_animation: ANIMATIONS.some((a) => a.id === d.profile_animation) ? d.profile_animation : 'none', particle_effect: PARTICLES.some((p) => p.id === d.particle_effect) ? d.particle_effect : 'none' };
     if (canModerate()) patch.title = cleanText(d.title, 48) || null;
     msg.textContent = tr('saving');
     const { error } = await sb.from('profiles').update(patch).eq('id', target.id);

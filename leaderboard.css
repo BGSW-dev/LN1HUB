@@ -192,3 +192,5 @@
   .lbn-player-tip { transition: none; }
   .lbn-mini-badge { transition: none; }
 }
+
+.lbn-mini-badges { display: none !important; }
