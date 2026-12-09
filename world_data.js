@@ -1051,18 +1051,18 @@ window.WORLD_DATA = [
   },
   {
     "name": "NechLei",
-    "points": 832.0,
+    "points": 827.0,
     "avatar": "https://www.speedrun.com/static/user/8g5pderj/image?v=ab47df3",
     "cats": {
-      "any": 310.0,
+      "any": 305.0,
       "restricted": 252.0,
       "nomes": 270.0
     },
     "det": {
       "any": [
         {
-          "p": 38,
-          "pts": 310.0,
+          "p": 39,
+          "pts": 305.0,
           "t": 2251.2,
           "v": "https://www.youtube.com/watch?v=6YX6aRKCgZM",
           "w": "https://www.speedrun.com/little_nightmares/runs/yl738nnm"
@@ -1140,17 +1140,17 @@ window.WORLD_DATA = [
   },
   {
     "name": "sugarplumthedog",
-    "points": 795.0,
+    "points": 790.0,
     "avatar": "https://www.speedrun.com/static/user/xylyo3nj/image?v=356be12",
     "cats": {
-      "any": 255.0,
+      "any": 250.0,
       "dlc_any": 540.0
     },
     "det": {
       "any": [
         {
-          "p": 49,
-          "pts": 255.0,
+          "p": 50,
+          "pts": 250.0,
           "t": 2322.23,
           "v": "https://youtu.be/lsmNnzfkGnI?si=No28yFrDuIUTjXVn",
           "w": "https://www.speedrun.com/little_nightmares/runs/m3j0x2dz"
@@ -1524,17 +1524,17 @@ window.WORLD_DATA = [
   },
   {
     "name": "DozoKing",
-    "points": 616.5,
+    "points": 611.5,
     "avatar": "https://www.speedrun.com/static/user/j2y4w078/image?v=38060da",
     "cats": {
-      "any": 305.0,
+      "any": 300.0,
       "restricted": 311.5
     },
     "det": {
       "any": [
         {
-          "p": 39,
-          "pts": 305.0,
+          "p": 40,
+          "pts": 300.0,
           "t": 2253.1,
           "v": "https://youtu.be/NFcpo_HDuig",
           "w": "https://www.speedrun.com/little_nightmares/runs/zpdg42xz"
@@ -1595,6 +1595,35 @@ window.WORLD_DATA = [
           "t": 179.63,
           "v": "https://youtu.be/vsrOZbCREWw",
           "w": "https://www.speedrun.com/little_nightmares/runs/yjp33lny"
+        }
+      ]
+    }
+  },
+  {
+    "name": "hashie",
+    "points": 566.5,
+    "avatar": "https://www.speedrun.com/static/user/jn9yndwx/image?v=d8d9041",
+    "cats": {
+      "any": 325.0,
+      "restricted": 241.5
+    },
+    "det": {
+      "any": [
+        {
+          "p": 35,
+          "pts": 325.0,
+          "t": 2213.63,
+          "v": "https://youtu.be/5IfwiRmPsCM",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z0g55eey"
+        }
+      ],
+      "restricted": [
+        {
+          "p": 31,
+          "pts": 241.5,
+          "t": 2607.8,
+          "v": "https://www.twitch.tv/videos/1659458557",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yod17v0m"
         }
       ]
     }
@@ -1806,35 +1835,6 @@ window.WORLD_DATA = [
           "t": 2548.356,
           "v": "https://www.twitch.tv/videos/1079139572",
           "w": "https://www.speedrun.com/little_nightmares/runs/y6dwx00m"
-        }
-      ]
-    }
-  },
-  {
-    "name": "hashie",
-    "points": 476.5,
-    "avatar": "https://www.speedrun.com/static/user/jn9yndwx/image?v=d8d9041",
-    "cats": {
-      "any": 235.0,
-      "restricted": 241.5
-    },
-    "det": {
-      "any": [
-        {
-          "p": 53,
-          "pts": 235.0,
-          "t": 2353.37,
-          "v": "https://youtu.be/xLk82JDpM3c?si=p9iXg27vGFG2n2I3",
-          "w": "https://www.speedrun.com/little_nightmares/runs/y2442qjz"
-        }
-      ],
-      "restricted": [
-        {
-          "p": 31,
-          "pts": 241.5,
-          "t": 2607.8,
-          "v": "https://www.twitch.tv/videos/1659458557",
-          "w": "https://www.speedrun.com/little_nightmares/runs/yod17v0m"
         }
       ]
     }
@@ -2156,35 +2156,6 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "Lucifer",
-    "points": 400.0,
-    "avatar": null,
-    "cats": {
-      "any": 315.0,
-      "dlc_any": 85.0
-    },
-    "det": {
-      "any": [
-        {
-          "p": 37,
-          "pts": 315.0,
-          "t": 2241.33,
-          "v": "https://www.bilibili.com/video/BV18T4y1F7FZ",
-          "w": "https://www.speedrun.com/little_nightmares/runs/y91nw8nm"
-        }
-      ],
-      "dlc_any": [
-        {
-          "p": 4,
-          "pts": 85.0,
-          "t": 2506.1,
-          "v": "https://www.bilibili.com/video/BV1MD4y1X7Ru",
-          "w": "https://www.speedrun.com/little_nightmares/runs/zn3j3k7y"
-        }
-      ]
-    }
-  },
-  {
     "name": "FreakyO_o",
     "points": 395.0,
     "avatar": null,
@@ -2199,6 +2170,35 @@ window.WORLD_DATA = [
           "t": 2110.21,
           "v": "https://www.twitch.tv/videos/1168806187",
           "w": "https://www.speedrun.com/little_nightmares/runs/zgr8jxnm"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Lucifer",
+    "points": 395.0,
+    "avatar": null,
+    "cats": {
+      "any": 310.0,
+      "dlc_any": 85.0
+    },
+    "det": {
+      "any": [
+        {
+          "p": 38,
+          "pts": 310.0,
+          "t": 2241.33,
+          "v": "https://www.bilibili.com/video/BV18T4y1F7FZ",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y91nw8nm"
+        }
+      ],
+      "dlc_any": [
+        {
+          "p": 4,
+          "pts": 85.0,
+          "t": 2506.1,
+          "v": "https://www.bilibili.com/video/BV1MD4y1X7Ru",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zn3j3k7y"
         }
       ]
     }
@@ -2483,25 +2483,6 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "kakashihataek",
-    "points": 325.0,
-    "avatar": "https://www.speedrun.com/static/user/8vk495vj/image?v=11b21c2",
-    "cats": {
-      "any": 325.0
-    },
-    "det": {
-      "any": [
-        {
-          "p": 35,
-          "pts": 325.0,
-          "t": 2220.79,
-          "v": "https://youtu.be/ZXSdiCaB_ww",
-          "w": "https://www.speedrun.com/little_nightmares/runs/ywwedg9y"
-        }
-      ]
-    }
-  },
-  {
     "name": "xerobu",
     "points": 322.0,
     "avatar": "https://www.speedrun.com/static/user/qjnwmz1j/image?v=c0bd3b4",
@@ -2521,9 +2502,9 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "ZeHalf",
+    "name": "kakashihataek",
     "points": 320.0,
-    "avatar": "https://www.speedrun.com/static/user/jnzqnwwj/image?v=06ba900",
+    "avatar": "https://www.speedrun.com/static/user/8vk495vj/image?v=11b21c2",
     "cats": {
       "any": 320.0
     },
@@ -2532,6 +2513,25 @@ window.WORLD_DATA = [
         {
           "p": 36,
           "pts": 320.0,
+          "t": 2220.79,
+          "v": "https://youtu.be/ZXSdiCaB_ww",
+          "w": "https://www.speedrun.com/little_nightmares/runs/ywwedg9y"
+        }
+      ]
+    }
+  },
+  {
+    "name": "ZeHalf",
+    "points": 315.0,
+    "avatar": "https://www.speedrun.com/static/user/jnzqnwwj/image?v=06ba900",
+    "cats": {
+      "any": 315.0
+    },
+    "det": {
+      "any": [
+        {
+          "p": 37,
+          "pts": 315.0,
           "t": 2223,
           "v": "https://www.twitch.tv/videos/1003854329",
           "w": "https://www.speedrun.com/little_nightmares/runs/zxg271ky"
@@ -2598,27 +2598,8 @@ window.WORLD_DATA = [
   },
   {
     "name": "Funkypeanut",
-    "points": 300.0,
-    "avatar": "https://www.speedrun.com/static/user/j52g4nwj/image?v=8b7dbad",
-    "cats": {
-      "any": 300.0
-    },
-    "det": {
-      "any": [
-        {
-          "p": 40,
-          "pts": 300.0,
-          "t": 2254.64,
-          "v": "https://www.youtube.com/watch?v=AIXHiQP0tqE",
-          "w": "https://www.speedrun.com/little_nightmares/runs/m76o840y"
-        }
-      ]
-    }
-  },
-  {
-    "name": "Thobi",
     "points": 295.0,
-    "avatar": "https://www.speedrun.com/static/user/j46247m8/image?v=40a04dc",
+    "avatar": "https://www.speedrun.com/static/user/j52g4nwj/image?v=8b7dbad",
     "cats": {
       "any": 295.0
     },
@@ -2627,9 +2608,9 @@ window.WORLD_DATA = [
         {
           "p": 41,
           "pts": 295.0,
-          "t": 2272.91,
-          "v": "https://www.twitch.tv/videos/1894642664",
-          "w": "https://www.speedrun.com/little_nightmares/runs/z1l7rr7m"
+          "t": 2254.64,
+          "v": "https://www.youtube.com/watch?v=AIXHiQP0tqE",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m76o840y"
         }
       ]
     }
@@ -2673,9 +2654,9 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "Kaleva",
+    "name": "Thobi",
     "points": 290.0,
-    "avatar": "https://www.speedrun.com/static/user/0jmz5pox/image?v=6523571",
+    "avatar": "https://www.speedrun.com/static/user/j46247m8/image?v=40a04dc",
     "cats": {
       "any": 290.0
     },
@@ -2684,9 +2665,9 @@ window.WORLD_DATA = [
         {
           "p": 42,
           "pts": 290.0,
-          "t": 2277.01,
-          "v": "https://www.youtube.com/watch?v=RH9r5ne8Gzo",
-          "w": "https://www.speedrun.com/little_nightmares/runs/yo0oo50y"
+          "t": 2272.91,
+          "v": "https://www.twitch.tv/videos/1894642664",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z1l7rr7m"
         }
       ]
     }
@@ -2722,9 +2703,9 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "BorklSnorkl",
+    "name": "Kaleva",
     "points": 285.0,
-    "avatar": null,
+    "avatar": "https://www.speedrun.com/static/user/0jmz5pox/image?v=6523571",
     "cats": {
       "any": 285.0
     },
@@ -2733,15 +2714,15 @@ window.WORLD_DATA = [
         {
           "p": 43,
           "pts": 285.0,
-          "t": 2286.28,
-          "v": "https://www.twitch.tv/videos/969349459",
-          "w": "https://www.speedrun.com/little_nightmares/runs/y424j83m"
+          "t": 2277.01,
+          "v": "https://www.youtube.com/watch?v=RH9r5ne8Gzo",
+          "w": "https://www.speedrun.com/little_nightmares/runs/yo0oo50y"
         }
       ]
     }
   },
   {
-    "name": "Tjerrie",
+    "name": "BorklSnorkl",
     "points": 280.0,
     "avatar": null,
     "cats": {
@@ -2752,9 +2733,9 @@ window.WORLD_DATA = [
         {
           "p": 44,
           "pts": 280.0,
-          "t": 2299.877,
-          "v": "https://www.youtube.com/watch?v=QVZkiMTmuqg&feature=youtu.be",
-          "w": "https://www.speedrun.com/little_nightmares/runs/z18kr0gy"
+          "t": 2286.28,
+          "v": "https://www.twitch.tv/videos/969349459",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y424j83m"
         }
       ]
     }
@@ -2817,7 +2798,7 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "Jackalak",
+    "name": "Tjerrie",
     "points": 275.0,
     "avatar": null,
     "cats": {
@@ -2828,9 +2809,9 @@ window.WORLD_DATA = [
         {
           "p": 45,
           "pts": 275.0,
-          "t": 2302.77,
-          "v": "https://youtu.be/P183pj5urhU",
-          "w": "https://www.speedrun.com/little_nightmares/runs/zqe7lwrz"
+          "t": 2299.877,
+          "v": "https://www.youtube.com/watch?v=QVZkiMTmuqg&feature=youtu.be",
+          "w": "https://www.speedrun.com/little_nightmares/runs/z18kr0gy"
         }
       ]
     }
@@ -2855,9 +2836,9 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "DiedToGravity",
+    "name": "Jackalak",
     "points": 270.0,
-    "avatar": "https://www.speedrun.com/static/user/8l3dgr48/image?v=0f63952",
+    "avatar": null,
     "cats": {
       "any": 270.0
     },
@@ -2866,9 +2847,9 @@ window.WORLD_DATA = [
         {
           "p": 46,
           "pts": 270.0,
-          "t": 2307.59,
-          "v": "https://www.youtube.com/watch?v=61y4MJdgJlo",
-          "w": "https://www.speedrun.com/little_nightmares/runs/m76jdw9y"
+          "t": 2302.77,
+          "v": "https://youtu.be/P183pj5urhU",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zqe7lwrz"
         }
       ]
     }
@@ -2893,9 +2874,9 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "Kenhie",
+    "name": "DiedToGravity",
     "points": 265.0,
-    "avatar": "https://www.speedrun.com/static/user/y8d19nm8/image?v=e2441b8",
+    "avatar": "https://www.speedrun.com/static/user/8l3dgr48/image?v=0f63952",
     "cats": {
       "any": 265.0
     },
@@ -2904,9 +2885,9 @@ window.WORLD_DATA = [
         {
           "p": 47,
           "pts": 265.0,
-          "t": 2314.091,
-          "v": "https://youtu.be/xE-2j4MXSjM",
-          "w": "https://www.speedrun.com/little_nightmares/runs/m3gxj1qz"
+          "t": 2307.59,
+          "v": "https://www.youtube.com/watch?v=61y4MJdgJlo",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m76jdw9y"
         }
       ]
     }
@@ -2931,9 +2912,9 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "flyingace678",
+    "name": "Kenhie",
     "points": 260.0,
-    "avatar": "https://www.speedrun.com/static/user/kjpq570x/image?v=a58df8d",
+    "avatar": "https://www.speedrun.com/static/user/y8d19nm8/image?v=e2441b8",
     "cats": {
       "any": 260.0
     },
@@ -2942,9 +2923,9 @@ window.WORLD_DATA = [
         {
           "p": 48,
           "pts": 260.0,
-          "t": 2315.36,
-          "v": "https://www.twitch.tv/videos/1286677036",
-          "w": "https://www.speedrun.com/little_nightmares/runs/mr629o8m"
+          "t": 2314.091,
+          "v": "https://youtu.be/xE-2j4MXSjM",
+          "w": "https://www.speedrun.com/little_nightmares/runs/m3gxj1qz"
         }
       ]
     }
@@ -3028,28 +3009,28 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "Purr",
-    "points": 250.0,
-    "avatar": "https://www.speedrun.com/static/user/jp4domyj/image?v=79bf09d",
+    "name": "flyingace678",
+    "points": 255.0,
+    "avatar": "https://www.speedrun.com/static/user/kjpq570x/image?v=a58df8d",
     "cats": {
-      "any": 250.0
+      "any": 255.0
     },
     "det": {
       "any": [
         {
-          "p": 50,
-          "pts": 250.0,
-          "t": 2329.79,
-          "v": "https://www.youtube.com/watch?v=hrAhLy4lvIQ",
-          "w": "https://www.speedrun.com/little_nightmares/runs/ydnl00jm"
+          "p": 49,
+          "pts": 255.0,
+          "t": 2315.36,
+          "v": "https://www.twitch.tv/videos/1286677036",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mr629o8m"
         }
       ]
     }
   },
   {
-    "name": "Ayashiro",
+    "name": "Purr",
     "points": 245.0,
-    "avatar": "https://www.speedrun.com/static/user/8l43rvvj/image?v=b06c425",
+    "avatar": "https://www.speedrun.com/static/user/jp4domyj/image?v=79bf09d",
     "cats": {
       "any": 245.0
     },
@@ -3058,9 +3039,9 @@ window.WORLD_DATA = [
         {
           "p": 51,
           "pts": 245.0,
-          "t": 2337.8,
-          "v": "https://www.youtube.com/watch?v=wH3WBW_KHYQ",
-          "w": "https://www.speedrun.com/little_nightmares/runs/y2k2j5wy"
+          "t": 2329.79,
+          "v": "https://www.youtube.com/watch?v=hrAhLy4lvIQ",
+          "w": "https://www.speedrun.com/little_nightmares/runs/ydnl00jm"
         }
       ]
     }
@@ -3085,9 +3066,9 @@ window.WORLD_DATA = [
     }
   },
   {
-    "name": "iLL_Pazzo",
+    "name": "Ayashiro",
     "points": 240.0,
-    "avatar": "https://www.speedrun.com/static/user/8vkonmnj/image?v=653867c",
+    "avatar": "https://www.speedrun.com/static/user/8l43rvvj/image?v=b06c425",
     "cats": {
       "any": 240.0
     },
@@ -3096,9 +3077,9 @@ window.WORLD_DATA = [
         {
           "p": 52,
           "pts": 240.0,
-          "t": 2339.78,
-          "v": "https://www.youtube.com/watch?v=6nmAvgenfmY",
-          "w": "https://www.speedrun.com/little_nightmares/runs/mk1n6qvy"
+          "t": 2337.8,
+          "v": "https://www.youtube.com/watch?v=wH3WBW_KHYQ",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y2k2j5wy"
         }
       ]
     }
@@ -3183,6 +3164,25 @@ window.WORLD_DATA = [
           "t": 2609.49,
           "v": "https://www.youtube.com/watch?v=JMUCRo61IOY",
           "w": "https://www.speedrun.com/little_nightmares/runs/y20ogx5m"
+        }
+      ]
+    }
+  },
+  {
+    "name": "iLL_Pazzo",
+    "points": 235.0,
+    "avatar": "https://www.speedrun.com/static/user/8vkonmnj/image?v=653867c",
+    "cats": {
+      "any": 235.0
+    },
+    "det": {
+      "any": [
+        {
+          "p": 53,
+          "pts": 235.0,
+          "t": 2339.78,
+          "v": "https://www.youtube.com/watch?v=6nmAvgenfmY",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mk1n6qvy"
         }
       ]
     }
