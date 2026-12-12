@@ -1,6 +1,8 @@
 import requests
 import time
 import json
+import sys
+from datetime import datetime, timezone
 
 GAME_ID = "j1lewj6g"
 API_URL = "https://www.speedrun.com/api/v1"
@@ -30,35 +32,46 @@ DLC_LEVELS = [
     {"name": "The Residence", "id": "69z22mx9"},
 ]
 
+# Категории, которые обязаны присутствовать в итоговых данных.
+# Если хотя бы одна не загрузилась — snapshot не публикуется.
+EXPECTED_CATS = ["any", "dlc_any", "restricted", "rope", "nomes", "hundred", "il", "dlc_il"]
+
+# Защита от частично загруженных данных: ниже этого числа игроков — ошибка.
+MIN_WORLD_PLAYERS = 100
+
 sess = requests.Session()
-sess.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+sess.headers.update({"User-Agent": "LN1HUB-leaderboard-updater (https://github.com/BGSW-dev/LN1HUB)"})
 
 def fetch_api(endpoint):
+    """Загружает endpoint. При любой ошибке после ретраев — RuntimeError.
+
+    Пустой список возвращается только при честном пустом ответе API,
+    поэтому сбой сети/API больше не может тихо превратиться в пустую категорию.
+    """
     url = f"{API_URL}/{endpoint}"
     backoff = 3
+    last_error = "unknown"
     for attempt in range(5):
         try:
             time.sleep(1.2)
             r = sess.get(url, timeout=15)
-            
             if r.status_code == 200:
                 return r.json().get("data", [])
             elif r.status_code in (420, 429):
                 print(f"  [!] Лимит запросов. Ждем {backoff} сек...")
+                last_error = f"rate limit ({r.status_code})"
                 time.sleep(backoff)
                 backoff *= 2
                 continue
-            elif r.status_code == 404:
-                return []
             else:
-                print(f"⚠️ Ошибка API {r.status_code}: {endpoint}")
-                return []
-                
-        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
-            print(f"  [!] Таймаут. Ждем {backoff} сек...")
+                # Включая 404: для наших фиксированных ID это сломанный конфиг.
+                raise RuntimeError(f"speedrun.com API вернул {r.status_code} для {endpoint}")
+        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError) as e:
+            print(f"  [!] Таймаут/сеть. Ждем {backoff} сек...")
+            last_error = str(e)
             time.sleep(backoff)
             backoff *= 2
-    return []
+    raise RuntimeError(f"Не удалось загрузить {endpoint}: {last_error}")
 
 def calc_pts(place, category):
     if place <= 10:
@@ -68,7 +81,7 @@ def calc_pts(place, category):
     else:
         base = 400 - (place - 20) * 5
         if base < 0: base = 0
-        
+
     if category == 'any':
         pts = base * 1.0
     elif category == 'restricted':
@@ -82,163 +95,200 @@ def calc_pts(place, category):
     elif category == 'rope':
         pts = base * (0.1 if place <= 10 else 0.01)
     elif category == 'all_nomes':
-        pts = base * 0.45 
-    elif category == 'hundred':
         pts = base * 0.45
+    elif category == 'hundred':
+        pts = base * 0.5
     else:
         pts = 0
-        
+
     return max(2.0, round(pts, 1))
 
 def fetch_all_runs(cat_id=None, level_id=None):
     all_runs = []
     offset = 0
-    
+
     if level_id:
         base_endpoint = f"runs?level={level_id}&status=verified&max=200&embed=players"
     else:
         base_endpoint = f"runs?category={cat_id}&status=verified&max=200&embed=players"
-        
+
     while True:
         endpoint = f"{base_endpoint}&offset={offset}"
         data = fetch_api(endpoint)
         if not data: break
-        
+
         all_runs.extend(data)
         if len(data) < 200: break
         offset += 200
-    
+
     return all_runs
+
+def rank_best(best):
+    """best: key -> (t, avatar, extra).
+
+    Возвращает [(key, place, t, avatar, extra)] по возрастанию времени.
+    Равные времена получают одинаковое место (competition ranking: 1, 2, 2, 4).
+    """
+    order = sorted(best.items(), key=lambda kv: kv[1][0])
+    out = []
+    prev_t = None
+    place = 0
+    for i, (key, val) in enumerate(order, 1):
+        if prev_t is None or val[0] != prev_t:
+            place = i
+        prev_t = val[0]
+        out.append((key, place, val[0], val[1], val[2]))
+    return out
+
+CAT_KEYS = {"all_nomes": "nomes", "hundred": "hundred"}
+
+def add_points(players, key, name, avatar, pts, category, place=None, label=None, extra=None):
+    if not key: return
+    if key not in players:
+        players[key] = {"sid": key, "name": name, "points": 0.0, "avatar": avatar, "cats": {}}
+    d = players[key]
+    d["name"] = name
+    d["points"] += pts
+    ckey = CAT_KEYS.get(category, category)
+    d["cats"][ckey] = d["cats"].get(ckey, 0.0) + pts
+    det = {"p": place, "pts": round(pts, 1)}
+    if label: det["l"] = label
+    if extra: det.update(extra)
+    d.setdefault("det", {}).setdefault(ckey, []).append(det)
+    if not d["avatar"] and avatar:
+        d["avatar"] = avatar
+
+def process_runs(runs, category, players, cplayers, label=None):
+    _process(runs, category, players, False, label)
+    _process(runs, category, cplayers, True, label)
+
+def _process(runs, category, target, console, label=None):
+    best = {}
+    names = {}
+    for run in runs:
+        platform = run.get("values", {}).get(PLATFORM_VAR_ID)
+        if console:
+            if platform is None or platform == PLATFORM_VAL_ID:
+                continue
+        elif platform is not None and platform != PLATFORM_VAL_ID:
+            continue
+
+        players_field = run.get("players")
+        if not players_field: continue
+        players_list = players_field.get("data", []) if isinstance(players_field, dict) else players_field
+        if len(players_list) != 1: continue
+
+        p = players_list[0]
+        if not isinstance(p, dict) or "names" not in p: continue
+        name = p["names"].get("international")
+        if not name: continue
+
+        # Идентификатор игрока — стабильный speedrun.com user id,
+        # ник (он может меняться) используется только для отображения.
+        key = p.get("id") or name.lower()
+        names[key] = name
+
+        avatar = p.get("assets", {}).get("image", {}).get("uri", "")
+        t = run["times"]["primary_t"]
+
+        links = (run.get("videos") or {}).get("links") or []
+        video = (links[0].get("uri") if links and isinstance(links[0], dict) else "") or ""
+        extra = {"t": t}
+        if video: extra["v"] = video
+        if run.get("weblink"): extra["w"] = run["weblink"]
+        if key not in best or t < best[key][0]:
+            best[key] = (t, avatar, extra)
+
+    for key, place, t, avatar, extra in rank_best(best):
+        pts = calc_pts(place, category)
+        add_points(target, key, names[key], avatar, pts, category, place, label, extra)
+
+def pack(d):
+    out = {"name": d["name"], "points": round(d["points"], 1), "avatar": d["avatar"],
+           "cats": {k: round(v, 1) for k, v in d["cats"].items()},
+           "det": d.get("det", {})}
+    if d.get("sid"):
+        out["sid"] = d["sid"]
+    return out
+
+def write_js(path, assignments):
+    with open(path, "w", encoding="utf-8") as f:
+        for var, value in assignments:
+            f.write(f"window.{var} = ")
+            json.dump(value, f, ensure_ascii=False, indent=2)
+            f.write(";\n")
 
 def main():
     print("Загрузка данных с speedrun.com...")
     players = {}
     cplayers = {}
 
-    CAT_KEYS = {"all_nomes": "nomes", "hundred": "hundred"}
-
-    def add_points(players, name, avatar, pts, category, place=None, label=None, extra=None):
-        if not name: return
-        if name not in players:
-            players[name] = {"points": 0.0, "avatar": avatar, "cats": {}}
-        players[name]["points"] += pts
-        key = CAT_KEYS.get(category, category)
-        players[name]["cats"][key] = players[name]["cats"].get(key, 0.0) + pts
-        d = {"p": place, "pts": round(pts, 1)}
-        if label: d["l"] = label
-        if extra: d.update(extra)
-        players[name].setdefault("det", {}).setdefault(key, []).append(d)
-        if not players[name]["avatar"] and avatar:
-            players[name]["avatar"] = avatar
-
-    def process_runs(runs, category, label=None):
-        _process(runs, category, players, False, label)
-        _process(runs, category, cplayers, True, label)
-
-    def _process(runs, category, target, console, label=None):
-        best = {}
-        for run in runs:
-            platform = run.get("values", {}).get(PLATFORM_VAR_ID)
-            if console:
-                if platform is None or platform == PLATFORM_VAL_ID:
-                    continue
-            elif platform is not None and platform != PLATFORM_VAL_ID:
-                continue
-
-            players_field = run.get("players")
-            if not players_field: continue
-            players_list = players_field.get("data", []) if isinstance(players_field, dict) else players_field
-            if len(players_list) != 1: continue
-            
-            p = players_list[0]
-            if not isinstance(p, dict) or "names" not in p: continue
-            name = p["names"].get("international")
-            if not name: continue
-            
-            avatar = p.get("assets", {}).get("image", {}).get("uri", "")
-            t = run["times"]["primary_t"]
-            
-            links = (run.get("videos") or {}).get("links") or []
-            video = (links[0].get("uri") if links and isinstance(links[0], dict) else "") or ""
-            extra = {"t": t}
-            if video: extra["v"] = video
-            if run.get("weblink"): extra["w"] = run["weblink"]
-            if name not in best or t < best[name][0]:
-                best[name] = (t, avatar, extra)
-        
-        sorted_runs = sorted(best.items(), key=lambda x: x[1][0])
-        for place, (name, (t, avatar, extra)) in enumerate(sorted_runs, 1):
-            pts = calc_pts(place, category)
-            add_points(target, name, avatar, pts, category, place, label, extra)
-
     print("\n--- Сбор данных ---")
     print("Main Any%...")
     runs = fetch_all_runs(cat_id=MAIN_ANY_CAT)
-    process_runs(runs, 'any')
-        
+    process_runs(runs, 'any', players, cplayers)
+
     print("DLC Any%...")
     runs = fetch_all_runs(cat_id=DLC_ANY_CAT)
-    process_runs(runs, 'dlc_any')
-        
+    process_runs(runs, 'dlc_any', players, cplayers)
+
     print("Restricted...")
     runs = fetch_all_runs(cat_id=RESTRICTED_CAT)
-    process_runs(runs, 'restricted')
+    process_runs(runs, 'restricted', players, cplayers)
 
     print("Rope%...")
     runs = fetch_all_runs(cat_id=ROPE_CAT)
-    process_runs(runs, 'rope')
+    process_runs(runs, 'rope', players, cplayers)
 
     print("All Nomes/Statues...")
     runs = fetch_all_runs(cat_id=ALL_NOMES_CAT)
-    process_runs(runs, 'all_nomes')
+    process_runs(runs, 'all_nomes', players, cplayers)
 
     print("100%...")
     runs = fetch_all_runs(cat_id=HUNDRED_CAT)
-    process_runs(runs, 'hundred')
+    process_runs(runs, 'hundred', players, cplayers)
 
     for lvl in MAIN_LEVELS:
         print(f"Main IL: {lvl['name']}...")
         runs = fetch_all_runs(level_id=lvl['id'])
-        process_runs(runs, 'il', lvl['name'])
+        process_runs(runs, 'il', players, cplayers, lvl['name'])
 
     for lvl in DLC_LEVELS:
         print(f"DLC IL: {lvl['name']}...")
         runs = fetch_all_runs(level_id=lvl['id'])
-        process_runs(runs, 'dlc_il', lvl['name'])
+        process_runs(runs, 'dlc_il', players, cplayers, lvl['name'])
 
-    def pack(n, d):
-        return {"name": n, "points": round(d["points"], 1), "avatar": d["avatar"],
-                "cats": {k: round(v, 1) for k, v in d["cats"].items()},
-                "det": d.get("det", {})}
-
-    result_world = [pack(n, d) for n, d in players.items() if d["points"] > 0]
+    result_world = [pack(d) for d in players.values() if d["points"] > 0]
     result_world.sort(key=lambda x: x["points"], reverse=True)
 
-    with open("world_data.js", "w", encoding="utf-8") as f:
-        f.write("window.WORLD_DATA = ")
-        json.dump(result_world, f, ensure_ascii=False, indent=2)
-        f.write(";")
-
-    result_ru = []
-    for n, d in players.items():
-        if n.lower() in TARGET_PLAYERS:
-            result_ru.append(pack(n, d))
+    result_ru = [pack(d) for d in players.values() if d["name"].lower() in TARGET_PLAYERS]
     result_ru.sort(key=lambda x: x["points"], reverse=True)
 
-    with open("ru_data.js", "w", encoding="utf-8") as f:
-        f.write("window.RU_DATA = ")
-        json.dump(result_ru, f, ensure_ascii=False, indent=2)
-        f.write(";")
-
-    result_console = [pack(n, d) for n, d in cplayers.items() if d["points"] > 0]
+    result_console = [pack(d) for d in cplayers.values() if d["points"] > 0]
     result_console.sort(key=lambda x: x["points"], reverse=True)
-    with open("console_data.js", "w", encoding="utf-8") as f:
-        f.write("window.CONSOLE_DATA = ")
-        json.dump(result_console, f, ensure_ascii=False, indent=2)
-        f.write(";")
-    print(f"Консольных игроков: {len(result_console)}")
 
+    # Валидация: лучше упасть и оставить старый snapshot, чем опубликовать битый.
+    present = set()
+    for d in players.values():
+        present.update(d["cats"].keys())
+    missing = [c for c in EXPECTED_CATS if c not in present]
+    if missing:
+        raise RuntimeError(f"В данных нет категорий: {', '.join(missing)} — snapshot не опубликован")
+    if len(result_world) < MIN_WORLD_PLAYERS:
+        raise RuntimeError(f"Подозрительно мало игроков ({len(result_world)} < {MIN_WORLD_PLAYERS}) — snapshot не опубликован")
+
+    meta = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
+
+    write_js("world_data.js", [("LB_META", meta), ("WORLD_DATA", result_world)])
+    write_js("ru_data.js", [("RU_DATA", result_ru)])
+    write_js("console_data.js", [("CONSOLE_DATA", result_console)])
+
+    print(f"Консольных игроков: {len(result_console)}")
     print(f"\n✅ Готово! Мировых игроков: {len(result_world)}. Русских игроков: {len(result_ru)}")
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except RuntimeError as e:
+        print(f"\n❌ Ошибка обновления: {e}")
+        sys.exit(1)

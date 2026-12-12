@@ -625,10 +625,11 @@ function applyLanguage(lang) {
         recordEl.textContent = fmt(rows[0].points); 
       }
       if (dateEl) {
-        const now = new Date();
+        const upd = window.LB_META && window.LB_META.updated ? new Date(window.LB_META.updated) : null;
+        const d = (upd && !isNaN(upd)) ? upd : new Date();
         const locale = lang === 'en' ? 'en-US' : 'ru-RU';
-        const dateStr = now.toLocaleDateString(locale);
-        const timeStr = now.toLocaleTimeString(locale, {hour: '2-digit', minute:'2-digit'});
+        const dateStr = d.toLocaleDateString(locale);
+        const timeStr = d.toLocaleTimeString(locale, {hour: '2-digit', minute:'2-digit'});
         const prefix = lang === 'en' ? 'Updated:' : 'Обновлено:';
         dateEl.textContent = `${prefix} ${dateStr} ${timeStr}`;
       }
