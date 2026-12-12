@@ -89,7 +89,8 @@ window.RU_DATA = [
           "w": "https://www.speedrun.com/little_nightmares/runs/y845wo1z"
         }
       ]
-    }
+    },
+    "sid": "jm7w1poj"
   },
   {
     "name": "Tots",
@@ -147,7 +148,8 @@ window.RU_DATA = [
           "w": "https://www.speedrun.com/little_nightmares/runs/y246226z"
         }
       ]
-    }
+    },
+    "sid": "81pr4g58"
   },
   {
     "name": "DRDRPOMA",
@@ -195,7 +197,8 @@ window.RU_DATA = [
           "w": "https://www.speedrun.com/little_nightmares/runs/z54nn3jm"
         }
       ]
-    }
+    },
+    "sid": "j2121mo8"
   },
   {
     "name": "Kubsgg",
@@ -235,7 +238,8 @@ window.RU_DATA = [
           "w": "https://www.speedrun.com/little_nightmares/runs/mknn8x3m"
         }
       ]
-    }
+    },
+    "sid": "8d9yo55x"
   },
   {
     "name": "Alep",
@@ -254,6 +258,7 @@ window.RU_DATA = [
           "w": "https://www.speedrun.com/little_nightmares/runs/z001p7oz"
         }
       ]
-    }
+    },
+    "sid": "xykk7zn8"
   }
 ];
