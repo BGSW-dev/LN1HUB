@@ -1,3 +1,7 @@
+window.NEWS_DATA = [
+  { id: 1, title: 'Preview #3!', date: '28.10.2024', tag: 'Обновления', desc: '' },
+];
+
 window.DATA = {
   terms: [
     { slug: 'pb', term: 'PB', alt: 'Personal Best',
@@ -123,40 +127,19 @@ window.DATA = {
   ],
 
   files: [
-    { 
-      slug: 'any-splits', type: 'splits', 
-      title: { ru: 'Сплиты Any%', en: 'Any% Splits' }, 
-      description: { ru: 'Готовый файл сплитов LiveSplit для категории Any%.', en: 'LiveSplit splits file for Any%.' }, 
-      format: 'LSS', size: '4 КБ', url: '#' 
+    {
+      slug: 'autosplitter', type: 'autosplitter',
+      title: { ru: 'Автосплиттер LN1', en: 'LN1 Autosplitter' },
+      description: { ru: 'Автосплиттер для LiveSplit.', en: 'Autosplitter for LiveSplit.' },
+      format: 'ASL', size: '8 КБ', url: '#'
     },
-    { 
-      slug: 'restricted-splits', type: 'splits', 
-      title: { ru: 'Сплиты Restricted', en: 'Restricted Splits' }, 
-      description: { ru: 'Файл сплитов для Restricted.', en: 'Splits file for Restricted.' }, 
-      format: 'LSS', size: '4 КБ', url: '#' 
-    },
-    { 
-      slug: 'autosplitter', type: 'autosplitter', 
-      title: { ru: 'Автосплиттер LN1', en: 'LN1 Autosplitter' }, 
-      description: { ru: 'Автосплиттер для LiveSplit.', en: 'Autosplitter for LiveSplit.' }, 
-      format: 'ASL', size: '8 КБ', url: '#' 
-    },
-    { 
-      slug: 'yellow-layout', type: 'layout', 
-      title: { ru: 'Желтый Лэйаут', en: 'Yellow Layout' }, 
-      description: { ru: 'Оформление в стиле дождевика Шестой.', en: 'Design inspired by Six\'s raincoat.' }, 
-      format: 'LSL', size: '2 КБ', url: '#' 
+    {
+      slug: 'yellow-layout', type: 'layout',
+      title: { ru: 'Желтый Лэйаут', en: 'Yellow Layout' },
+      description: { ru: 'Оформление в стиле дождевика Шестой.', en: 'Design inspired by Six\'s raincoat.' },
+      format: 'LSL', size: '2 КБ', url: '#'
     }
   ],
-
-  leaderboard: {
-    ru: [
-      { name: 'IvanSpeed',  any: 1000, restricted: 700, il: 1000, total: 2700 },
-      { name: 'NightRunner', any: 950, restricted: 665, il: 920,  total: 2535 },
-      { name: 'ShadowKid',  any: 900, restricted: 630, il: 760,  total: 2290 },
-    ],
-    world: [],
-  },
 
   hall: {
     players: [

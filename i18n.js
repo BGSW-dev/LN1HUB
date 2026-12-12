@@ -1,0 +1,147 @@
+const TRANSLATIONS = {
+  ru: {
+    nav_home: "Главная", nav_news: "Новости",
+    nav_lb: "Лидерборд", nav_kb: "База Знаний", nav_hall: "Зал славы", nav_extra: "Дополнительно",
+    nav_lb_desc: "Места и очки игроков", nav_kb_desc: "Термины, гайды, файлы", nav_hall_desc: "Игроки и история", nav_extra_desc: "Новости и анонсы",
+    search_ph: "Поиск по сайту", back: "На главную",
+    footer_tg: "ТГК", footer_discord: "Дискорд",
+
+    home_card_lb: "Лучшие результаты сообщества",
+    home_card_kb: "Термины, гайды и полезные файлы",
+    home_card_hall: "Великие игроки и исторические события",
+    home_card_news: "Последние обновления и анонсы",
+
+    dash_top: "Топ игроков",
+    dash_top_link: "Перейти к лидерборду →",
+    dash_news: "Последние новости",
+    dash_news_link: "Все новости →",
+
+    discord_title: "Присоединяйся к нашему Discord!",
+    discord_desc: "Общайся, следи за новостями и участвуй в жизни сообщества.",
+    discord_btn: "Перейти →",
+
+    news_title_page: "НОВОСТИ",
+    news_subtitle: "Последние новости и обновления сообщества",
+    news_categories: "Категории",
+    news_all: "Все", news_empty: "Нет новостей в этой категории.", no_data: "Нет данных",
+
+    kb_title: "База Знаний", kb_sub: "Здесь собрана вся нужная информация, чтобы начать спидранить. Гайды, объяснения — всё тут.",
+    tab_terms: "Термины", tab_guides: "Гайды", tab_files: "Файлы",
+    kb_quote: "",
+    kb_terms_title: "Термины", kb_terms_sub: "Основные термины из мира Little Nightmares и спидран-сцены.", kb_terms_total: "Всего терминов:",
+    kb_guides_title: "Гайды", kb_guides_sub: "Подробные руководства по прохождению и техникам.",
+    kb_files_title: "Файлы", kb_files_sub: "Полезные файлы для спидраннеров.",
+    files_autosplitters: "Автосплиттеры", files_layouts: "Лэйауты",
+
+    lb_title: "Лидерборд", lb_sub: "Очки по категориям: Any%, Any% Restricted, DLC и все IL (включая DLC).",
+    lb_tab_ru: "Русскоязычная", lb_tab_world: "Мировая",
+    th_rank: "#", th_player: "Игрок", th_total: "Сумма очков",
+
+    hall_title: "Зал славы", hall_sub: "Известные игроки и исторические события комьюнити.",
+    hall_players: "Игроки", hall_history: "История",
+    hall_players_sub: "Те, кто оставил свой след в истории спидранов.", hall_history_sub: "Важные моменты в истории сообщества.", hall_empty: "Пока пусто",
+
+    btn_info: "Доп. информация",
+    modal_title: "Дополнительная информация",
+    modal_p1: "Сайт разрабатывается одним человеком. Если вы нашли ошибку пишите в @GhhhostoBot в телеграмм, либо мне в дискорд - baki_drovosek.",
+    modal_p2: "Если вы хотите чтобы я добавил ваш язык на сайт, пишите по тем же контактам, я добавлю любой.",
+    modal_p3: "Если у вас есть идеи, смело предлагайте их. Этот сайт создан для комьюнити, так что каждый из вас может предложить что-то свое.",
+    modal_p4: "ВЕСЬ английский перевод сделан переводчиком.",
+    modal_ok: "Понятно",
+    video_soon: "Видео скоро появится",
+    download: "Скачать",
+    data_not_loaded: "Данные не загружены. Запустите update_lb.py"
+  },
+  en: {
+    nav_home: "Home", nav_news: "News",
+    nav_lb: "Leaderboard", nav_kb: "Knowledge Base", nav_hall: "Hall of Fame", nav_extra: "Extras",
+    nav_lb_desc: "Ranks and player points", nav_kb_desc: "Terms, guides, files", nav_hall_desc: "Players and history", nav_extra_desc: "News and announcements",
+    search_ph: "Search the site", back: "Home",
+    footer_tg: "TG", footer_discord: "Discord",
+
+    home_card_lb: "Best community results",
+    home_card_kb: "Terms, guides and useful files",
+    home_card_hall: "Great players and historical events",
+    home_card_news: "Latest updates and announcements",
+
+    dash_top: "Top Players",
+    dash_top_link: "Go to leaderboard →",
+    dash_news: "Latest news",
+    dash_news_link: "All news →",
+
+    discord_title: "Join our Discord!",
+    discord_desc: "Chat, follow the news and participate in community life.",
+    discord_btn: "Join →",
+
+    news_title_page: "NEWS",
+    news_subtitle: "Latest news and community updates",
+    news_categories: "Categories",
+    news_all: "All", news_empty: "No news in this category.", no_data: "No data",
+
+    kb_title: "Knowledge Base", kb_sub: "All the necessary information to start speedrunning is collected here. Guides, explanations — everything is here.",
+    tab_terms: "Terms", tab_guides: "Guides", tab_files: "Files",
+    kb_quote: "",
+    kb_terms_title: "Terms", kb_terms_sub: "Key terms from the world of Little Nightmares and the speedrun scene.", kb_terms_total: "Total terms:",
+    kb_guides_title: "Guides", kb_guides_sub: "Detailed guides to the game and techniques.",
+    kb_files_title: "Files", kb_files_sub: "Useful files for speedrunners.",
+    files_autosplitters: "Autosplitters", files_layouts: "Layouts",
+
+    lb_title: "Leaderboard", lb_sub: "Points by category: Any%, Any% Restricted, DLC and all ILs (including DLC).",
+    lb_tab_ru: "Russian", lb_tab_world: "World",
+    th_rank: "#", th_player: "Player", th_total: "Total",
+
+    hall_title: "Hall of Fame", hall_sub: "Famous players and historical community events.",
+    hall_players: "Players", hall_history: "History",
+    hall_players_sub: "Those who left their mark on speedrunning history.", hall_history_sub: "Key moments in the community history.", hall_empty: "Nothing here yet",
+
+    btn_info: "More info",
+    modal_title: "Additional Information",
+    modal_p1: "The site is developed by one person. If you found a bug, write to @GhhhostoBot in Telegram, or to me on Discord - baki_drovosek.",
+    modal_p2: "If you want me to add your language to the site, write to the same contacts, I will add any.",
+    modal_p3: "If you have ideas, feel free to suggest them. This site is created for the community, so each of you can suggest something.",
+    modal_p4: "THE ENTIRE English translation is made by a translator.",
+    modal_ok: "Got it",
+    video_soon: "Video coming soon",
+    download: "Download",
+    data_not_loaded: "Data not loaded. Run update_lb.py"
+  }
+};
+
+function currentLang() {
+  try { return localStorage.getItem('siteLang') || 'ru'; } catch (e) { return 'ru'; }
+}
+
+function t(key) {
+  const lang = currentLang();
+  return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || TRANSLATIONS.ru[key] || key;
+}
+
+function applyLanguage(lang) {
+  localStorage.setItem('siteLang', lang);
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) el.textContent = TRANSLATIONS[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) el.innerHTML = TRANSLATIONS[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.dataset.i18nPh;
+    if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) el.placeholder = TRANSLATIONS[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    const key = el.dataset.i18nTitle;
+    if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) el.title = TRANSLATIONS[lang][key];
+  });
+  document.querySelectorAll('.lang-option').forEach(el => {
+    el.classList.toggle('active', el.dataset.lang === lang);
+  });
+  document.querySelectorAll('[data-lb="ru"]').forEach(el => {
+    el.style.display = lang === 'en' ? 'none' : '';
+  });
+
+  if (typeof window.refreshAllContent === 'function') window.refreshAllContent(lang);
+}

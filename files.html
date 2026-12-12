@@ -57,11 +57,8 @@
 
     <div class="files-layout">
       <aside class="files-side">
-                <nav class="files-nav">
-          <button class="files-nav-btn active" data-files-nav="sec-splits">
-            <span data-i18n="files_splits">Сплиты</span>
-          </button>
-          <button class="files-nav-btn" data-files-nav="sec-autosplitters">
+        <nav class="files-nav">
+          <button class="files-nav-btn active" data-files-nav="sec-autosplitters">
             <span data-i18n="files_autosplitters">Автосплиттеры</span>
           </button>
           <button class="files-nav-btn" data-files-nav="sec-layouts">
@@ -71,19 +68,14 @@
       </aside>
 
       <div class="files-content">
-        <section class="kb-panel files-section" id="sec-splits">
-          <h2 data-i18n="files_splits">Сплиты</h2>
-          <div class="file-grid" id="files-list-splits"></div>
-        </section>
-
         <section class="kb-panel files-section" id="sec-autosplitters">
           <h2 data-i18n="files_autosplitters">Автосплиттеры</h2>
-          <div class="file-grid" id="files-list-autosplitters"></div>
+          <div class="file-grid" data-file-grid="autosplitter"></div>
         </section>
 
         <section class="kb-panel files-section" id="sec-layouts">
           <h2 data-i18n="files_layouts">Лэйауты</h2>
-          <div class="file-grid" id="files-list-layouts"></div>
+          <div class="file-grid" data-file-grid="layout"></div>
         </section>
       </div>
     </div>
@@ -107,6 +99,9 @@
   </dialog>
 
   <script src="data.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="i18n.js?v=5"></script>
+  <script src="shared.js?v=5"></script>
+  <script src="auth.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
