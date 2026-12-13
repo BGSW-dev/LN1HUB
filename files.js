@@ -14,6 +14,19 @@
   let activeCat = 'all';
   let isAdmin = false;
   let dbReady = true;
+  let firstRender = true;
+  const CACHE_KEY = 'ln_files_cache_v1';
+
+  function readFileCache() {
+    try {
+      const c = JSON.parse(sessionStorage.getItem(CACHE_KEY));
+      return Array.isArray(c) ? c : null;
+    } catch (e) { return null; }
+  }
+
+  function writeFileCache(rows) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(rows)); } catch (e) {}
+  }
 
   const nav = document.getElementById('fl-nav');
   const grid = document.getElementById('fl-grid');
@@ -98,7 +111,8 @@
       const dt = fmtDate(f);
       const sz = fmtSize(f);
       const href = f.url || (sb ? sb.storage.from('kb-files').getPublicUrl(f.file_path).data.publicUrl : '');
-      return `<article class="fl-card" style="--i:${Math.min(i, 10)}">
+      const animStyle = firstRender ? ` style="--i:${Math.min(i, 10)}"` : ' style="animation:none"';
+      return `<article class="fl-card"${animStyle}>
         <div class="fl-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>${esc(extOf(f))}</b></div>
         <div class="fl-card-main">
           <h3 class="fl-card-title">${esc(title)}</h3>
@@ -120,17 +134,22 @@
       const r = await pub.from('kb_files').select('*').order('created_at', { ascending: false });
       if (r.error) {
         dbReady = false;
-        allFiles = fallbackFiles();
+        if (!allFiles.length) allFiles = fallbackFiles();
       } else {
         dbReady = true;
-        allFiles = r.data || [];
+        const next = r.data || [];
+        const changed = JSON.stringify(next) !== JSON.stringify(allFiles);
+        allFiles = next;
+        writeFileCache(next);
+        if (!changed) { renderNav(); return; }
       }
     } catch (e) {
       dbReady = false;
-      allFiles = fallbackFiles();
+      if (!allFiles.length) allFiles = fallbackFiles();
     }
     renderNav();
     renderGrid();
+    firstRender = false;
   }
 
   function openUploadModal() {
@@ -228,6 +247,14 @@
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(() => { renderNav(); renderGrid(); }, 80); });
 
+  const cachedList = readFileCache();
+  if (cachedList && cachedList.length) {
+    allFiles = cachedList;
+    renderNav();
+    renderGrid();
+    firstRender = false;
+  }
+
   if (window.LNAuth) {
     window.LNAuth.ready.then((client) => {
       sb = client;
@@ -237,9 +264,12 @@
       loadFiles();
     });
     window.LNAuth.onChange(() => {
-      isAdmin = isAdminRow(window.LNAuth.profile() || (window.LNAuth.session()?.__cached ? window.LNAuth.profileCache() : null));
-      addBtn.hidden = !isAdmin;
-      renderGrid();
+      const nextAdmin = isAdminRow(window.LNAuth.profile() || (window.LNAuth.session()?.__cached ? window.LNAuth.profileCache() : null));
+      addBtn.hidden = !nextAdmin;
+      if (nextAdmin !== isAdmin) {
+        isAdmin = nextAdmin;
+        renderGrid();
+      }
     });
   } else {
     allFiles = fallbackFiles();
