@@ -23,12 +23,12 @@
 .kb2-suggest .empty { padding: 12px; font-size: 0.85rem; color: var(--muted); text-align: center; }
 
 .kb2-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.kb2-card { position: relative; display: block; min-height: 330px; padding: 0; overflow: hidden; color: var(--text); text-align: center; text-decoration: none; background: #14161b; border: 1px solid var(--border); border-radius: 20px; cursor: pointer; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35); transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s; animation: kbIn 0.6s var(--ease) calc(var(--i, 0) * 0.1s) backwards; }
+.kb2-card { position: relative; display: block; min-height: 570px; padding: 0; overflow: hidden; color: var(--text); text-align: center; text-decoration: none; background: #14161b; border: 1px solid var(--border); border-radius: 20px; cursor: pointer; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35); transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s; animation: kbIn 0.6s var(--ease) calc(var(--i, 0) * 0.1s) backwards; }
 .kb2-card:hover, .kb2-card:focus-visible { transform: translateY(-5px); border-color: rgba(242, 194, 48, 0.45); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 24px rgba(242, 194, 48, 0.08); }
 .kb2-card-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s var(--ease); }
 .kb2-card:hover .kb2-card-bg { transform: scale(1.04); }
 .kb2-card-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(14, 15, 18, 0.08) 0%, rgba(14, 15, 18, 0.35) 42%, rgba(14, 15, 18, 0.94) 82%, #0e0f12 100%); }
-.kb2-card-body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-height: 330px; padding: 24px 20px 22px; }
+.kb2-card-body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-height: 570px; padding: 24px 20px 22px; }
 .kb2-card-icon { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; color: var(--accent); filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7)); }
 .kb2-card-icon svg { width: 26px; height: 26px; }
 .kb2-card-title { font-family: 'Oswald', sans-serif; font-size: 1.9rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
