@@ -23,6 +23,7 @@
       lbn_soon: 'Скоро будет доступна!', lbn_soon_sub: 'Таблица для консолей находится в разработке.',
       lbn_empty: 'Нет данных', lbn_need_update: 'Для этой вкладки нужны обновлённые данные — запусти update_lb.py.',
       lbn_view_profile: 'Посмотреть профиль', lbn_no_profile: 'Профиль на сайте не привязан',
+      lbn_rules_btn: 'Правила', lbn_updated_prefix: 'Обновлено:', lbn_rules_title: 'Правила начисления очков',
     });
     Object.assign(TRANSLATIONS.en, {
       lbn_pc_sub: 'Main tables for PC players', lbn_console: 'Consoles', lbn_console_sub: 'Table for console players',
@@ -30,11 +31,13 @@
       lbn_soon: 'Coming soon!', lbn_soon_sub: 'The console table is in development.',
       lbn_empty: 'No data', lbn_need_update: 'This tab needs updated data — run update_lb.py.',
       lbn_view_profile: 'View profile', lbn_no_profile: 'Site profile is not linked',
+      lbn_rules_btn: 'Rules', lbn_updated_prefix: 'Updated:', lbn_rules_title: 'Scoring rules',
     });
     TRANSLATIONS.ru.lb_title = 'Лидерборд'; TRANSLATIONS.en.lb_title = 'Leaderboards';
   }
 
   const tr = (key) => (typeof t === 'function' ? t(key) : key);
+  const esc = window.LNShared.esc;
   const state = { src: 'world', tab: 'main', coTab: 'main', expanded: { pc: false, co: false } };
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -102,6 +105,8 @@
     else if (!profile) meta.append(el('span', 'lbn-tip-title muted', tr('lbn_no_profile')));
     head.append(av, meta); tip.append(head);
     if (profile && profile.username) { const a = el('a', 'lbn-tip-btn', tr('lbn_view_profile')); a.href = profileHref(profile); tip.append(a); }
+    const srcUrl = 'https://www.speedrun.com/user/' + encodeURIComponent((profile && profile.src_name) || lbPlayer.name);
+    const src = el('a', 'lbn-tip-src', 'speedrun.com ↗'); src.href = srcUrl; src.target = '_blank'; src.rel = 'noopener'; tip.append(src);
   }
   function showTip(anchor, lbPlayer, profile) { clearTipTimers(); tipAnchor = anchor; tip.classList.remove('show'); renderTip(lbPlayer, profile); tipShowTimer = setTimeout(() => { positionTip(anchor); }, 250); }
   function keepTip() { clearTimeout(tipHideTimer); tipHideTimer = null; }
@@ -150,6 +155,133 @@
   
   let runModal = null;
   const fmtTime = (s) => { s = Number(s); if (!s) return ''; const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); const x = s - h * 3600 - m * 60; const xs = (Math.round(x * 1000) / 1000).toString().replace(/^(\d)(\.|$)/, '0$1$2'); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + xs; };
+  const fmtPts = (n) => Number.isInteger(n) ? String(n) : n.toFixed(1);
+
+  function renderUpdated() {
+    const elDate = document.getElementById('lbn-updated');
+    if (!elDate) return;
+    const raw = window.LB_META && window.LB_META.updated;
+    const d = raw ? new Date(raw) : null;
+    if (!d || isNaN(d)) { elDate.hidden = true; return; }
+    const ru = localStorage.getItem('siteLang') !== 'en';
+    const p = (n) => String(n).padStart(2, '0');
+    const date = ru ? `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}` : `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()}`;
+    elDate.textContent = `${tr('lbn_updated_prefix')} ${date}`;
+    elDate.hidden = false;
+  }
+
+  function rulesCalc(place, category) {
+    let base;
+    if (place <= 10) base = 1000 - (place - 1) * 50;
+    else if (place <= 20) base = 550 - (place - 10) * 15;
+    else base = Math.max(0, 400 - (place - 20) * 5);
+    const mult = { any: 1, restricted: 0.7, dlc_any: place <= 3 ? 0.6 : 0.1, nomes: 0.45, hundred: 0.5, il: 0.2, dlc_il: place <= 3 ? 0.2 : 0.05, rope: place <= 10 ? 0.1 : 0.01 }[category];
+    const x = base * mult;
+    const m = x.toPrecision(17).match(/^(\d+)(?:\.(\d+))?$/);
+    const frac = m[2] || '';
+    let tenths = Number(m[1]) * 10 + Number(frac[0] || 0);
+    const rest = Number((frac.slice(1) + '0000000000000000').slice(0, 16));
+    if (rest > 5e15 || (rest === 5e15 && tenths % 2 === 1)) tenths += 1;
+    return Math.max(2, tenths / 10);
+  }
+
+  function buildRulesModal() {
+    const modal = document.getElementById('lbn-rules-modal');
+    if (!modal) return;
+    const ru = localStorage.getItem('siteLang') !== 'en';
+    const txt = ru ? {
+      base: 'Базовая формула', mult: 'Множители категорий и вкладки', place: 'Место', baseCol: 'База',
+      included: 'Входит во вкладку', main: 'Main', all: 'Main (все категории)',
+      formula: 'Очки за категорию = max(2.0; округлить(база(место) × множитель; 1 знак)). За любой результат в категории начисляется минимум 2.0 очка.',
+      bases: ['1–10: 1000 − (место − 1) × 50 (от 1000 до 550)', '11–20: 550 − (место − 10) × 15 (от 535 до 400)', '21+: max(0; 400 − (место − 20) × 5) (от 395 до 0)'],
+      cats: [
+        ['Any%', '×1.0', 'Any% + Any% Restricted'],
+        ['Any% Restricted', '×0.7', 'Any% + Any% Restricted'],
+        ['Any% All DLC', '×0.6 (1–3) / ×0.1 (4+)', 'Any% All DLC + DLC ILs'],
+        ['All Nomes / Statues', '×0.45', 'All Nomes / All Statues + 100%'],
+        ['100%', '×0.5', 'All Nomes / All Statues + 100%'],
+        ['IL (5 уровней)', '×0.2', 'Main'],
+        ['DLC IL (3 уровня)', '×0.2 (1–3) / ×0.05 (4+)', 'Any% All DLC + DLC ILs'],
+        ['Rope%', '×0.1 (1–10) / ×0.01 (11+)', 'Main'],
+      ],
+      notesTitle: 'Как считаются результаты',
+      notes: [
+        'Учитываются подтверждённые (verified) соло-забеги на speedrun.com. От каждого игрока в каждой категории засчитывается только его лучшее время.',
+        'Равные времена делят одно место и получают одинаковые очки (например: 1, 2, 2, 4).',
+        'Вкладка Main суммирует все категории, включая IL и Rope%. IL и Rope% входят только в общий зачёт Main.',
+        'Консольные забеги считаются отдельно и попадают только в таблицу «Консоли». В ПК-таблицу попадают забеги на ПК или без указанной платформы.',
+        'Русскоязычная таблица — выборка игроков из мировой (места и очки мировые, не пересчитываются). Список игроков ведётся вручную.',
+        'Обновление данных происходит автоматически каждые 6 часов. Время забега и ссылка на видео доступны при раскрытии строки игрока.',
+      ],
+    } : {
+      base: 'Base formula', mult: 'Category multipliers and tabs', place: 'Place', baseCol: 'Base',
+      included: 'Included in tab', main: 'Main', all: 'Main (all categories)',
+      formula: 'Category points = max(2.0; round(base(place) × multiplier; 1 decimal)). Any entry in a category earns at least 2.0 points.',
+      bases: ['1–10: 1000 − (place − 1) × 50 (1000 down to 550)', '11–20: 550 − (place − 10) × 15 (535 down to 400)', '21+: max(0; 400 − (place − 20) × 5) (395 down to 0)'],
+      cats: [
+        ['Any%', '×1.0', 'Any% + Any% Restricted'],
+        ['Any% Restricted', '×0.7', 'Any% + Any% Restricted'],
+        ['Any% All DLC', '×0.6 (1–3) / ×0.1 (4+)', 'Any% All DLC + DLC ILs'],
+        ['All Nomes / Statues', '×0.45', 'All Nomes / All Statues + 100%'],
+        ['100%', '×0.5', 'All Nomes / All Statues + 100%'],
+        ['IL (5 levels)', '×0.2', 'Main'],
+        ['DLC IL (3 levels)', '×0.2 (1–3) / ×0.05 (4+)', 'Any% All DLC + DLC ILs'],
+        ['Rope%', '×0.1 (1–10) / ×0.01 (11+)', 'Main'],
+      ],
+      notesTitle: 'How results are counted',
+      notes: [
+        'Verified solo runs on speedrun.com are counted. Only the fastest run of each player per category is used.',
+        'Equal times share the same place and points (e.g. 1, 2, 2, 4).',
+        'The Main tab sums all categories, including IL and Rope%. IL and Rope% count towards Main only.',
+        'Console runs are ranked separately and appear only in the Consoles table. The PC table includes PC runs or runs with no platform set.',
+        'The Russian table is a manually curated subset of the World table (World places and points are kept as is).',
+        'Data updates automatically every 6 hours. Run time and video link are shown when you expand a player row.',
+      ],
+    };
+    const cols = [['any', 'Any%'], ['restricted', 'Restricted'], ['dlc_any', 'DLC Any'], ['nomes', 'Nomes'], ['hundred', '100%'], ['il', 'IL'], ['dlc_il', 'DLC IL'], ['rope', 'Rope%']];
+    const places = [1, 2, 3, 4, 5, 10, 11, 20, 30, 50, 99, 100];
+
+    modal.innerHTML = `
+      <div class="lbn-rules-shell">
+        <div class="lbn-rules-head">
+          <h2 id="lbn-rules-title">${esc(tr('lbn_rules_title'))}</h2>
+          <button class="lbn-rules-close" id="lbn-rules-close" type="button" aria-label="${esc(tr('modal_ok'))}">×</button>
+        </div>
+        <div class="lbn-rules-body">
+          <p class="lbn-rules-formula">${esc(txt.formula)}</p>
+          <h3>${esc(txt.base)}</h3>
+          <ul class="lbn-rules-bases">${txt.bases.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+          <div class="lbn-rules-scroll">
+            <table class="lbn-rules-table">
+              <thead><tr><th>${esc(txt.place)}</th><th>${esc(txt.baseCol)}</th>${cols.map(c => `<th>${esc(c[1])}</th>`).join('')}</tr></thead>
+              <tbody>${places.map((p, idx) => {
+                const base = p <= 10 ? 1000 - (p - 1) * 50 : p <= 20 ? 550 - (p - 10) * 15 : Math.max(0, 400 - (p - 20) * 5);
+                const label = idx === places.length - 1 ? '100+' : String(p);
+                return `<tr><td>${label}</td><td>${base}</td>${cols.map(c => `<td>${fmtPts(rulesCalc(p, c[0]))}</td>`).join('')}</tr>`;
+              }).join('')}</tbody>
+            </table>
+          </div>
+          <h3>${esc(txt.mult)}</h3>
+          <div class="lbn-rules-scroll">
+            <table class="lbn-rules-table">
+              <thead><tr><th>${ru ? 'Категория' : 'Category'}</th><th>${ru ? 'Множитель' : 'Multiplier'}</th><th>${esc(txt.included)}</th></tr></thead>
+              <tbody>${txt.cats.map(c => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <h3>${esc(txt.notesTitle)}</h3>
+          <ul class="lbn-rules-notes">${txt.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+        </div>
+      </div>`;
+    modal.querySelector('#lbn-rules-close').addEventListener('click', () => modal.close());
+  }
+
+  function initRulesModal() {
+    const modal = document.getElementById('lbn-rules-modal');
+    const openBtn = document.getElementById('lbn-rules-open');
+    if (!modal || !openBtn) return;
+    openBtn.addEventListener('click', () => { buildRulesModal(); modal.showModal(); });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+  }
   function openRun(it) {
     if (!runModal) { runModal = document.createElement('dialog'); runModal.className = 'lbn-run-modal'; document.body.append(runModal); runModal.addEventListener('click', (e) => { if (e.target === runModal) runModal.close(); }); runModal.addEventListener('close', () => runModal.replaceChildren()); }
     const head = el('div', 'lbn-run-head'); const ttl = el('div', 'lbn-run-titles');
@@ -180,7 +312,7 @@
     items.sort((a, b) => grp(a) - grp(b) || sub(a) - sub(b));
     items.forEach((it, n) => {
       const r = el('div', 'lbn-det-row'); r.style.setProperty('--d', Math.min(n, 14));
-      r.append(el('span', 'lbn-det-cat', it.name), el('span', 'lbn-det-place', it.place ? '#' + it.place : ''), el('span', 'lbn-det-pts', '+' + fmt(it.pts)));
+      r.append(el('span', 'lbn-det-cat', it.name), el('span', 'lbn-det-time', it.t ? fmtTime(it.t) : ''), el('span', 'lbn-det-place', it.place ? '#' + it.place : ''), el('span', 'lbn-det-pts', '+' + fmt(it.pts)));
       if (it.v || it.w) { r.classList.add('playable'); r.tabIndex = 0; r.setAttribute('role', 'button'); const open = () => openRun(it); r.addEventListener('click', open); r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }); }
       box.append(r);
     });
@@ -286,7 +418,7 @@
     
     const active = document.querySelector('.lbn-src-btn.active');
     if (active) state.src = active.dataset.lb;
-    renderTabs('lbn-tabs', state.tab); renderTabs('lbn-co-tabs', state.coTab); renderPC(); renderConsole();
+    renderTabs('lbn-tabs', state.tab); renderTabs('lbn-co-tabs', state.coTab); renderPC(); renderConsole(); renderUpdated();
   }
 
   document.getElementById('lbn-tabs').addEventListener('click', (e) => {
@@ -320,6 +452,8 @@
   const prev = window.refreshAllContent;
   window.refreshAllContent = function (l) { if (prev) prev(l); render(); };
 
+  renderUpdated();
+  initRulesModal();
   render();
   loadSiteProfiles().then((rows) => { if (rows.length || siteProfilesLoaded) render(); }).catch(() => {});
   setInterval(() => loadSiteProfiles(true).then(() => render()).catch(() => {}), 300000);
