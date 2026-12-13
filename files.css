@@ -43,9 +43,9 @@
 .fl-card-main { flex: 1; min-width: 0; }
 .fl-card-title { margin: 0; overflow: hidden; font-size: 0.98rem; font-weight: 600; color: var(--text); text-overflow: ellipsis; white-space: nowrap; }
 .fl-card-desc { margin: 3px 0 0; overflow: hidden; font-size: 0.82rem; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
-.fl-card-meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 9px; font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fl-card-meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 9px; font-size: 0.74rem; line-height: 1.2; color: var(--muted); font-variant-numeric: tabular-nums; }
 .fl-card-meta span { display: inline-flex; align-items: center; gap: 5px; }
-.fl-card-meta svg { width: 13px; height: 13px; }
+.fl-card-meta svg { display: block; flex-shrink: 0; width: 13px; height: 13px; transform: translateY(-0.5px); }
 .fl-card-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .fl-dl { display: grid; place-items: center; width: 38px; height: 38px; color: var(--accent); background: rgba(242, 194, 48, 0.08); border: 1px solid rgba(242, 194, 48, 0.3); border-radius: 50%; transition: background 0.2s, color 0.2s; }
 .fl-dl:hover { color: #1a1405; background: var(--accent); }
