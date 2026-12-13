@@ -353,6 +353,7 @@
     const slot = el('div'); slot.id = 'pf-card-slot'; slot.append(card(editing ? draft : shown)); left.append(slot);
     if (!editing && (shown.src_name || shown.src_id)) {
       const histPanel = el('div', 'pf-history-panel');
+      histPanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
       if (window.LNProfileHistory) window.LNProfileHistory.mount(histPanel, shown);
       left.append(histPanel);
     }

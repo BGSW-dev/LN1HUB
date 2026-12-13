@@ -112,7 +112,8 @@
       const delta = i > 0 ? chain[i - 1].t - p.t : null;
       const [x, y] = pts[i];
       const cls = 'dot' + (p.wr ? ' wr' : '') + (i === chain.length - 1 ? ' latest' : '');
-      return `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.wr ? 5.2 : (i === chain.length - 1 ? 5 : 4)}" tabindex="0" data-i="${i}" data-delta="${delta == null ? '' : delta.toFixed(3)}"><title>${esc(fmtDate(p.d))} · ${esc(fmtTime(p.t))}${p.wr ? ' · WR' : ''}</title></circle>`;
+      const tag = p.wr && y - 11 > 8 ? `<text class="wr-tag" x="${x.toFixed(1)}" y="${(y - 11).toFixed(1)}" text-anchor="middle">WR</text>` : '';
+      return `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.wr ? 5.5 : (i === chain.length - 1 ? 5 : 4)}" tabindex="0" data-i="${i}" data-delta="${delta == null ? '' : delta.toFixed(3)}"><title>${esc(fmtDate(p.d))} · ${esc(fmtTime(p.t))}${p.wr ? ' · WR' : ''}</title></circle>${tag}`;
     }).join('');
 
     return `<svg class="pf-chart" viewBox="0 0 ${W} ${H}" role="img">

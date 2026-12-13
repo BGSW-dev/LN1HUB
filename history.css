@@ -1,4 +1,4 @@
-.pf-history-panel { --pf: var(--accent); --pf-line: rgba(242, 194, 48, 0.4); margin-top: 18px; padding: 18px 20px 20px; background: rgba(18, 20, 25, 0.78); border: 1px solid var(--border); border-radius: 18px; backdrop-filter: blur(10px); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32); }
+.pf-history-panel { --pf-line: rgba(242, 194, 48, 0.4); margin-top: 18px; padding: 18px 20px 20px; background: rgba(18, 20, 25, 0.78); border: 1px solid var(--border); border-radius: 18px; backdrop-filter: blur(10px); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32); }
 .pf-history-panel:empty { display: none; }
 .pf-history { margin-top: 24px; }
 .pf-history-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -17,7 +17,8 @@
 .pf-chart .dot { fill: var(--pf); stroke: #14161b; stroke-width: 2; cursor: pointer; transition: r 0.15s; }
 .pf-chart .dot:hover, .pf-chart .dot:focus { r: 6.5; outline: none; }
 .pf-chart .dot.latest { stroke: #fff; stroke-width: 2.2; }
-.pf-chart .dot.wr { fill: #ffd700; stroke: #fff3b0; filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.65)); }
+.pf-chart .dot.wr { fill: #ffd700; stroke: #fff; stroke-width: 1.8; }
+.pf-chart .wr-tag { fill: #ffd700; font-size: 9px; font-weight: 700; font-family: 'Inter', sans-serif; letter-spacing: 0.05em; }
 .pf-hist-time { display: inline-flex; align-items: center; gap: 7px; }
 .pf-hist-wr { padding: 1px 6px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.06em; color: #1a1405; background: #ffd700; border-radius: 999px; }
 .pf-hist-row.is-wr { border-color: rgba(255, 215, 0, 0.22); background: rgba(255, 215, 0, 0.04); }
