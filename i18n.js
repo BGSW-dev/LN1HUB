@@ -32,6 +32,11 @@ const TRANSLATIONS = {
     kb_guides_title: "Гайды", kb_guides_sub: "Подробные руководства по прохождению и техникам.",
     kb_files_title: "Файлы", kb_files_sub: "Полезные файлы для спидраннеров.",
     files_autosplitters: "Автосплиттеры", files_layouts: "Лэйауты",
+    kb2_search_ph: "Найти нужный гайд, файл или термин...",
+    kb2_guides_desc: "Полные гайды, советы\nи прохождения",
+    kb2_files_desc: "Полезные файлы, моды\nи ресурсы",
+    kb2_terms_desc: "Правила, термины\nи полезная информация",
+    kb2_soon: "Полные страницы раздела скоро появятся.",
 
     lb_title: "Лидерборд", lb_sub: "Очки по категориям: Any%, Any% Restricted, DLC и все IL (включая DLC).",
     lb_tab_ru: "Русскоязычная", lb_tab_world: "Мировая",
@@ -85,6 +90,11 @@ const TRANSLATIONS = {
     kb_guides_title: "Guides", kb_guides_sub: "Detailed guides to the game and techniques.",
     kb_files_title: "Files", kb_files_sub: "Useful files for speedrunners.",
     files_autosplitters: "Autosplitters", files_layouts: "Layouts",
+    kb2_search_ph: "Find a guide, file or term...",
+    kb2_guides_desc: "Full guides, tips\nand walkthroughs",
+    kb2_files_desc: "Useful files, mods\nand resources",
+    kb2_terms_desc: "Rules, terms\nand useful information",
+    kb2_soon: "Full section pages are coming soon.",
 
     lb_title: "Leaderboard", lb_sub: "Points by category: Any%, Any% Restricted, DLC and all ILs (including DLC).",
     lb_tab_ru: "Russian", lb_tab_world: "World",

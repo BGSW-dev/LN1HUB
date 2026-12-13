@@ -9,8 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="supabase.min.js" as="script">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="kb.css">
 </head>
 <body>
+
+  <a href="index.html" class="back-btn-fixed" aria-label="На главную">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  </a>
 
   <header class="main-navbar">
     <a href="index.html" class="brand">
@@ -34,7 +39,7 @@
       </div>
       <div class="lang-switcher" id="lang-switcher">
         <button class="lang-btn" aria-label="Change language">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1-4-10z"/></svg>
         </button>
         <div class="lang-menu">
           <button data-lang="ru" class="lang-option"><span>Russian</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
@@ -45,80 +50,61 @@
     </div>
   </header>
 
-  <main class="kb-page">
-    <section class="kb-hero">
-      <h1><span class="kb-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="kb_title">База Знаний</span></h1>
-      <p class="lead" data-i18n="kb_sub">Здесь собрана вся нужная информация, чтобы начать спидранить. Гайды, объяснения — всё тут.</p>
+  <main class="kb2-page" id="kb2-root">
+    <section class="kb2-hero">
+      <img src="img/kb/ln1-logo.png" class="kb2-logo" alt="Little Nightmares" width="220" height="110">
+      <h1 class="kb2-title" data-i18n="kb_title">База Знаний</h1>
+      <div class="kb2-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="kb2-search-input" data-i18n-ph="kb2_search_ph" placeholder="Найти нужный гайд, файл или термин..." autocomplete="off">
+        <button type="button" id="kb2-search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <ul class="kb2-suggest" id="kb2-suggest" hidden></ul>
+      </div>
     </section>
 
-    <div class="kb-layout">
-      <aside class="kb-side">
-        <nav class="kb-nav">
-          <button class="kb-nav-btn active" data-kb-nav="sec-terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span data-i18n="tab_terms">Термины</span></button>
-          <button class="kb-nav-btn" data-kb-nav="sec-guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span data-i18n="tab_guides">Гайды</span></button>
-          <button class="kb-nav-btn" data-kb-nav="sec-files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span data-i18n="tab_files">Файлы</span></button>
-        </nav>
-        <div class="kb-side-foot">
-          <p class="kb-quote" data-i18n="kb_quote"></p>
-          <img src="mono.png" class="kb-side-art" alt="" aria-hidden="true">
-        </div>
-      </aside>
+    <section class="kb2-cards">
+      <button class="kb2-card" type="button" data-kb-open="guides" style="--i: 0">
+        <span class="kb2-card-bg" style="background-image: url('img/kb/guides.jpg')"></span>
+        <span class="kb2-card-shade"></span>
+        <span class="kb2-card-body">
+          <span class="kb2-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span>
+          <span class="kb2-card-title" data-i18n="tab_guides">Гайды</span>
+          <span class="kb2-card-desc" data-i18n="kb2_guides_desc">Полные гайды, советы<br>и прохождения</span>
+          <span class="kb2-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
 
-      <div class="kb-content">
-        <section class="kb-panel" id="sec-terms">
-          <div class="kb-panel-head">
-          <div class="kb-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-          <div class="kb-panel-titles">
-            <h2 data-i18n="kb_terms_title">Термины</h2>
-            <p data-i18n="kb_terms_sub">Основные термины из мира Little Nightmares и спидран-сцены.</p>
-          </div>
-          <span class="kb-badge"><span data-i18n="kb_terms_total">Всего терминов:</span> <b id="terms-total">0</b></span>
-        </div>
-          <div class="deck" data-deck>
-            <ul class="chips" id="terms-chips"></ul>
-            <div class="deck-stage">
-              <button class="arrow" data-prev aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-              <div class="track" id="terms-track" data-track></div>
-              <button class="arrow" data-next aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-            </div>
-            <div class="deck-count"><span class="count" data-count>1 / 1</span></div>
-          </div>
-        </section>
+      <a class="kb2-card" href="files.html" style="--i: 1">
+        <span class="kb2-card-bg" style="background-image: url('img/kb/files.jpg')"></span>
+        <span class="kb2-card-shade"></span>
+        <span class="kb2-card-body">
+          <span class="kb2-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+          <span class="kb2-card-title" data-i18n="tab_files">Файлы</span>
+          <span class="kb2-card-desc" data-i18n="kb2_files_desc">Полезные файлы, моды<br>и ресурсы</span>
+          <span class="kb2-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
 
-        <div class="kb-bottom">
-          <section class="kb-panel" id="sec-guides">
-            <div class="kb-panel-head">
-          <div class="kb-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
-          <div class="kb-panel-titles">
-            <h2 data-i18n="kb_guides_title">Гайды</h2>
-            <p data-i18n="kb_guides_sub">Подробные руководства по прохождению и техникам.</p>
-          </div>
-        </div>
-            <div class="guide-grid" id="guides-list"></div>
-          </section>
-
-          <section class="kb-panel" id="sec-files">
-            <div class="kb-panel-head">
-              <div class="kb-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div>
-              <div class="kb-panel-titles">
-                <h2 data-i18n="kb_files_title">Файлы</h2>
-                <p data-i18n="kb_files_sub">Полезные файлы для спидраннеров.</p>
-              </div>
-              
-              <a href="files.html" class="kb-panel-link" aria-label="All Files">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </a>
-            </div>
-            
-          </section>
-        </div>
-      </div>
-    </div>
+      <button class="kb2-card" type="button" data-kb-open="terms" style="--i: 2">
+        <span class="kb2-card-bg" style="background-image: url('img/kb/terms.jpg')"></span>
+        <span class="kb2-card-shade"></span>
+        <span class="kb2-card-body">
+          <span class="kb2-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M4 17h14M9 7h5M9 10.5h3"/></svg></span>
+          <span class="kb2-card-title" data-i18n="tab_terms">Термины</span>
+          <span class="kb2-card-desc" data-i18n="kb2_terms_desc">Правила, термины<br>и полезная информация</span>
+          <span class="kb2-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+    </section>
   </main>
+
+  <dialog id="kb2-modal" class="kb2-modal"></dialog>
 
   <footer class="main-footer">
     <div class="footer-social">
-      <a href="https://discord.gg/tU3BwVSgSN" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></a>
+      <a href="https://discord.gg/tU3BwVSgSN" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.077.077 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></a>
     </div>
   </footer>
 
@@ -134,9 +120,10 @@
   </dialog>
 
   <script src="data.js"></script>
-  <script src="i18n.js?v=9"></script>
-  <script src="shared.js?v=9"></script>
-  <script src="auth.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="i18n.js?v=10"></script>
+  <script src="shared.js?v=10"></script>
+  <script src="auth.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+  <script src="kb.js?v=10"></script>
 </body>
 </html>

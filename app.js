@@ -6,7 +6,7 @@
   const hall = D.hall || { players: [], events: [] };
   const NEWS_DATA = window.NEWS_DATA || [];
   const TAG_NAMES_EN = { 'Обновления': 'Updates', 'Турниры': 'Tournaments', 'Гайды': 'Guides', 'Сообщество': 'Community' };
-  const { esc, getLangVal, videoEmbed } = window.LNShared;
+  const { esc, getLangVal } = window.LNShared;
 
   const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
   const tagLabel = (tag) => lang() === 'en' ? (TAG_NAMES_EN[tag] || tag) : tag;
@@ -27,12 +27,12 @@
       out.push({
         title: item.alt ? `${item.term} (${item.alt})` : item.term,
         description: getLangVal(item.definition, l),
-        url: `kb.html#${item.slug}`,
+        url: `kb.html?term=${encodeURIComponent(item.slug)}`,
         text: (getLangVal(item.body, l) || []).join(' ') + ' ' + (item.items || []).map(i => `${i.label} ${getLangVal(i.text, l)}`).join(' '),
       });
     }
     for (const g of guides) {
-      out.push({ title: getLangVal(g.title, l), description: getLangVal(g.description, l), url: `kb.html#guide-${g.slug}`, text: '' });
+      out.push({ title: getLangVal(g.title, l), description: getLangVal(g.description, l), url: 'kb.html', text: '' });
     }
     for (const p of hall.players) {
       out.push({ title: p.name, description: getLangVal(p.bio, l) || '', url: `hall.html#player-${p.slug}`, text: '' });
@@ -120,195 +120,6 @@
       }
     });
     document.addEventListener('click', (e) => { if (!root.contains(e.target)) close(); });
-  }
-
-  function renderTerms() {
-    const chips = document.getElementById('terms-chips');
-    const track = document.getElementById('terms-track');
-    if (!chips || !track) return;
-    const l = lang();
-    chips.replaceChildren();
-    track.replaceChildren();
-    const totalEl = document.getElementById('terms-total');
-    if (totalEl) totalEl.textContent = terms.length;
-
-    terms.forEach((item, i) => {
-      const chip = document.createElement('button');
-      chip.className = 'chip';
-      chip.dataset.index = i;
-      chip.dataset.chip = '';
-      chip.textContent = item.term;
-      chips.append(chip);
-
-      const slide = document.createElement('div');
-      slide.className = 'slide';
-      slide.id = item.slug;
-      const body = getLangVal(item.body, l) || [];
-      const items = item.items || [];
-      slide.innerHTML = `
-        <article class="term-card">
-          <h2 class="term-name">${esc(item.term)}</h2>
-          ${item.alt ? `<p class="term-alt">${esc(item.alt)}</p>` : ''}
-          <p class="term-def">${esc(getLangVal(item.definition, l))}</p>
-          ${body.map(p => `<p class="term-body">${esc(p)}</p>`).join('')}
-          ${item.items ? `<ul class="term-items">${items.map(it => `<li><strong>${esc(it.label)}</strong><span>${esc(getLangVal(it.text, l))}</span></li>`).join('')}</ul>` : ''}
-        </article>`;
-      track.append(slide);
-    });
-  }
-
-  function initDeck() {
-    const root = document.querySelector('[data-deck]');
-    if (!root) return;
-    if (root._deck) { root._deck.sync(); return; }
-
-    const track = root.querySelector('[data-track]');
-    const prev = root.querySelector('[data-prev]');
-    const next = root.querySelector('[data-next]');
-    const count = root.querySelector('[data-count]');
-    const slides = () => [...track.children];
-    const chips = () => [...root.querySelectorAll('[data-chip]')];
-
-    let current = 0, target = null, timer = 0;
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const arm = (ms) => { clearTimeout(timer); timer = setTimeout(() => (target = null), ms); };
-
-    function update(i, writeHash) {
-      const list = slides();
-      if (!list.length) return;
-      current = i;
-      count.textContent = `${i + 1} / ${list.length}`;
-      prev.disabled = i === 0;
-      next.disabled = i === list.length - 1;
-      chips().forEach((c, k) => {
-        c.classList.toggle('active', k === i);
-        if (k === i) {
-          c.setAttribute('aria-current', 'true');
-          const box = c.parentElement;
-          box.scrollTo({ left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'instant' });
-        } else c.removeAttribute('aria-current');
-      });
-      if (writeHash) history.replaceState(null, '', '#' + list[i].id);
-    }
-
-    function goTo(i, opts = {}) {
-      const list = slides();
-      if (!list.length) return;
-      const idx = Math.max(0, Math.min(list.length - 1, i));
-      target = idx;
-      arm(300);
-      track.scrollTo({ left: list[idx].offsetLeft, behavior: (opts.animate ?? smooth) ? 'smooth' : 'instant' });
-      update(idx, opts.writeHash !== false);
-    }
-
-    let ticking = false;
-    track.addEventListener('scroll', () => {
-      if (target !== null) arm(150);
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const list = slides();
-        if (!list.length) return;
-        const idx = Math.max(0, Math.min(list.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
-        if (target !== null) { if (idx === target) target = null; return; }
-        if (idx !== current) update(idx, true);
-      });
-    });
-
-    prev.addEventListener('click', () => goTo(current - 1));
-    next.addEventListener('click', () => goTo(current + 1));
-    root.addEventListener('click', (e) => {
-      const chip = e.target.closest('[data-chip]');
-      if (chip) goTo(Number(chip.dataset.index));
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (e.target.closest('input, textarea, select')) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
-    });
-    window.addEventListener('resize', () => {
-      const list = slides();
-      if (list[current]) track.scrollTo({ left: list[current].offsetLeft, behavior: 'instant' });
-    });
-
-    function fromHash(animate) {
-      const id = decodeURIComponent(location.hash.slice(1));
-      const idx = slides().findIndex(s => s.id === id);
-      if (idx === -1) return false;
-      goTo(idx, { animate, writeHash: false });
-      return true;
-    }
-    window.addEventListener('hashchange', () => fromHash(true));
-
-    root._deck = {
-      sync() {
-        const list = slides();
-        if (!list.length) return;
-        current = Math.min(current, list.length - 1);
-        if (!fromHash(false)) {
-          track.scrollTo({ left: list[current].offsetLeft, behavior: 'instant' });
-          update(current, false);
-        }
-      },
-    };
-    root._deck.sync();
-  }
-
-  function initKbNav() {
-    const btns = [...document.querySelectorAll('[data-kb-nav]')];
-    if (!btns.length) return;
-    const set = (id) => btns.forEach(b => b.classList.toggle('active', b.dataset.kbNav === id));
-    btns.forEach(b => b.addEventListener('click', () => {
-      const el = document.getElementById(b.dataset.kbNav);
-      if (!el) return;
-      set(b.dataset.kbNav);
-      lockUntil = Date.now() + 1200;
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }));
-    const termsEl = document.getElementById('sec-terms');
-    let raf = 0;
-    let lockUntil = 0;
-    window.addEventListener('scroll', () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        if (!termsEl || Date.now() < lockUntil) return;
-        const inTerms = termsEl.getBoundingClientRect().bottom > 230;
-        const active = btns.find(b => b.classList.contains('active'))?.dataset.kbNav;
-        if (inTerms) set('sec-terms');
-        else if (active === 'sec-terms') set('sec-guides');
-      });
-    }, { passive: true });
-  }
-
-  function revealHash() {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (!id) return;
-    const termsSec = document.getElementById('sec-terms');
-    const isTerm = !!termsSec && terms.some(term => term.slug === id);
-    const el = isTerm ? termsSec : (/^(guide|file|player|event)-/.test(id) ? document.getElementById(id) : null);
-    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: isTerm ? 'start' : 'center' }), 80);
-  }
-
-  function renderGuides() {
-    const el = document.getElementById('guides-list');
-    if (!el) return;
-    const l = lang();
-    const play = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-    el.innerHTML = guides.map(g => {
-      const embed = videoEmbed(g.video);
-      return `
-        <article class="guide" id="guide-${esc(g.slug)}">
-          <div class="guide-media">
-            ${embed ? `<iframe src="${embed}" loading="lazy" allowfullscreen></iframe>` : `<div class="video-ph">${play}</div>`}
-          </div>
-          <h3>${esc(getLangVal(g.title, l))}</h3>
-          <p>${esc(getLangVal(g.description, l))}</p>
-          ${embed ? '' : `<span class="guide-soon">${t('video_soon')}</span>`}
-        </article>`;
-    }).join('');
   }
 
   function renderFiles() {
@@ -431,8 +242,6 @@
 
   window.refreshAllContent = function () {
     INDEX = buildIndex();
-    if (document.getElementById('terms-track')) { renderTerms(); initDeck(); }
-    if (document.getElementById('guides-list')) renderGuides();
     if (document.querySelector('[data-file-grid]')) renderFiles();
     if (document.getElementById('dash-top-body')) {
       let btn = document.querySelector('.dash-tabs .active');
@@ -495,8 +304,6 @@
     try {
       applyLanguage(lang());
       initSearch();
-      if (document.getElementById('terms-track')) { renderTerms(); initDeck(); }
-      if (document.getElementById('guides-list')) renderGuides();
       if (document.querySelector('[data-file-grid]')) renderFiles();
       initFilesNav();
       if (document.getElementById('dash-top-body')) {
@@ -518,9 +325,6 @@
       }
       if (document.getElementById('dash-latest-news-content')) renderDashboardLatestNews();
       if (document.getElementById('news-list-container')) renderNewsPage('all');
-      initKbNav();
-      revealHash();
-      window.addEventListener('hashchange', revealHash);
       initModals();
     } catch (err) {
       console.error('Ошибка при инициализации сайта:', err);
