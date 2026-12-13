@@ -24,8 +24,9 @@
       { title: t('nav_news'), description: t('dash_news'), url: 'news.html', text: '' },
     ];
     for (const item of terms) {
+      const alt = getLangVal(item.alt, l);
       out.push({
-        title: item.alt ? `${item.term} (${item.alt})` : item.term,
+        title: alt && alt.toLowerCase() !== item.term.toLowerCase() ? `${item.term} (${alt})` : item.term,
         description: getLangVal(item.definition, l),
         url: `terms.html#${encodeURIComponent(item.slug)}`,
         text: (getLangVal(item.body, l) || []).join(' ') + ' ' + (item.items || []).map(i => `${i.label} ${getLangVal(i.text, l)}`).join(' '),

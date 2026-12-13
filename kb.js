@@ -22,7 +22,8 @@
     const l = lang();
     const out = [];
     for (const term of terms) {
-      const title = term.alt ? `${term.term} (${term.alt})` : term.term;
+      const alt = getLangVal(term.alt, l);
+      const title = alt && alt.toLowerCase() !== term.term.toLowerCase() ? `${term.term} (${alt})` : term.term;
       const def = getLangVal(term.definition, l);
       const hay = norm([title, def, (getLangVal(term.body, l) || []).join(' ')].join(' '));
       if (tokens.every(t => hay.includes(t))) out.push({ kind: 'term', slug: term.slug, title, desc: def });

@@ -34,12 +34,16 @@
       const img = `img/terms/${String((i % 15) + 1).padStart(2, '0')}.jpg`;
       const body = getLangVal(term.body, l) || [];
       const items = term.items || [];
+      const altText = getLangVal(term.alt, l);
+      const defText = getLangVal(term.definition, l);
+      const showAlt = altText && norm(altText) !== norm(term.term);
+      const showDef = defText && norm(defText) !== norm(term.term) && norm(defText) !== norm(altText);
       return `<article class="tm-card" id="${esc(term.slug)}" style="--i:${Math.min(i, 10)}">
         <div class="tm-media"><img src="${img}" alt="" loading="lazy" width="736" height="414"></div>
         <div class="tm-body">
           <h2 class="tm-name">${esc(term.term)}</h2>
-          ${term.alt ? `<span class="tm-alt">${esc(term.alt)}</span>` : ''}
-          <p class="tm-def">${esc(getLangVal(term.definition, l))}</p>
+          ${showAlt ? `<span class="tm-alt">${esc(altText)}</span>` : ''}
+          ${showDef ? `<p class="tm-def">${esc(defText)}</p>` : ''}
           ${body.map(p => `<p class="tm-p">${esc(p)}</p>`).join('')}
           ${items.length ? `<ul class="tm-items">${items.map(it => `<li><b>${esc(it.label)}</b><span>${esc(getLangVal(it.text, l))}</span></li>`).join('')}</ul>` : ''}
         </div>

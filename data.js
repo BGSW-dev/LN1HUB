@@ -4,14 +4,14 @@ window.NEWS_DATA = [
 
 window.DATA = {
   terms: [
-    { slug: 'pb', term: 'PB', alt: 'Personal Best',
+    { slug: 'pb', term: 'PB', alt: { ru: 'Personal Best', en: 'Personal Best' },
       definition: { ru: 'Личный рекорд', en: 'Personal Best' },
       body: {
         ru: ['Твой самый лучший результат в конкретной категории. Например, если ты прошел игру за 1 час 10 минут, а потом перебил свой результат до 1 часа 5 минут — твой новый PB теперь 1:05:00.'],
         en: ['Your best time in a specific category. For example, if you beat the game in 1 hour 10 minutes, and then improved it to 1 hour 5 minutes — your new PB is now 1:05:00.']
       }
     },
-    { slug: 'wr', term: 'WR', alt: 'World Record',
+    { slug: 'wr', term: 'WR', alt: { ru: 'World Record', en: 'World Record' },
       definition: { ru: 'Мировой рекорд', en: 'World Record' },
       body: {
         ru: ['Самый быстрый забег в мире на данный момент в определенной категории.'],
@@ -25,28 +25,28 @@ window.DATA = {
         en: ['A situation where your run exactly matches the current world record time (down to milliseconds). In this case, both players get first place on the leaderboard.']
       }
     },
-    { slug: 'fwr', term: 'FWR', alt: 'Former World Record',
+    { slug: 'fwr', term: 'FWR', alt: { ru: 'Former World Record', en: 'Former World Record' },
       definition: { ru: 'Бывший мировой рекорд', en: 'Former World Record' },
       body: {
         ru: ['Рекорд, который когда-то был лучшим в мире, но его побили. Если сегодня кто-то поставил новый WR, то старый рекорд автоматически становится FWR.'],
         en: ['A record that was once the best in the world but got beaten. If someone sets a new WR today, the old record automatically becomes an FWR.']
       }
     },
-    { slug: 'pace', term: 'Pace', alt: 'Пэйс',
+    { slug: 'pace', term: 'Pace', alt: { ru: 'Пэйс', en: '' },
       definition: { ru: 'Темп', en: 'Pace' },
       body: {
         ru: ['Это твоя скорость по сравнению с чем-либо (обычно с WR или твоим PB). Например: «У меня был WR pace» — это означает, что ты шел вровень или быстрее мирового рекорда.'],
         en: ['Your speed compared to something (usually WR or your PB). For example: "I was on WR pace" — means you were going equal to or faster than the world record.']
       }
     },
-    { slug: 'sub', term: 'Sub', alt: 'Sub-X',
+    { slug: 'sub', term: 'Sub', alt: { ru: 'Sub-X', en: 'Sub-X' },
       definition: { ru: 'Быстрее, чем X', en: 'Faster than X' },
       body: {
         ru: ['Приставка, которая означает «меньше определенного времени». Например, Sub-1 hour означает «быстрее, чем за 1 час». Sub-40 — быстрее 40 минут.'],
         en: ['A prefix meaning "less than a certain time". For example, Sub-1 hour means "faster than 1 hour". Sub-40 — faster than 40 minutes.']
       }
     },
-    { slug: 'sob', term: 'SoB', alt: 'Sum of Best',
+    { slug: 'sob', term: 'SoB', alt: { ru: 'Sum of Best', en: 'Sum of Best' },
       definition: { ru: 'Сумма лучших отрезков', en: 'Sum of Best' },
       body: {
         ru: ['Теоретический идеальный забег. SoB — это если ты возьмешь свое лучшее время с каждого сегмента и сложишь их вместе.'],
@@ -60,7 +60,7 @@ window.DATA = {
         en: ['A part of the run that the game is divided into for easy time tracking.']
       }
     },
-    { slug: 'best-segment', term: 'Best Segment', alt: 'Gold',
+    { slug: 'best-segment', term: 'Best Segment', alt: { ru: 'Голд', en: 'Gold' },
       definition: { ru: 'Лучший сегмент', en: 'Best Segment' },
       body: {
         ru: ['Твой личный рекорд на конкретном отрезке. Допустим, ты проходил сегмент Trap за 2:42, а теперь смог за 2:39 — это твой новый Best Segment.'],
@@ -74,7 +74,7 @@ window.DATA = {
         en: ['The best time on a segment among all players in the world of all time.']
       }
     },
-    { slug: 'reset', term: 'Reset', alt: 'Ресет',
+    { slug: 'reset', term: 'Reset', alt: { ru: 'Ресет', en: '' },
       definition: { ru: 'Перезапуск', en: 'Reset' },
       body: {
         ru: ['Если ты запорол скип в начале игры и потерял много времени, ты начинаешь новый забег.'],
@@ -106,7 +106,7 @@ window.DATA = {
         { label: 'RTA (Real Time Attack)', text: { ru: 'Общее время, которое ты затратил на весь забег, включая загрузки.', en: 'The total time it took you to complete the run, including loads.' } },
       ] 
     },
-    { slug: 'derust', term: 'Derust', alt: 'Де-раст',
+    { slug: 'derust', term: 'Derust', alt: { ru: 'Де-раст', en: '' },
       definition: { ru: 'Восстановительный забег', en: 'Warm-up run' },
       body: {
         ru: ['Забег, в котором ты не делаешь ресеты и игнорируешь потерю времени, а просто доигрываешь до конца. Используется для возвращения мышечной памяти.'],
