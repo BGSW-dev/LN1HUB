@@ -2,7 +2,6 @@
   const D = window.DATA || {};
   const terms = D.terms || [];
   const guides = D.guides || [];
-  const files = D.files || [];
   const hall = D.hall || { players: [], events: [] };
   const NEWS_DATA = window.NEWS_DATA || [];
   const TAG_NAMES_EN = { 'Обновления': 'Updates', 'Турниры': 'Tournaments', 'Гайды': 'Guides', 'Сообщество': 'Community' };
@@ -123,39 +122,6 @@
     document.addEventListener('click', (e) => { if (!root.contains(e.target)) close(); });
   }
 
-  function renderFiles() {
-    const grids = document.querySelectorAll('[data-file-grid]');
-    if (!grids.length) return;
-    const l = lang();
-    grids.forEach(grid => {
-      const type = grid.dataset.fileGrid;
-      const list = files.filter(f => f.type === type);
-      if (!list.length) {
-        grid.innerHTML = `<p style="color:var(--muted);text-align:center;padding:20px;">${esc(t('no_data'))}</p>`;
-        return;
-      }
-      grid.innerHTML = list.map(f => `
-        <article class="file" id="file-${esc(f.slug)}">
-          <div class="file-icon"><span>${esc(f.format || 'FILE')}</span></div>
-          <h3>${esc(getLangVal(f.title, l))}</h3>
-          <p>${esc(getLangVal(f.description, l))}</p>
-          ${f.size ? `<span class="file-meta">${esc(f.size)}</span>` : ''}
-          ${f.url && f.url !== '#' ? `<a class="btn" href="${esc(f.url)}" download>${t('download')}</a>` : ''}
-        </article>`).join('');
-    });
-  }
-
-  function initFilesNav() {
-    const btns = [...document.querySelectorAll('[data-files-nav]')];
-    if (!btns.length) return;
-    btns.forEach(b => b.addEventListener('click', () => {
-      const el = document.getElementById(b.dataset.filesNav);
-      if (!el) return;
-      btns.forEach(x => x.classList.toggle('active', x === b));
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }));
-  }
-
   function renderDashboardTop(which) {
     const tbody = document.getElementById('dash-top-body');
     if (!tbody) return;
@@ -243,7 +209,6 @@
 
   window.refreshAllContent = function () {
     INDEX = buildIndex();
-    if (document.querySelector('[data-file-grid]')) renderFiles();
     if (document.getElementById('dash-top-body')) {
       let btn = document.querySelector('.dash-tabs .active');
       if (lang() === 'en' && btn && btn.dataset.lb === 'ru') {
@@ -305,8 +270,6 @@
     try {
       applyLanguage(lang());
       initSearch();
-      if (document.querySelector('[data-file-grid]')) renderFiles();
-      initFilesNav();
       if (document.getElementById('dash-top-body')) {
         renderDashboardTop('world');
         const btnRu = document.getElementById('dash-tab-ru');
