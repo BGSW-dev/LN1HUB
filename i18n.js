@@ -50,6 +50,7 @@ const TRANSLATIONS = {
     g_upload_title: "Новый гайд", g_level: "Уровень", g_video_url: "Ссылка на видео (YouTube, Twitch, Rutube)",
     g_image_url: "Своя обложка (https://…, необязательно)", g_image_hint: "Для YouTube превью подставится автоматически.",
     g_save: "Сохранить", g_saving: "Сохранение…", g_watch: "Открыть на сайте", g_need_v5: "Примените supabase_migration_v5.sql в Supabase для добавления гайдов.", g_bad_url: "Укажите корректную ссылку https:// на видео.",
+    g_author: "Автор (необязательно, например Nikko)", g_by: "Автор:",
 
     lb_title: "Лидерборд", lb_sub: "Очки по категориям: Any%, Any% Restricted, DLC и все IL (включая DLC).",
     lb_tab_ru: "Русскоязычная", lb_tab_world: "Мировая",
@@ -121,6 +122,7 @@ const TRANSLATIONS = {
     g_upload_title: "New guide", g_level: "Level", g_video_url: "Video link (YouTube, Twitch, Rutube)",
     g_image_url: "Custom cover (https://…, optional)", g_image_hint: "YouTube thumbnails are filled in automatically.",
     g_save: "Save", g_saving: "Saving…", g_watch: "Open on original site", g_need_v5: "Apply supabase_migration_v5.sql in Supabase to add guides.", g_bad_url: "Enter a valid https:// video link.",
+    g_author: "Author (optional, e.g. Nikko)", g_by: "By",
 
     lb_title: "Leaderboard", lb_sub: "Points by category: Any%, Any% Restricted, DLC and all ILs (including DLC).",
     lb_tab_ru: "Russian", lb_tab_world: "World",

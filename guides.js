@@ -107,6 +107,7 @@
         </div>
         <div class="gd-card-body">
           <h3 class="gd-card-title">${esc(getLangVal(g.title, l))}</h3>
+          ${g.author ? `<p class="gd-card-author">${esc(t('g_by'))} ${esc(g.author)}</p>` : ''}
           ${getLangVal(g.description, l) ? `<p class="gd-card-desc">${esc(getLangVal(g.description, l))}</p>` : ''}
         </div>
       </article>`;
@@ -162,6 +163,7 @@
             <select name="level">${LEVELS.map(lvl => `<option value="${esc(lvl)}">${esc(lvl)}</option>`).join('')}</select>
           </label>
         </div>
+        <label class="gd-field"><span>${esc(t('g_author'))}</span><input type="text" name="author" maxlength="48" placeholder="Nikko"></label>
         <label class="gd-field"><span>${esc(t('g_video_url'))} *</span><input type="url" name="video_url" placeholder="https://..." required></label>
         <label class="gd-field"><span>${esc(t('g_image_url'))}</span><input type="url" name="image_url" placeholder="https://..."><p class="gd-hint">${esc(t('g_image_hint'))}</p></label>
         <p class="gd-form-msg" id="gd-form-msg"></p>
@@ -203,6 +205,7 @@
       level: category === 'il' ? form.level.value : null,
       video_url: videoUrl,
       image_url: imageUrl || null,
+      author: form.author.value.trim() || null,
       created_by: (window.LNAuth.session() || {}).user?.id || null,
     });
     if (ins.error) {
