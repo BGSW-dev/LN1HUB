@@ -6,7 +6,7 @@
   const CAT_ORDER = ['any', 'restricted', 'dlc_any', 'nomes', 'hundred', 'rope'];
   const IL_ORDER = ['The Prison', 'The Lair', 'The Kitchen', 'The Guest Hall', "The Lady's Quarters"];
   const SHORT = { any: 'Any%', restricted: 'Restricted', dlc_any: 'DLC Any%', nomes: 'Nomes', hundred: '100%', rope: 'Rope%' };
-  const TICK_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
+  const TICK_STEPS = [1, 2, 5, 10, 15, 20, 30, 60, 90, 120, 180, 300, 600, 900, 1800, 3600];
 
   const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
   const tr = (k) => (L[lang()] || L.ru)[k];
@@ -62,7 +62,7 @@
   function axisBounds(minV, maxV) {
     if (maxV - minV < 2) { maxV += 1; minV = Math.max(0, minV - 1); }
     const span = maxV - minV;
-    const target = span / 4;
+    const target = span / 7;
     const step = TICK_STEPS.find(s => s >= target) || Math.ceil(target / 3600) * 3600;
     return {
       lo: Math.max(0, Math.floor(minV / step) * step),
@@ -72,7 +72,7 @@
   }
 
   function buildChart(chain) {
-    const W = 680, H = 285, padL = 58, padR = 20, padT = 16, padB = 36;
+    const W = 680, H = 300, padL = 58, padR = 20, padT = 16, padB = 36;
     const iw = W - padL - padR, ih = H - padT - padB;
     const times = chain.map(p => p.t);
     const { lo, hi, step } = axisBounds(Math.min(...times), Math.max(...times));
