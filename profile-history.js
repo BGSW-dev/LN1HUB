@@ -42,10 +42,11 @@
     return ms ? base + '.' + String(frac).padStart(3, '0') : base;
   }
 
-  function fmtAxisTime(s) {
+  function fmtAxisTime(s, fine = false) {
     const m = Math.floor(s / 60);
-    const sec = Math.round(s % 60);
-    return m + ':' + String(sec).padStart(2, '0');
+    const sec = s - m * 60;
+    if (fine && Math.abs(sec - Math.round(sec)) > 0.01) return m + ':' + sec.toFixed(1).padStart(4, '0');
+    return m + ':' + String(Math.round(sec)).padStart(2, '0');
   }
 
   function fmtDate(iso) {
@@ -59,32 +60,52 @@
     return `−${m}:${String((sec % 60).toFixed(1)).padStart(4, '0')}`;
   }
 
-  function axisBounds(minV, maxV) {
+  const FINE_RULES = { any: { below: 2040, step: 30 }, rope: { below: 175, step: 0.5 } };
+
+  function axisBounds(minV, maxV, catKey) {
     if (maxV - minV < 2) { maxV += 1; minV = Math.max(0, minV - 1); }
     const span = maxV - minV;
     const target = span / 7;
     const step = TICK_STEPS.find(s => s >= target) || Math.ceil(target / 3600) * 3600;
-    return {
-      lo: Math.max(0, Math.floor(minV / step) * step),
-      hi: Math.ceil(maxV / step) * step,
-      step,
-    };
+    const rule = FINE_RULES[catKey];
+    if (rule && minV < rule.below) {
+      const lo = Math.max(0, Math.floor(minV / rule.step) * rule.step);
+      if (maxV <= rule.below) return { lo, hi: rule.below, step: rule.step, fineStep: rule.step };
+      const hi = Math.ceil(maxV / step) * step;
+      return { lo, hi, step, fineBelow: rule.below, fineStep: rule.step };
+    }
+    return { lo: Math.max(0, Math.floor(minV / step) * step), hi: Math.ceil(maxV / step) * step, step };
   }
 
-  function buildChart(chain) {
+  function buildChart(chain, catKey) {
     const W = 680, H = 300, padL = 58, padR = 20, padT = 16, padB = 36;
     const iw = W - padL - padR, ih = H - padT - padB;
     const times = chain.map(p => p.t);
-    const { lo, hi, step } = axisBounds(Math.min(...times), Math.max(...times));
+    const { lo, hi, step, fineBelow, fineStep } = axisBounds(Math.min(...times), Math.max(...times), catKey);
     const n = chain.length;
     const xOf = (i) => (n === 1 ? padL + iw / 2 : padL + (i / (n - 1)) * iw);
     const yOf = (t) => padT + ((t - lo) / (hi - lo)) * ih;
 
     let gridHtml = '';
-    for (let v = lo; v <= hi + 0.001; v += step) {
-      const y = yOf(v);
-      gridHtml += `<line class="grid-line" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/><text class="axis-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${esc(fmtAxisTime(v))}</text>`;
+    const ticks = [];
+    if (fineBelow != null) {
+      for (let v = lo; v < fineBelow - 0.001; v += fineStep) ticks.push({ v, fine: true });
+      for (let v = Math.max(fineBelow, Math.ceil(fineBelow / step) * step); v <= hi + 0.001; v += step) ticks.push({ v, fine: false });
+    } else {
+      for (let v = lo; v <= hi + 0.001; v += step) ticks.push({ v, fine: false });
     }
+    const minLabelGap = 20;
+    let lastLabelY = Infinity;
+    ticks.forEach(({ v, fine }) => {
+      const y = yOf(v);
+      gridHtml += `<line class="grid-line${fine ? ' fine' : ''}" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/>`;
+      if (Math.abs(lastLabelY - y) >= minLabelGap || y >= yOf(hi) - 1) {
+        const dec = fineStep && fineStep < 1 ? 1 : 0;
+        const label = dec ? fmtAxisTime(v, true) : fmtAxisTime(v);
+        gridHtml += `<text class="axis-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${esc(label)}</text>`;
+        lastLabelY = y;
+      }
+    });
 
     const labelEvery = Math.max(1, Math.ceil(n / 6));
     const labelIdx = [];
@@ -138,6 +159,7 @@
     if (!cat || !hist[cat]) cat = hist.any ? 'any' : keys[0];
     selectedCatByPlayer[pkey] = cat;
     const chain = hist[cat];
+    const catKey = cat.split(':')[0];
 
     slot.innerHTML = `
       <div class="pf-history-head">
@@ -145,7 +167,7 @@
         <span class="pf-hint">${esc(tr('hint'))}</span>
       </div>
       <div class="pf-history-cats">${keys.map(k => `<button type="button" class="pf-history-cat${k === cat ? ' active' : ''}" data-cat="${esc(k)}">${esc(catLabel(k))}</button>`).join('')}</div>
-      <div class="pf-chart-wrap">${buildChart(chain)}<div class="pf-chart-tip"></div></div>
+      <div class="pf-chart-wrap">${buildChart(chain, catKey)}<div class="pf-chart-tip"></div></div>
       <div class="pf-hist-list">
         ${chain.map((pt, i) => ({ pt, i })).reverse().map(({ pt, i }) => {
           const delta = i > 0 ? chain[i - 1].t - pt.t : null;

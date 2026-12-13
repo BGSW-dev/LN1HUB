@@ -11,6 +11,7 @@
 .pf-chart-wrap { position: relative; padding: 12px 10px 6px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border); border-radius: 14px; }
 .pf-chart { display: block; width: 100%; height: auto; overflow: visible; }
 .pf-chart .grid-line { stroke: rgba(255, 255, 255, 0.06); stroke-width: 1; }
+.pf-chart .grid-line.fine { stroke: rgba(255, 255, 255, 0.11); }
 .pf-chart .axis-label { fill: var(--muted); font-size: 11px; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; }
 .pf-chart .step-line { fill: none; stroke: var(--pf); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .pf-chart .step-area { fill: url(#pfChartGrad); }
