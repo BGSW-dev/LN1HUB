@@ -28,6 +28,6 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add world_data.js ru_data.js console_data.js
+          git add world_data.js ru_data.js console_data.js history_data.js
           git diff --cached --quiet || git commit -m "Update leaderboard data"
           git push

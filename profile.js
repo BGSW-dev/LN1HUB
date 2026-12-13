@@ -199,6 +199,11 @@
     });
     records.append(list);
 
+    if (p.src_name || p.src_id) {
+      const histSlot = el('div', 'pf-history-slot');
+      if (window.LNProfileHistory) window.LNProfileHistory.mount(histSlot, p);
+      body.append(histSlot);
+    }
     body.append(overview, records);
     w.append(ban, head, body);
     const s1n = stickerNode(d.sticker_1, 'pf-sticker-1'); if (s1n) w.append(s1n);

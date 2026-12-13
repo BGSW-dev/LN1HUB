@@ -1,0 +1,193 @@
+(function () {
+  const L = {
+    ru: { title: 'Прогресс рекордов', hint: 'Наведи на точку или нажми, чтобы открыть забег', first: 'Первый рекорд', empty: 'История улучшений пока пуста' },
+    en: { title: 'Record progression', hint: 'Hover a point or click to open the run', first: 'First record', empty: 'No record history yet' },
+  };
+  const CAT_ORDER = ['any', 'restricted', 'dlc_any', 'nomes', 'hundred', 'rope'];
+  const IL_ORDER = ['The Prison', 'The Lair', 'The Kitchen', 'The Guest Hall', "The Lady's Quarters"];
+  const SHORT = { any: 'Any%', restricted: 'Restricted', dlc_any: 'DLC Any%', nomes: 'Nomes', hundred: '100%', rope: 'Rope%' };
+
+  const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
+  const tr = (k) => (L[lang()] || L.ru)[k];
+  const esc = (s) => window.LNShared.esc(s);
+  const state = new WeakMap();
+
+  function catLabel(key) {
+    if (SHORT[key]) return SHORT[key];
+    const [type, lvl] = key.split(':');
+    return (type === 'dlc_il' ? 'DLC · ' : '') + (lvl || type);
+  }
+
+  function sortCats(keys) {
+    return keys.slice().sort((a, b) => {
+      const rank = (k) => {
+        const ci = CAT_ORDER.indexOf(k);
+        if (ci !== -1) return ci;
+        const [type, lvl] = k.split(':');
+        const li = IL_ORDER.indexOf(lvl);
+        return 100 + (type === 'dlc_il' ? 50 : 0) + (li === -1 ? 40 : li);
+      };
+      return rank(a) - rank(b);
+    });
+  }
+
+  function fmtTime(s, ms = true) {
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s - h * 3600 - m * 60;
+    const whole = Math.floor(sec);
+    const frac = Math.round((sec - whole) * 1000);
+    const base = (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(whole).padStart(2, '0');
+    return ms ? base + '.' + String(frac).padStart(3, '0') : base;
+  }
+
+  function fmtAxisTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.round(s % 60);
+    return m + ':' + String(sec).padStart(2, '0');
+  }
+
+  function fmtDate(iso) {
+    const [y, m, d] = iso.split('-');
+    return lang() === 'en' ? `${m}/${d}/${y}` : `${d}.${m}.${y}`;
+  }
+
+  function fmtDelta(sec) {
+    if (sec < 60) return `−${sec.toFixed(2)}s`;
+    const m = Math.floor(sec / 60);
+    return `−${m}:${String((sec % 60).toFixed(1)).padStart(4, '0')}`;
+  }
+
+  function buildChart(chain) {
+    const W = 680, H = 250, padL = 58, padR = 18, padT = 18, padB = 32;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const times = chain.map(p => p.t);
+    let minT = Math.min(...times), maxT = Math.max(...times);
+    if (maxT - minT < 2) { maxT += 1; minT = Math.max(0, minT - 1); }
+    const span = maxT - minT;
+    maxT += span * 0.08;
+    minT = Math.max(0, minT - span * 0.08);
+    const t0 = new Date(chain[0].d + 'T00:00:00Z').getTime();
+    const t1 = new Date(chain[chain.length - 1].d + 'T00:00:00Z').getTime();
+    const xOf = (d) => {
+      if (t1 === t0) return padL + iw / 2;
+      const ts = new Date(d + 'T00:00:00Z').getTime();
+      return padL + ((ts - t0) / (t1 - t0)) * iw;
+    };
+    const yOf = (t) => padT + ((t - minT) / (maxT - minT)) * ih;
+
+    let gridHtml = '';
+    for (let i = 0; i <= 4; i++) {
+      const val = minT + (i / 4) * (maxT - minT);
+      const y = yOf(val);
+      gridHtml += `<line class="grid-line" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/><text class="axis-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${esc(fmtAxisTime(val))}</text>`;
+    }
+    const dateIdx = chain.length > 1 ? [0, Math.floor((chain.length - 1) / 2), chain.length - 1] : [0];
+    const seenX = new Set();
+    dateIdx.forEach(i => {
+      const x = xOf(chain[i].d);
+      const k = Math.round(x);
+      if (seenX.has(k)) return;
+      seenX.add(k);
+      const anchor = i === 0 ? 'start' : (i === chain.length - 1 ? 'end' : 'middle');
+      gridHtml += `<line class="grid-line" x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}"/><text class="axis-label" x="${x.toFixed(1)}" y="${H - 10}" text-anchor="${anchor}">${esc(fmtDate(chain[i].d).slice(0, 5))}</text>`;
+    });
+
+    const pts = chain.map(p => [xOf(p.d), yOf(p.t)]);
+    let line = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      line += ` L ${pts[i][0].toFixed(1)} ${pts[i - 1][1].toFixed(1)} L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
+    }
+    const baseY = H - padB;
+    const area = `${line} L ${pts[pts.length - 1][0].toFixed(1)} ${baseY} L ${pts[0][0].toFixed(1)} ${baseY} Z`;
+
+    const dots = chain.map((p, i) => {
+      const delta = i > 0 ? chain[i - 1].t - p.t : null;
+      const [x, y] = pts[i];
+      return `<circle class="dot${i === chain.length - 1 ? ' latest' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === chain.length - 1 ? 5 : 4}" tabindex="0" data-i="${i}" data-delta="${delta == null ? '' : delta.toFixed(3)}"><title>${esc(fmtDate(p.d))} · ${esc(fmtTime(p.t))}</title></circle>`;
+    }).join('');
+
+    return `<svg class="pf-chart" viewBox="0 0 ${W} ${H}" role="img">
+      <defs><linearGradient id="pfChartGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--pf)" stop-opacity="0.22"/><stop offset="100%" stop-color="var(--pf)" stop-opacity="0"/></linearGradient></defs>
+      ${gridHtml}
+      <path class="step-area" d="${area}"/>
+      <path class="step-line" d="${line}"/>
+      ${dots}
+    </svg>`;
+  }
+
+  function renderBody(slot, p) {
+    const s = state.get(slot);
+    const sid = p.src_id || (window.WORLD_DATA || []).find(r => String(r.name).toLowerCase() === String(p.src_name || '').toLowerCase())?.sid;
+    const hist = sid && window.HISTORY_DATA ? window.HISTORY_DATA[sid] : null;
+    const keys = hist ? sortCats(Object.keys(hist).filter(k => hist[k] && hist[k].length)) : [];
+    if (!keys.length) {
+      slot.innerHTML = '';
+      return;
+    }
+    if (!s.cat || !hist[s.cat]) s.cat = hist.any ? 'any' : keys[0];
+    const chain = hist[s.cat];
+
+    slot.innerHTML = `
+      <div class="pf-history-head">
+        <h3 class="pf-history-title">${esc(tr('title'))}</h3>
+        <span class="pf-hint">${esc(tr('hint'))}</span>
+      </div>
+      <div class="pf-history-cats">${keys.map(k => `<button type="button" class="pf-history-cat${k === s.cat ? ' active' : ''}" data-cat="${esc(k)}">${esc(catLabel(k))}</button>`).join('')}</div>
+      <div class="pf-chart-wrap">${buildChart(chain)}<div class="pf-chart-tip"></div></div>
+      <div class="pf-hist-list">
+        ${chain.map((pt, i) => ({ pt, i })).reverse().map(({ pt, i }) => {
+          const delta = i > 0 ? chain[i - 1].t - pt.t : null;
+          const href = pt.r ? `https://www.speedrun.com/run/${encodeURIComponent(pt.r)}` : 'https://www.speedrun.com/user/' + encodeURIComponent(p.src_name);
+          return `<a class="pf-hist-row" href="${esc(href)}" target="_blank" rel="noopener">
+            <span class="pf-hist-date">${esc(fmtDate(pt.d))}</span>
+            <span class="pf-hist-time">${esc(fmtTime(pt.t))}</span>
+            <span class="pf-hist-delta">${delta == null ? esc(tr('first')) : esc(fmtDelta(delta))}</span>
+            <span class="pf-hist-go">↗</span>
+          </a>`;
+        }).join('')}
+      </div>`;
+
+    slot.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+      s.cat = b.dataset.cat;
+      renderBody(slot, p);
+    }));
+
+    const wrap = slot.querySelector('.pf-chart-wrap');
+    const tip = slot.querySelector('.pf-chart-tip');
+    const showTip = (dot) => {
+      const i = Number(dot.dataset.i);
+      const pt = chain[i];
+      const delta = dot.dataset.delta ? `−${Number(dot.dataset.delta).toFixed(2)}s` : tr('first');
+      tip.innerHTML = `<b>${esc(fmtTime(pt.t))}</b>${esc(fmtDate(pt.d))} · <span>${esc(delta)}</span>`;
+      const wrapRect = wrap.getBoundingClientRect();
+      const dotRect = dot.getBoundingClientRect();
+      tip.classList.add('show');
+      const left = Math.max(8, Math.min(dotRect.left - wrapRect.left - 40, wrapRect.width - tip.offsetWidth - 8));
+      const top = Math.max(4, dotRect.top - wrapRect.top - tip.offsetHeight - 10);
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    };
+    slot.querySelectorAll('.dot').forEach(dot => {
+      dot.addEventListener('mouseenter', () => showTip(dot));
+      dot.addEventListener('focus', () => showTip(dot));
+      dot.addEventListener('mouseleave', () => tip.classList.remove('show'));
+      dot.addEventListener('blur', () => tip.classList.remove('show'));
+      const open = () => { if (chain[Number(dot.dataset.i)].r) window.open(`https://www.speedrun.com/run/${encodeURIComponent(chain[Number(dot.dataset.i)].r)}`, '_blank', 'noopener'); };
+      dot.addEventListener('click', open);
+      dot.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); open(); } });
+    });
+  }
+
+  function mount(slot, p) {
+    if (!slot) return;
+    const sig = [p.src_id || '', p.src_name || '', lang()].join('|');
+    let s = state.get(slot);
+    if (!s) { s = { sig: '', cat: '' }; state.set(slot, s); }
+    if (s.sig === sig && slot.childNodes.length) return;
+    s.sig = sig;
+    renderBody(slot, p);
+  }
+
+  window.LNProfileHistory = { mount };
+})();
