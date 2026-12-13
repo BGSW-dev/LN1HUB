@@ -269,6 +269,13 @@
         }
       }
       const titleInput = el('input'); titleInput.value = draft.title || ''; titleInput.maxLength = 48; titleInput.disabled = !canModerate(); if (canModerate()) titleInput.addEventListener('input', () => { draft.title = titleInput.value; refreshPreview(); }); pane.append(field(tr('title'), titleInput, canModerate() ? '' : tr('titleNote')));
+      if (canModerate()) {
+        const roleSel = el('select');
+        [['user', tr('roleUser')], ['mod', tr('roleMod')], ['admin', tr('roleAdmin')]].forEach(([val, label]) => { const o = el('option', null, label); o.value = val; roleSel.append(o); });
+        roleSel.value = ['user', 'mod', 'admin'].includes(draft.role) ? draft.role : 'user';
+        roleSel.addEventListener('change', () => { draft.role = roleSel.value; });
+        pane.append(field(tr('role'), roleSel));
+      }
       const sel = el('select'); COUNTRIES.forEach(([code, name]) => { const o = el('option', null, code ? `${code} — ${name}` : tr('noCountry')); o.value = code; sel.append(o); }); sel.value = draft.country_code || ''; sel.addEventListener('change', () => { draft.country_code = sel.value; refreshPreview(); }); pane.append(field(tr('country'), sel));
       const sw = el('label', 'pf-switch'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = draft.show_records !== false; cb.addEventListener('change', () => { draft.show_records = cb.checked; refreshPreview(); });
       const tx = el('span', 'pf-switch-text'); tx.append(el('b', null, tr('showRecords')), el('small', null, tr('showRecordsHint'))); sw.append(cb, el('span', 'pf-switch-track'), tx); pane.append(sw);
