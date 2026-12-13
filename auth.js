@@ -11,6 +11,7 @@
   const tt = (k) => (L[lang()] || L.ru)[k];
 
   let sb = null;
+  let pub = null;
   let session = null;
   let profile = null;
   let lastError = null;
@@ -62,7 +63,10 @@
         sb = window.supabase.createClient(SB_URL, SB_KEY, {
           auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true }
         });
-      } catch (e) { sb = null; lastError = String(e); }
+        pub = window.supabase.createClient(SB_URL, SB_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        });
+      } catch (e) { sb = null; pub = null; lastError = String(e); }
       resolve(sb);
     };
     if (window.supabase) return go();
@@ -241,6 +245,7 @@
   window.LNAuth = {
     ready, login, logout, render,
     sb: () => sb,
+    publicSb: () => pub,
     session: () => session,
     profile: () => profile,
     profileCache,

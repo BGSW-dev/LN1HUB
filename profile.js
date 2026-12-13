@@ -378,7 +378,7 @@
 
   function loginView() { const b = el('div', 'pf-empty'); b.append(el('p', null, tr('login'))); const btn = el('button', 'pf-save', tr('loginBtn')); btn.type = 'button'; btn.addEventListener('click', () => window.LNAuth && window.LNAuth.login()); b.append(btn); root.replaceChildren(b); }
   function currentMe() { return (window.LNAuth && window.LNAuth.session()) || null; }
-  function applyOwn(p) { if (!p || !me) return; own = p; if (!editing && (!shown || shown.id === p.id)) shown = p; render(false); }
+  function applyOwn(p) { if (!p || !me) return; own = p; const viewingOther = !!new URLSearchParams(location.search).get('u'); if (!viewingOther && !editing && (!shown || shown.id === p.id)) { shown = p; render(false); } }
   function renderFromCache() { try { const m = currentMe(); if (!m) return false; const u = new URLSearchParams(location.search).get('u'); if (u) return false; const row = window.LNAuth && window.LNAuth.profileCache ? window.LNAuth.profileCache() : null; if (row && row.id === m.user.id) { me = m; own = row; shown = row; render(true); return true; } } catch (e) {} return false; }
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 
@@ -398,7 +398,17 @@
     const u = new URLSearchParams(location.search).get('u'); me = currentMe();
     const cachedOwn = window.LNAuth.profileCache ? window.LNAuth.profileCache() : null;
     if (me && cachedOwn && cachedOwn.id === me.user.id) own = cachedOwn;
-    if (u) { try { const r = await withTimeout(sb.from('profiles').select('*').eq('username', u).maybeSingle(), 15000); shown = r.data; } catch (e) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'timeout')); return; } if (!shown) { root.replaceChildren(el('p', 'pf-empty', tr('notFound'))); return; } render(true); return; }
+    if (u) {
+      const pub = window.LNAuth.publicSb ? (window.LNAuth.publicSb() || sb) : sb;
+      let r = null;
+      for (let a = 1; a <= 2; a++) {
+        try { r = await withTimeout(pub.from('profiles').select('*').eq('username', u).maybeSingle(), 15000); if (!r.error) break; } catch (e) {}
+      }
+      if (!r || r.error) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'timeout')); return; }
+      shown = r.data;
+      if (!shown) { root.replaceChildren(el('p', 'pf-empty', tr('notFound'))); return; }
+      render(true); return;
+    }
     if (me) {
       const cachedRow = window.LNAuth.profileCache ? window.LNAuth.profileCache() : null;
       if (cachedRow && cachedRow.id === me.user.id) { own = cachedRow; shown = cachedRow; render(true); } else renderFromCache();
@@ -424,6 +434,6 @@
     if (me) { me = null; own = null; if (!editing) { shown = null; if (!new URLSearchParams(location.search).get('u')) loginView(); } }
   });
   let uid; if (window.LNAuth) window.LNAuth.onChange(() => { const c = window.LNAuth.session(); const id = c ? c.user.id : null; if (uid === undefined) { uid = id; return; } if (id !== uid) location.reload(); });
-  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(() => (shown ? render(false, true) : (!me && loginView())), 80); });
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(() => (shown ? render(false, true) : (!me && !new URLSearchParams(location.search).get('u') && loginView())), 80); });
   renderFromCache(); init();
 })();

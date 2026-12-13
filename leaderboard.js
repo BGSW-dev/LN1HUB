@@ -62,13 +62,14 @@
       if (!window.LNAuth) return [];
       const sb = await window.LNAuth.ready;
       if (!sb) return [];
+      const readSb = (window.LNAuth.publicSb && window.LNAuth.publicSb()) || sb;
       let rows = [];
       try {
-        const r = await sb.from('profiles').select(PROFILE_COLS).limit(1000);
+        const r = await readSb.from('profiles').select(PROFILE_COLS).limit(1000);
         if (r.error) throw r.error;
         rows = r.data || [];
       } catch (e) {
-        const r = await sb.from('profiles').select(PROFILE_COLS_BASE).limit(1000);
+        const r = await readSb.from('profiles').select(PROFILE_COLS_BASE).limit(1000);
         rows = r.data || [];
       }
       siteProfiles = rows;
