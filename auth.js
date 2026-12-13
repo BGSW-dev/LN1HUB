@@ -107,16 +107,16 @@
         const uid = session.user.id;
         let row = null;
         let failed = false;
-        for (let a = 1; a <= 2; a++) {
+        for (let a = 1; a <= 3; a++) {
           try {
-            const r = await withTimeout(sb.from('profiles').select('*').eq('id', uid).maybeSingle(), 12000);
+            const r = await withTimeout(sb.from('profiles').select('*').eq('id', uid).maybeSingle(), 15000);
             if (r.error) { lastError = r.error.message; failed = true; }
             else { row = r.data; lastError = null; failed = false; }
             break;
           } catch (e) {
             lastError = (e && e.message) ? e.message : String(e);
             failed = true;
-            if (a < 2) await sleep(1000);
+            if (a < 3) await sleep(a === 1 ? 1500 : 4000);
           }
         }
         if (!row && !failed) row = await createOwnProfile(session.user);
@@ -191,11 +191,14 @@
   render();
 
   ready.then(async () => {
-    if (!sb) { session = null; profile = null; bootstrapped = true; render(); notify(); return; }
+    if (!sb) { bootstrapped = true; notify(); return; }
     let s = null;
+    let netFailed = false;
     try {
-      s = (await withTimeout(sb.auth.getSession(), 10000)).data.session;
+      const res = await withTimeout(sb.auth.getSession(), 10000);
+      s = res.data.session;
     } catch (e) {
+      netFailed = true;
       lastError = 'getSession: ' + ((e && e.message) || e);
     }
     bootstrapped = true;
@@ -204,11 +207,13 @@
       writeCache(s, profile);
       notify();
       loadProfile();
-    } else {
+    } else if (!netFailed || explicitLogout || !cached) {
       session = null;
       profile = null;
       lsDel(CACHE_KEY);
       notify();
+    } else {
+      setTimeout(() => { if (session && session.__cached) window.LNAuth.reloadProfile(); }, 5000);
     }
     sb.auth.onAuthStateChange((ev, s2) => {
       if (ev === 'INITIAL_SESSION') return;
@@ -226,7 +231,7 @@
         writeCache(s2, profile);
         notify();
         if (ev === 'SIGNED_IN' || ev === 'TOKEN_REFRESHED') loadProfile();
-      } else {
+      } else if (explicitLogout) {
         session = null;
         notify();
       }

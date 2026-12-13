@@ -157,7 +157,6 @@
   let animNext = false; 
 
   
-  let runModal = null;
   const fmtTime = (s) => { s = Number(s); if (!s) return ''; const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); const x = s - h * 3600 - m * 60; const xs = (Math.round(x * 1000) / 1000).toString().replace(/^(\d)(\.|$)/, '0$1$2'); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + xs; };
   const fmtPts = (n) => Number.isInteger(n) ? String(n) : n.toFixed(1);
 
@@ -286,28 +285,14 @@
     openBtn.addEventListener('click', () => { buildRulesModal(); modal.showModal(); });
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
   }
-  function openRun(it) {
-    if (!runModal) { runModal = document.createElement('dialog'); runModal.className = 'lbn-run-modal'; document.body.append(runModal); runModal.addEventListener('click', (e) => { if (e.target === runModal) runModal.close(); }); runModal.addEventListener('close', () => runModal.replaceChildren()); }
-    const head = el('div', 'lbn-run-head'); const ttl = el('div', 'lbn-run-titles');
-    ttl.append(el('h3', null, it.name), el('p', null, [it.who, it.t ? fmtTime(it.t) : '', it.place ? '#' + it.place : ''].filter(Boolean).join(' · ')));
-    const x = el('button', 'lbn-run-close', '×'); x.type = 'button'; x.addEventListener('click', () => runModal.close()); head.append(ttl, x);
-    const body = el('div', 'lbn-run-body'); const emb = window.LNVideoEmbed ? window.LNVideoEmbed(it.v) : null;
-    if (emb) { const f = document.createElement('iframe'); f.src = emb; f.allowFullscreen = true; f.allow = 'fullscreen; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin'; body.append(f); }
-    else body.append(el('p', 'lbn-run-note', (localStorage.getItem('siteLang') === 'en') ? 'This video can’t be embedded — open it on the original site.' : 'Это видео нельзя встроить — откройте его на исходном сайте.'));
-    const foot = el('div', 'lbn-run-foot');
-    const link = (href, text) => { if (!href || !/^https:\/\//i.test(href)) return; const a = el('a', 'lbn-run-link', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; foot.append(a); };
-    link(it.v, (localStorage.getItem('siteLang') === 'en') ? 'Open video ↗' : 'Открыть видео ↗'); link(it.w, 'speedrun.com ↗');
-    runModal.replaceChildren(head, body, foot); if (!runModal.open) runModal.showModal();
-  }
-
   function detailNode(p) {
     const box = el('div', 'lbn-det');
     const items = [];
     for (const [k, arr] of Object.entries(p.det || {})) {
       if (p.keys && !p.keys.includes(k)) continue;
-      for (const d of arr) items.push({ k, l: d.l, name: CAT_NAMES[k] + (d.l ? ': ' + d.l : ''), place: d.p, pts: d.pts, t: d.t, v: d.v, w: d.w, who: p.name });
+      for (const d of arr) items.push({ k, l: d.l, name: CAT_NAMES[k] + (d.l ? ': ' + d.l : ''), place: d.p, pts: d.pts, t: d.t, url: d.w || d.v || '' });
     }
-    
+
     const IL_ORDER = [/prison/i, /lair/i, /kitchen/i, /guest/i, /lady|ladies|quarters/i];
     const DLC_ORDER = [/depths/i, /hideaway/i, /residence/i];
     const idx = (list, name) => { const i = list.findIndex((r) => r.test(name || '')); return i < 0 ? 99 : i; };
@@ -315,9 +300,11 @@
     const sub = (it) => (it.k === 'il' ? idx(IL_ORDER, it.l) : it.k === 'dlc_il' ? idx(DLC_ORDER, it.l) : -it.pts);
     items.sort((a, b) => grp(a) - grp(b) || sub(a) - sub(b));
     items.forEach((it, n) => {
-      const r = el('div', 'lbn-det-row'); r.style.setProperty('--d', Math.min(n, 14));
+      const url = /^https:\/\//i.test(it.url) ? it.url : '';
+      const r = el(url ? 'a' : 'div', 'lbn-det-row' + (url ? ' has-link' : ''));
+      r.style.setProperty('--d', Math.min(n, 14));
+      if (url) { r.href = url; r.target = '_blank'; r.rel = 'noopener noreferrer'; }
       r.append(el('span', 'lbn-det-cat', it.name), el('span', 'lbn-det-time', it.t ? fmtTime(it.t) : ''), el('span', 'lbn-det-place', it.place ? '#' + it.place : ''), el('span', 'lbn-det-pts', '+' + fmt(it.pts)));
-      if (it.v || it.w) { r.classList.add('playable'); r.tabIndex = 0; r.setAttribute('role', 'button'); const open = () => openRun(it); r.addEventListener('click', open); r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }); }
       box.append(r);
     });
     return box;

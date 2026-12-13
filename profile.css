@@ -118,17 +118,14 @@ a.pf-record:hover { border-color: var(--pf); background: rgba(255,255,255,0.07);
 .pf-card.fx-float { animation: pfCardFloat 4.8s ease-in-out infinite; }
 .pf-card.fx-glitch { animation: pfCardGlitch 2.8s steps(2,end) infinite; }
 .pf-card.fx-pulse, .pf-card.fx-float, .pf-card.fx-glitch { transform-origin: center; }
-.pf-card.fx-embers .pf-card-fx::before, .pf-card.fx-dust .pf-card-fx::before, .pf-card.fx-rain .pf-card-fx::before, .pf-card.fx-static .pf-card-fx::before { content: ''; position: absolute; inset: -30%; background-repeat: repeat; }
+.pf-card.fx-embers .pf-card-fx::before, .pf-card.fx-dust .pf-card-fx::before { content: ''; position: absolute; inset: -30%; background-repeat: repeat; }
 .pf-card.fx-embers .pf-card-fx::before { background-image: radial-gradient(circle, rgba(255, 213, 92, 0.9) 0 1px, transparent 2px), radial-gradient(circle, rgba(255, 106, 40, 0.7) 0 1px, transparent 2px); background-size: 90px 130px, 130px 170px; animation: pfParticlesUp 8s linear infinite; }
 .pf-card.fx-dust .pf-card-fx::before { background-image: radial-gradient(circle, rgba(255,255,255,0.28) 0 1px, transparent 2px); background-size: 70px 90px; animation: pfParticlesDrift 11s linear infinite; }
-.pf-card.fx-rain .pf-card-fx::before { background-image: linear-gradient(180deg, transparent 0 12px, rgba(125, 205, 255, 0.32) 12px 14px, transparent 14px 34px); background-size: 42px 34px; animation: pfRain 0.8s linear infinite; }
-.pf-card.fx-static .pf-card-fx::before { background-image: repeating-conic-gradient(rgba(255,255,255,0.08) 0 8deg, transparent 8deg 16deg); background-size: 18px 18px; animation: pfStatic 0.5s steps(4) infinite; }
 @keyframes pfCardPulse { 0%, 100% { box-shadow: 0 16px 50px rgba(0,0,0,0.45), 0 0 0 rgba(255,255,255,0); } 50% { box-shadow: 0 16px 50px rgba(0,0,0,0.45), 0 0 28px color-mix(in srgb, var(--pf) 30%, transparent); } }
 @keyframes pfCardFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes pfCardGlitch { 0%, 91%, 100% { transform: translate(0); filter: none; } 92% { transform: translate(-2px, 1px); filter: hue-rotate(40deg); } 94% { transform: translate(2px, -1px); filter: contrast(1.2); } 96% { transform: translate(-1px, -1px); filter: none; } }
 @keyframes pfParticlesUp { from { transform: translateY(20%); opacity: 0.5; } to { transform: translateY(-20%); opacity: 1; } }
 @keyframes pfParticlesDrift { from { transform: translate3d(-3%, -2%, 0); } to { transform: translate3d(3%, 2%, 0); } }
-@keyframes pfRain { to { background-position-y: 34px; } }
 
 .pf-edit { display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: kbIn 0.45s var(--ease) backwards; }
 .pf-edit-title { margin: 0; font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 500; letter-spacing: 1px; }

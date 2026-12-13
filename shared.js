@@ -33,5 +33,4 @@
   };
 
   window.LNShared = { esc, getLangVal, videoEmbed };
-  window.LNVideoEmbed = videoEmbed;
 })();
