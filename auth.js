@@ -10,10 +10,14 @@
   const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
   const tt = (k) => (L[lang()] || L.ru)[k];
 
-  let sb = null; let session = null; let profile = null; let lastError = null;
-  const listeners = [];
+  let sb = null;
+  let session = null;
+  let profile = null;
+  let lastError = null;
+  let bootstrapped = false;
   let refreshPromise = null;
   let explicitLogout = false;
+  const listeners = [];
   const DISCORD = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.077.077 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>';
 
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout ' + ms)), ms))]);
@@ -39,23 +43,10 @@
     return (c && c.row && c.uid && c.row.id === c.uid) ? c.row : null;
   }
 
-  function readStoredSession() {
-    try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (!k || !/^sb-.*-auth-token$/.test(k)) continue;
-        const raw = JSON.parse(localStorage.getItem(k));
-        const s = raw && (raw.currentSession || raw);
-        if (s && s.user && s.user.id) return { user: { id: s.user.id, user_metadata: s.user.user_metadata || {} } };
-      }
-    } catch (e) {}
-    return null;
-  }
-
-  function cacheSession() {
-    const c = readCache();
-    if (!c) return null;
-    return { user: { id: c.uid, user_metadata: { full_name: c.name, avatar_url: c.avatar } }, __cached: true };
+  function setProfile(row) {
+    profile = row || null;
+    if (session && profile) writeCache(session, profile);
+    notify();
   }
 
   function notify() {
@@ -69,7 +60,7 @@
     const go = () => {
       try {
         sb = window.supabase.createClient(SB_URL, SB_KEY, {
-          auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true, lock: async (n, t, fn) => await fn() }
+          auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true }
         });
       } catch (e) { sb = null; lastError = String(e); }
       resolve(sb);
@@ -82,24 +73,61 @@
     document.head.append(s);
   });
 
+  function baseUsername(user) {
+    const meta = user.user_metadata || {};
+    let base = String(meta.preferred_username || meta.full_name || meta.name || 'user')
+      .toLowerCase().replace(/[^a-z0-9_.-]+/g, '').slice(0, 20);
+    if (base.length < 3) base = 'user_' + user.id.slice(0, 6);
+    return base;
+  }
+
+  async function createOwnProfile(user) {
+    const meta = user.user_metadata || {};
+    const base = baseUsername(user);
+    for (const uname of [base, base + '_' + user.id.slice(0, 4)]) {
+      const row = {
+        id: user.id,
+        username: uname,
+        display_name: String(meta.full_name || meta.name || uname).slice(0, 40),
+        avatar_url: meta.avatar_url || null,
+      };
+      const r = await sb.from('profiles').insert(row).select('*').maybeSingle();
+      if (!r.error && r.data) return r.data;
+      if (r.error && r.error.code !== '23505') { lastError = r.error.message; return null; }
+    }
+    const existing = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+    return existing.data || null;
+  }
+
   function loadProfile() {
     if (refreshPromise) return refreshPromise;
     refreshPromise = (async () => {
       try {
         if (!sb || !session) return;
-        let data = null;
-        for (let a = 1; a <= 3; a++) {
+        const uid = session.user.id;
+        let row = null;
+        let failed = false;
+        for (let a = 1; a <= 2; a++) {
           try {
-            const r = await withTimeout(sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle(), 15000);
-            data = r.data; lastError = null;
+            const r = await withTimeout(sb.from('profiles').select('*').eq('id', uid).maybeSingle(), 12000);
+            if (r.error) { lastError = r.error.message; failed = true; }
+            else { row = r.data; lastError = null; failed = false; }
             break;
           } catch (e) {
             lastError = (e && e.message) ? e.message : String(e);
-            if (a < 3) await sleep(a === 1 ? 1000 : 3000);
+            failed = true;
+            if (a < 2) await sleep(1000);
           }
         }
-        profile = data || null;
-        writeCache(session, profile);
+        if (!row && !failed) row = await createOwnProfile(session.user);
+        if (row) {
+          profile = row;
+          writeCache(session, profile);
+        } else if (failed) {
+          profile = profile || profileCache();
+        } else {
+          profile = null;
+        }
       } finally {
         refreshPromise = null;
         notify();
@@ -117,7 +145,9 @@
     explicitLogout = true;
     lsDel(CACHE_KEY);
     if (sb) { try { await withTimeout(sb.auth.signOut(), 5000); } catch (e) {} }
-    session = null; profile = null; notify();
+    session = null;
+    profile = null;
+    notify();
   }
 
   let slot = null;
@@ -153,43 +183,66 @@
   document.addEventListener('click', () => slot && slot.classList.remove('open'));
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(render, 60); });
 
-  session = cacheSession();
+  const cached = readCache();
+  if (cached) {
+    session = { user: { id: cached.uid, user_metadata: { full_name: cached.name, avatar_url: cached.avatar } }, __cached: true };
+    profile = profileCache();
+  }
   render();
 
   ready.then(async () => {
-    if (!sb) { session = null; render(); return; }
+    if (!sb) { session = null; profile = null; bootstrapped = true; render(); notify(); return; }
     let s = null;
-    try { s = (await withTimeout(sb.auth.getSession(), 10000)).data.session; }
-    catch (e) { s = readStoredSession(); lastError = 'getSession: ' + ((e && e.message) || e); }
+    try {
+      s = (await withTimeout(sb.auth.getSession(), 10000)).data.session;
+    } catch (e) {
+      lastError = 'getSession: ' + ((e && e.message) || e);
+    }
+    bootstrapped = true;
     if (s) {
       session = s;
-      writeCache(s, null);
+      writeCache(s, profile);
       notify();
       loadProfile();
     } else {
       session = null;
-      if (explicitLogout) lsDel(CACHE_KEY);
-      render();
+      profile = null;
+      lsDel(CACHE_KEY);
+      notify();
     }
     sb.auth.onAuthStateChange((ev, s2) => {
       if (ev === 'INITIAL_SESSION') return;
       if (ev === 'SIGNED_OUT') {
-        if (explicitLogout) { session = null; profile = null; }
+        if (explicitLogout || navigator.onLine !== false) {
+          session = null;
+          profile = null;
+          lsDel(CACHE_KEY);
+        }
         notify();
         return;
       }
       session = s2;
-      if (s2) { writeCache(s2, null); notify(); loadProfile(); }
-      else { session = null; notify(); }
+      if (s2) {
+        writeCache(s2, profile);
+        notify();
+        if (ev === 'SIGNED_IN' || ev === 'TOKEN_REFRESHED') loadProfile();
+      } else {
+        session = null;
+        notify();
+      }
     });
   });
 
   window.LNAuth = {
     ready, login, logout, render,
-    sb: () => sb, session: () => session, profile: () => profile, profileCache,
+    sb: () => sb,
+    session: () => session,
+    profile: () => profile,
+    profileCache,
+    setProfile,
     reloadProfile: loadProfile,
     lastError: () => lastError,
-    storedSession: readStoredSession,
+    isBootstrapped: () => bootstrapped,
     onChange: (f) => { listeners.push(f); return () => { const i = listeners.indexOf(f); if (i >= 0) listeners.splice(i, 1); }; },
   };
 })();

@@ -51,7 +51,7 @@
   const PERSON = '<path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>';
   const GAMEPAD = '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.5 7A3 3 0 0 0 4.2 19a3 3 0 0 0 2.4-1.2l1.6-2.3h7.6l1.6 2.3A3 3 0 0 0 19.8 19a3 3 0 0 0 2.9-3.8l-1.5-7A4 4 0 0 0 17.3 5z"/></g>';
 
-  const PROFILE_COLS = 'id,username,display_name,avatar_url,src_name,title,country_code,badges,accent,role';
+  const PROFILE_COLS = 'id,username,display_name,avatar_url,src_name,src_id,src_verified,title,country_code,badges,accent,role';
   const PROFILE_COLS_BASE = 'id,username,display_name,avatar_url,src_name,badges,accent,role';
   let siteProfiles = []; let siteProfileMap = new Map(); let siteProfilesLoading = null; let siteProfilesLoaded = false;
   const norm = (s) => String(s || '').trim().toLowerCase();
@@ -73,13 +73,17 @@
       }
       siteProfiles = rows;
       siteProfileMap = new Map();
-      rows.forEach((p) => [p.src_name, p.display_name, p.username].filter(Boolean).forEach((name) => { const k = norm(name); if (!siteProfileMap.has(k)) siteProfileMap.set(k, p); }));
+      rows.forEach((p) => {
+        if (p.src_id && !siteProfileMap.has('id:' + p.src_id)) siteProfileMap.set('id:' + p.src_id, p);
+        const k = norm(p.src_name);
+        if (k && !siteProfileMap.has(k)) siteProfileMap.set(k, p);
+      });
       siteProfilesLoaded = true;
       return rows;
     })();
     try { return await siteProfilesLoading; } finally { setTimeout(() => { siteProfilesLoading = null; }, 100); }
   }
-  function profileForName(name) { return siteProfileMap.get(norm(name)) || null; }
+  function profileForName(name, sid) { return (sid && siteProfileMap.get('id:' + sid)) || siteProfileMap.get(norm(name)) || null; }
   function profileHref(p) { return p && p.username ? 'profile.html?u=' + encodeURIComponent(p.username) : ''; }
   function profileFlag(code) { return /^[a-z]{2}$/i.test(code || '') ? `https://flagcdn.com/w40/${String(code).toLowerCase()}.png` : ''; }
 
@@ -100,7 +104,7 @@
     const fl = profileFlag(profile && profile.country_code); if (fl) { const img = el('img', 'lbn-tip-flag'); img.src = fl; img.alt = ''; img.onerror = () => img.remove(); head.append(img); }
     const av = el('span', 'lbn-tip-ava'); const avSrc = (profile && profile.avatar_url) || lbPlayer.avatar;
     if (avSrc && /^https?:\/\//i.test(avSrc)) { const img = el('img'); img.src = avSrc; img.alt = ''; img.onerror = () => { img.remove(); av.append(svgEl(PERSON)); }; av.append(img); } else av.append(svgEl(PERSON));
-    const meta = el('div', 'lbn-tip-meta'); meta.append(el('strong', 'lbn-tip-name', (profile && (profile.display_name || profile.username)) || lbPlayer.name));
+    const meta = el('div', 'lbn-tip-meta'); meta.append(el('strong', 'lbn-tip-name', ((profile && (profile.display_name || profile.username)) || lbPlayer.name) + (profile && profile.src_verified ? ' ✓' : '')));
     if (profile && profile.title) meta.append(el('span', 'lbn-tip-title', profile.title));
     else if (!profile) meta.append(el('span', 'lbn-tip-title muted', tr('lbn_no_profile')));
     head.append(av, meta); tip.append(head);
@@ -129,7 +133,7 @@
       else if (!p.cats) { needsCats = true; continue; }
       else v = tab.cats.reduce((s, c) => s + (Number(p.cats[c]) || 0), 0);
       v = Math.round(v * 10) / 10;
-      if (v > 0) list.push({ name: String(p.name), avatar: p.avatar, v, det: p.det, keys: tab.cats });
+      if (v > 0) list.push({ name: String(p.name), sid: p.sid || '', avatar: p.avatar, v, det: p.det, keys: tab.cats });
     }
     list.sort((a, b) => b.v - a.v || a.name.localeCompare(b.name));
     let rank = 0;
@@ -327,7 +331,7 @@
     const rank = el('span', 'lbn-rank');
     if (p.rank <= 3) rank.append(svgEl(CROWN, 'lbn-rank-crown'));
     rank.append(el('b', null, String(p.rank)));
-    const profile = profileForName(p.name);
+    const profile = profileForName(p.name, p.sid);
     const name = el('span', 'lbn-name');
     const ava = avatarNode(p); name.append(ava);
     let nameText;

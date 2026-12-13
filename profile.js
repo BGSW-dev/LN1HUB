@@ -5,11 +5,13 @@
   const T = {
     ru: {
       login: 'Войдите, чтобы увидеть свой профиль', loginBtn: 'Войти через Discord', notFound: 'Профиль не найден', edit: 'Редактировать', done: 'Готово', save: 'Сохранить', saving: 'Сохранение…', saved: 'Сохранено ✓', err: 'Ошибка: ', taken: 'Этот ник уже занят', bad: 'Ник: 3–24 символа, латиница, цифры, _ . -', migration: 'Не хватает новых полей профиля. Примените supabase_migration.sql в Supabase.', noRow: 'Профиль не найден в базе данных. Перезайдите через Discord или напишите администратору.',
-      name: 'Отображаемое имя', username: 'Ник (в ссылке профиля)', bio: 'О себе', accent: 'Цвет акцента', banner: 'Баннер', bannerUrl: 'Своя картинка или GIF (https://…)', avatar: 'Ссылка на аватар (https://…) — пусто = из Discord', frame: 'Рамка аватара', src: 'Ник на speedrun.com', pts: 'Очки', world: 'Мировая таблица', place: 'место', noPts: 'Укажи ник на speedrun.com, чтобы увидеть очки', since: 'На сайте с ', customize: 'Кастомизация', preview: 'Так профиль видят другие', https: 'Ссылка должна начинаться с https://', empty: 'Пока ничего не написано.', records: 'Records', overview: 'Профиль', noRecords: 'Рекорды пока не найдены', title: 'Титул', titleNote: 'Титул выдают администраторы.', country: 'Страна', noCountry: 'Не указана', more: 'Ещё…', close: 'Закрыть', appearance: 'Оформление', colors: 'Цвета', effects: 'Эффекты', profileTab: 'Профиль', background: 'Подложка профиля', defaultStyle: 'Стандартная', glassStyle: 'Стекло', stickers: 'Стикеры', sticker1: 'Стикер 1 (эмодзи или https://…)', sticker2: 'Стикер 2 (эмодзи или https://…)', nameColor: 'Цвет имени', usernameColor: 'Цвет ника', defaultColor: 'По умолчанию', gradient: 'Свой градиент баннера', from: 'Начальный цвет', to: 'Конечный цвет', angle: 'Угол', animation: 'Анимация карточки', particles: 'Частицы', animNone: 'Без анимации', animPulse: 'Пульсация свечения', animFloat: 'Левитация', animGlitch: 'Глитч', particlesNone: 'Нет частиц', particlesEmbers: 'Искры', particlesDust: 'Пыльца', particlesRain: 'Дождь', particlesStatic: 'Шум', font: 'Шрифт имени', adminEdit: 'Административное редактирование', adminHint: 'Вы редактируете чужой профиль.', chars: 'символов', select: 'Выбрать', showRecords: 'Показывать рекорды', showRecordsHint: 'Если выключено, рекорды скрыты в профиле для всех.'
+      name: 'Отображаемое имя', username: 'Ник (в ссылке профиля)', bio: 'О себе', accent: 'Цвет акцента', banner: 'Баннер', bannerUrl: 'Своя картинка или GIF (https://…)', avatar: 'Ссылка на аватар (https://…) — пусто = из Discord', frame: 'Рамка аватара', src: 'Ник на speedrun.com', pts: 'Очки', world: 'Мировая таблица', place: 'место', noPts: 'Укажи ник на speedrun.com, чтобы увидеть очки', since: 'На сайте с ', customize: 'Кастомизация', preview: 'Так профиль видят другие', https: 'Ссылка должна начинаться с https://', empty: 'Пока ничего не написано.', records: 'Records', overview: 'Профиль', noRecords: 'Рекорды пока не найдены', title: 'Титул', titleNote: 'Титул выдают администраторы.', country: 'Страна', noCountry: 'Не указана', more: 'Ещё…', close: 'Закрыть', appearance: 'Оформление', colors: 'Цвета', effects: 'Эффекты', profileTab: 'Профиль', background: 'Подложка профиля', defaultStyle: 'Стандартная', glassStyle: 'Стекло', stickers: 'Стикеры', sticker1: 'Стикер 1 (эмодзи или https://…)', sticker2: 'Стикер 2 (эмодзи или https://…)', nameColor: 'Цвет имени', usernameColor: 'Цвет ника', defaultColor: 'По умолчанию', gradient: 'Свой градиент баннера', from: 'Начальный цвет', to: 'Конечный цвет', angle: 'Угол', animation: 'Анимация карточки', particles: 'Частицы', animNone: 'Без анимации', animPulse: 'Пульсация свечения', animFloat: 'Левитация', animGlitch: 'Глитч', particlesNone: 'Нет частиц', particlesEmbers: 'Искры', particlesDust: 'Пыльца', particlesRain: 'Дождь', particlesStatic: 'Шум', font: 'Шрифт имени', adminEdit: 'Административное редактирование', adminHint: 'Вы редактируете чужой профиль.', chars: 'символов', select: 'Выбрать', showRecords: 'Показывать рекорды', showRecordsHint: 'Если выключено, рекорды скрыты в профиле для всех.',
+      loading: 'Загрузка профиля…', retry: 'Повторить', verified: 'Подтверждён', unverified: 'Не подтверждён', verifyBtn: 'Подтвердить аккаунт', verifyCopied: 'Заявка скопирована! Отправь её администратору в Discord (baki_drovosek).', verifyHint: 'У speedrun.com нет OAuth, поэтому владение подтверждает админ. Нажми кнопку и отправь скопированную заявку администратору в Discord.', verifyResetHint: 'При смене ника подтверждение сбрасывается.', verifyAdmin: 'Владение speedrun.com подтверждено', verifyAdminHint: 'Ставь галочку только после проверки, что игрок действительно владеет этим аккаунтом.', srcFound: 'Найден в таблице', srcNotFound: 'В таблице пока не найден — можно сохранить, очки появятся после добавления в рейтинг', srcTaken: 'Этот аккаунт speedrun.com уже привязан к другому профилю', migrationV3: 'Примените supabase_migration_v3.sql в Supabase для привязки speedrun.com.', wr: 'Мировые рекорды', top3: 'Топ-3', top10: 'Топ-10', openRun: 'Открыть забег',
     },
     en: {
       login: 'Log in to see your profile', loginBtn: 'Log in with Discord', notFound: 'Profile not found', edit: 'Edit', done: 'Done', save: 'Save', saving: 'Saving…', saved: 'Saved ✓', err: 'Error: ', taken: 'This username is taken', bad: 'Username: 3–24 chars, letters, digits, _ . -', migration: 'New profile fields are missing. Apply supabase_migration.sql in Supabase.', noRow: 'Profile was not found in the database. Log in again via Discord or contact an administrator.',
-      name: 'Display name', username: 'Username (in profile link)', bio: 'About me', accent: 'Accent color', banner: 'Banner', bannerUrl: 'Custom image or GIF (https://…)', avatar: 'Avatar link (https://…) — empty = from Discord', frame: 'Avatar frame', src: 'speedrun.com name', pts: 'Points', world: 'World table', place: 'place', noPts: 'Add your speedrun.com name to see points', since: 'Member since ', customize: 'Customization', preview: 'This is how others see you', https: 'Link must start with https://', empty: 'Nothing written yet.', records: 'Records', overview: 'Profile', noRecords: 'No records found yet', title: 'Title', titleNote: 'Titles are granted by administrators.', country: 'Country', noCountry: 'Not set', more: 'More...', close: 'Close', appearance: 'Appearance', colors: 'Colors', effects: 'Effects', profileTab: 'Profile', background: 'Profile background', defaultStyle: 'Default', glassStyle: 'Glass', stickers: 'Stickers', sticker1: 'Sticker 1 (emoji or https://…)', sticker2: 'Sticker 2 (emoji or https://…)', nameColor: 'Display name color', usernameColor: 'Username color', defaultColor: 'Default', gradient: 'Custom banner gradient', from: 'From', to: 'To', angle: 'Angle', animation: 'Card animation', particles: 'Particles', animNone: 'No animation', animPulse: 'Glow pulse', animFloat: 'Levitation', animGlitch: 'Glitch', particlesNone: 'No particles', particlesEmbers: 'Embers', particlesDust: 'Dust', particlesRain: 'Rain', particlesStatic: 'Static', font: 'Display name font', adminEdit: 'Administrative editing', adminHint: 'You are editing another player’s profile.', chars: 'characters', select: 'Select', showRecords: 'Show records', showRecordsHint: 'When off, records are hidden on your profile for everyone.'
+      name: 'Display name', username: 'Username (in profile link)', bio: 'About me', accent: 'Accent color', banner: 'Banner', bannerUrl: 'Custom image or GIF (https://…)', avatar: 'Avatar link (https://…) — empty = from Discord', frame: 'Avatar frame', src: 'speedrun.com name', pts: 'Points', world: 'World table', place: 'place', noPts: 'Add your speedrun.com name to see points', since: 'Member since ', customize: 'Customization', preview: 'This is how others see you', https: 'Link must start with https://', empty: 'Nothing written yet.', records: 'Records', overview: 'Profile', noRecords: 'No records found yet', title: 'Title', titleNote: 'Titles are granted by administrators.', country: 'Country', noCountry: 'Not set', more: 'More...', close: 'Close', appearance: 'Appearance', colors: 'Colors', effects: 'Effects', profileTab: 'Profile', background: 'Profile background', defaultStyle: 'Default', glassStyle: 'Glass', stickers: 'Stickers', sticker1: 'Sticker 1 (emoji or https://…)', sticker2: 'Sticker 2 (emoji or https://…)', nameColor: 'Display name color', usernameColor: 'Username color', defaultColor: 'Default', gradient: 'Custom banner gradient', from: 'From', to: 'To', angle: 'Angle', animation: 'Card animation', particles: 'Particles', animNone: 'No animation', animPulse: 'Glow pulse', animFloat: 'Levitation', animGlitch: 'Glitch', particlesNone: 'No particles', particlesEmbers: 'Embers', particlesDust: 'Dust', particlesRain: 'Rain', particlesStatic: 'Static', font: 'Display name font', adminEdit: 'Administrative editing', adminHint: 'You are editing another player’s profile.', chars: 'characters', select: 'Select', showRecords: 'Show records', showRecordsHint: 'When off, records are hidden on your profile for everyone.',
+      loading: 'Loading profile…', retry: 'Retry', verified: 'Verified', unverified: 'Unverified', verifyBtn: 'Verify account', verifyCopied: 'Request copied! Send it to an administrator on Discord (baki_drovosek).', verifyHint: 'speedrun.com has no OAuth, so an admin verifies ownership. Click the button and send the copied request to an admin on Discord.', verifyResetHint: 'Changing your nickname resets verification.', verifyAdmin: 'speedrun.com ownership verified', verifyAdminHint: 'Check this only after confirming the player owns the speedrun.com account.', srcFound: 'Found on leaderboard', srcNotFound: 'Not on the leaderboard yet — you can save, points will appear once added', srcTaken: 'This speedrun.com account is already linked to another profile', migrationV3: 'Apply supabase_migration_v3.sql in Supabase to enable speedrun.com linking.', wr: 'World records', top3: 'Top 3', top10: 'Top 10', openRun: 'Open run'
     }
   };
   const lang = () => { try { return localStorage.getItem('siteLang') || 'ru'; } catch (e) { return 'ru'; } };
@@ -53,8 +55,8 @@
     { id: 'chakra', css: "'Chakra Petch', sans-serif", label: 'Chakra Petch' }, { id: 'teko', css: "'Teko', sans-serif", label: 'Teko' }, { id: 'russo', css: "'Russo One', sans-serif", label: 'Russo One' }, { id: 'bebas', css: "'Bebas Neue', sans-serif", label: 'Bebas Neue' }
   ];
   const COUNTRIES = [['',''],['RU','Russia'],['UA','Ukraine'],['BY','Belarus'],['KZ','Kazakhstan'],['US','United States'],['GB','United Kingdom'],['DE','Germany'],['FR','France'],['PL','Poland'],['NL','Netherlands'],['ES','Spain'],['IT','Italy'],['PT','Portugal'],['BR','Brazil'],['CA','Canada'],['AU','Australia'],['JP','Japan'],['KR','South Korea'],['CN','China'],['TR','Turkey'],['SE','Sweden'],['NO','Norway'],['FI','Finland'],['DK','Denmark'],['CZ','Czechia'],['SK','Slovakia'],['RO','Romania'],['BG','Bulgaria'],['RS','Serbia'],['HR','Croatia'],['SI','Slovenia'],['LV','Latvia'],['LT','Lithuania'],['EE','Estonia'],['GE','Georgia'],['AM','Armenia'],['AZ','Azerbaijan'],['UZ','Uzbekistan']];
-  const ANIMATIONS = [{ id: 'none', key: 'animNone' }, { id: 'pulse', key: 'animPulse' }, { id: 'float', key: 'animFloat' }];
-  const PARTICLES = [{ id: 'none', key: 'particlesNone' }, { id: 'embers', key: 'particlesEmbers' }, { id: 'dust', key: 'particlesDust' }];
+  const ANIMATIONS = [{ id: 'none', key: 'animNone' }, { id: 'pulse', key: 'animPulse' }, { id: 'float', key: 'animFloat' }, { id: 'glitch', key: 'animGlitch' }];
+  const PARTICLES = [{ id: 'none', key: 'particlesNone' }, { id: 'embers', key: 'particlesEmbers' }, { id: 'dust', key: 'particlesDust' }, { id: 'rain', key: 'particlesRain' }, { id: 'static', key: 'particlesStatic' }];
   const BADGES = { admin: ['Админ', 'Admin'], mod: ['Модератор', 'Moderator'], legend: ['Легенда', 'Legend'], founder: ['Основатель', 'Founder'], verified: ['Верифицирован', 'Verified'] };
   const CAT_NAMES = { any: ['Any%', 'Any%'], restricted: ['Any% Restricted', 'Any% Restricted'], rope: ['Rope%', 'Rope%'], nomes: ['All Nomes / Statues', 'All Nomes / Statues'], hundred: ['100%', '100%'], dlc_any: ['Any% All DLC', 'Any% All DLC'], il: ['IL', 'IL'], dlc_il: ['DLC IL', 'DLC IL'] };
   const CAT_ORDER = ['any', 'restricted', 'rope', 'nomes', 'hundred', 'dlc_any', 'il', 'dlc_il'];
@@ -72,14 +74,14 @@
   const countryName = (code) => (COUNTRIES.find((c) => c[0] === code) || [null, tr('noCountry')])[1];
   const flagUrl = (code) => /^[a-z]{2}$/i.test(code || '') ? `https://flagcdn.com/w40/${code.toLowerCase()}.png` : '';
 
-  let sb = null, me = null, own = null, shown = null, editing = false, draft = null, notice = '', editTab = 'profile', cardTab = 'overview', lastSig = '', initialRendered = false;
+  let sb = null, me = null, own = null, shown = null, editing = false, draft = null, notice = '', editTab = 'profile', lastSig = '', initialRendered = false;
   let modal = null;
 
   function isAdminProfile(p) { return !!p && (normId(p.role) === 'admin' || (Array.isArray(p.badges) && p.badges.some((b) => normId(b) === 'admin'))); }
   function canModerate() { return !!(me && own && isAdminProfile(own)); }
   function canEditShown() { return !!(me && own && shown && (own.id === shown.id || isAdminProfile(own))); }
   function defaultDraft(p) {
-    return { display_name: p.display_name || '', username: p.username || '', bio: p.bio || '', src_name: p.src_name || '', title: p.title || '', country_code: p.country_code || '', accent: p.accent || '#f2c230', banner_preset: p.banner_preset || 'dark', banner_url: p.banner_url || '', avatar_url: p.avatar_url || '', frame: p.frame || 'none', card_style: p.card_style || 'default', banner_gradient: p.banner_gradient || null, name_color: p.name_color || '', username_color: p.username_color || '', display_font: p.display_font || 'oswald', show_records: p.show_records !== false, sticker_1: p.sticker_1 || '', sticker_2: p.sticker_2 || '', profile_animation: p.profile_animation || 'none', particle_effect: p.particle_effect || 'none' };
+    return { display_name: p.display_name || '', username: p.username || '', bio: p.bio || '', src_name: p.src_name || '', src_id: p.src_id || '', src_verified: !!p.src_verified, title: p.title || '', country_code: p.country_code || '', accent: p.accent || '#f2c230', banner_preset: p.banner_preset || 'dark', banner_url: p.banner_url || '', avatar_url: p.avatar_url || '', frame: p.frame || 'none', card_style: p.card_style || 'default', banner_gradient: p.banner_gradient || null, name_color: p.name_color || '', username_color: p.username_color || '', display_font: p.display_font || 'oswald', show_records: p.show_records !== false, sticker_1: p.sticker_1 || '', sticker_2: p.sticker_2 || '', profile_animation: p.profile_animation || 'none', particle_effect: p.particle_effect || 'none' };
   }
   function gradientCss(g) { return g && hex(g.from, '') && hex(g.to, '') ? `linear-gradient(${Number(g.angle) || 135}deg, ${hex(g.from)}, ${hex(g.to)})` : bannerById('dark').css; }
   function bannerCss(p) { const d = defaultDraft(p); return d.banner_preset === 'custom' ? gradientCss(d.banner_gradient) : bannerById(d.banner_preset).css; }
@@ -92,22 +94,38 @@
   }
   function stickerNode(value, cls) { value = normSticker(value); if (!value) return null; const s = el('span', 'pf-sticker ' + cls); if (httpsUrl(value)) { const i = el('img'); i.src = value; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => s.remove(); s.append(i); } else { s.textContent = value; if (!EMOJI_RE.test(value)) s.classList.add('pf-sticker-text'); } return s; }
 
-  function points(nick) {
-    if (!nick) return null;
-    const rows = (window.WORLD_DATA || []).slice().sort((a, b) => b.points - a.points);
-    const i = rows.findIndex((r) => normId(r.name) === normId(nick));
-    if (i < 0) return null;
-    // Competition rank, как в таблице лидерборда: равные очки = одинаковое место.
-    const place = 1 + rows.filter((r) => r.points > rows[i].points).length;
-    return { pts: rows[i].points, place };
+  function worldRowFor(p) {
+    if (!p) return null;
+    const rows = window.WORLD_DATA || [];
+    if (p.src_id) { const byId = rows.find((r) => r.sid && r.sid === p.src_id); if (byId) return byId; }
+    if (p.src_name) return rows.find((r) => normId(r.name) === normId(p.src_name)) || null;
+    return null;
   }
-  function recordMatches(row, p) { const names = [p.src_name, p.display_name, p.username].filter(Boolean).map(normId); return names.includes(normId(row.name)); }
+  function boardRowFor(nick) {
+    return nick ? (window.WORLD_DATA || []).find((r) => normId(r.name) === normId(nick)) || null : null;
+  }
+  function points(p) {
+    const rows = (window.WORLD_DATA || []).slice().sort((a, b) => b.points - a.points);
+    const row = worldRowFor(p);
+    if (!row) return null;
+    const place = 1 + rows.filter((r) => r.points > row.points).length;
+    return { pts: row.points, place, sid: row.sid || null };
+  }
+  function recordMatches(row, p) {
+    if (p.src_id && row.sid) return row.sid === p.src_id;
+    return !!p.src_name && normId(row.name) === normId(p.src_name);
+  }
   function collectRecords(p) {
     const sources = [{ key: 'world', label: lang() === 'en' ? 'PC · World' : 'ПК · Мир', rows: window.WORLD_DATA || [] }, { key: 'ru', label: lang() === 'en' ? 'PC · Russian' : 'ПК · Русскоязычная', rows: window.RU_DATA || [] }, { key: 'console', label: lang() === 'en' ? 'Consoles' : 'Консоли', rows: window.CONSOLE_DATA || [] }];
     const out = [];
     const seen = new Set();
     sources.forEach((src) => src.rows.filter((row) => recordMatches(row, p)).forEach((row) => {
-      Object.entries(row.det || {}).forEach(([cat, list]) => (list || []).forEach((d) => { const key = (src.key === 'console' ? 'c|' : 'p|') + cat + '|' + (d.l || ''); if (seen.has(key)) return; seen.add(key); out.push({ cat, source: src.label, level: d.l || '', place: d.p || 0, pts: d.pts || 0 }); }));
+      Object.entries(row.det || {}).forEach(([cat, list]) => (list || []).forEach((d) => {
+        const key = (src.key === 'console' ? 'c|' : 'p|') + cat + '|' + (d.l || '');
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push({ cat, source: src.label, level: d.l || '', place: d.p || 0, pts: d.pts || 0, t: d.t || 0, url: d.w || d.v || '', world: src.key !== 'console' });
+      }));
     }));
     const catIndex = (cat) => { const i = CAT_ORDER.indexOf(cat); return i < 0 ? 99 : i; };
     return out.sort((a, b) => catIndex(a.cat) - catIndex(b.cat) || (a.place || 9999) - (b.place || 9999) || b.pts - a.pts);
@@ -154,16 +172,40 @@
 
     const overview = el('div', 'pf-pane-overview');
     const bio = el('p', 'pf-bio', p.bio || tr('empty')); if (!p.bio) bio.classList.add('muted'); overview.append(bio);
-    const st = el('div', 'pf-stats'); const pt = points(p.src_name);
+    const recs = collectRecords(p);
+    const worldRecs = recs.filter((r) => r.world);
+    const st = el('div', 'pf-stats'); const pt = points(p);
     const s1 = el('div', 'pf-stat'); s1.append(el('span', 'pf-stat-l', tr('pts')), el('b', null, pt ? String(pt.pts) : '—'), el('small', null, pt ? tr('world') + ' · #' + pt.place : tr('noPts'))); st.append(s1);
-    if (p.src_name) { const s2 = el('a', 'pf-stat pf-link'); s2.href = 'https://www.speedrun.com/user/' + encodeURIComponent(p.src_name); s2.target = '_blank'; s2.rel = 'noopener'; s2.append(el('span', 'pf-stat-l', 'speedrun.com'), el('b', null, p.src_name), el('small', null, '↗')); st.append(s2); }
+    if (p.src_name) {
+      const s2 = el('a', 'pf-stat pf-link');
+      s2.href = 'https://www.speedrun.com/user/' + encodeURIComponent(pt && pt.sid ? pt.sid : p.src_name);
+      s2.target = '_blank'; s2.rel = 'noopener';
+      s2.append(el('span', 'pf-stat-l', 'speedrun.com' + (p.src_verified ? ' ✓' : '')), el('b', null, p.src_name), el('small', null, p.src_verified ? tr('verified') : tr('unverified')));
+      st.append(s2);
+    }
+    if (worldRecs.length) {
+      const wr = worldRecs.filter((r) => r.place === 1).length;
+      const t3 = worldRecs.filter((r) => r.place > 0 && r.place <= 3).length;
+      const t10 = worldRecs.filter((r) => r.place > 0 && r.place <= 10).length;
+      const s3 = el('div', 'pf-stat');
+      s3.append(el('span', 'pf-stat-l', tr('records')), el('b', null, `${wr} WR`), el('small', null, `${tr('wr')}: ${wr} · ${tr('top3')}: ${t3} · ${tr('top10')}: ${t10}`));
+      st.append(s3);
+    }
     overview.append(st);
     if (p.created_at) overview.append(el('p', 'pf-since', tr('since') + new Date(p.created_at).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ru-RU')));
 
     const records = el('div', 'pf-pane-records'); records.hidden = d.show_records === false; records.append(el('h3', 'pf-section-title', tr('records')));
-    const list = el('div', 'pf-records'); const recs = collectRecords(p);
+    const list = el('div', 'pf-records');
     if (!recs.length) list.append(el('p', 'pf-bio muted', tr('noRecords')));
-    recs.forEach((r) => { const row = el('div', 'pf-record'); const main = el('span', 'pf-record-main'); main.append(el('span', 'pf-record-cat', catLabel(r.cat, r.level)), el('span', 'pf-record-src', r.source)); row.append(main, el('span', 'pf-record-place', r.place ? '#' + r.place : '—'), el('span', 'pf-record-pts', '+' + (Number.isInteger(r.pts) ? r.pts : Number(r.pts || 0).toFixed(1)))); list.append(row); });
+    recs.forEach((r) => {
+      const hasUrl = /^https:\/\//i.test(r.url);
+      const row = hasUrl ? el('a', 'pf-record') : el('div', 'pf-record');
+      if (hasUrl) { row.href = r.url; row.target = '_blank'; row.rel = 'noopener'; row.setAttribute('aria-label', tr('openRun')); }
+      const main = el('span', 'pf-record-main');
+      main.append(el('span', 'pf-record-cat', catLabel(r.cat, r.level)), el('span', 'pf-record-src', r.source + (hasUrl ? ' ↗' : '')));
+      row.append(main, el('span', 'pf-record-place', r.place ? '#' + r.place : '—'), el('span', 'pf-record-pts', '+' + (Number.isInteger(r.pts) ? r.pts : Number(r.pts || 0).toFixed(1))));
+      list.append(row);
+    });
     records.append(list);
 
     body.append(overview, records);
@@ -172,7 +214,6 @@
     const s2n = stickerNode(d.sticker_2, 'pf-sticker-2'); if (s2n) w.append(s2n);
     return w;
   }
-  function cardTabSync(scope) { scope.querySelectorAll('.pf-card-tab').forEach((b) => { const on = b.dataset.tab === cardTab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); }); scope.querySelector('.pf-pane-overview').hidden = cardTab !== 'overview'; scope.querySelector('.pf-pane-records').hidden = cardTab !== 'records'; }
 
   function field(label, input, note) { const f = el('label', 'pf-field'); f.append(typeof label === 'string' ? el('span', null, label) : label, input); if (note) f.append(el('small', null, note)); return f; }
   function refreshPreview() { const slot = document.getElementById('pf-card-slot'); if (slot) slot.replaceChildren(card(draft)); }
@@ -207,7 +248,35 @@
       pane.append(field(tr('name'), bind(el('input'), 'display_name', 40)));
       pane.append(field(tr('username'), bind(el('input'), 'username', 24)));
       const ta = el('textarea'); ta.rows = 4; bind(ta, 'bio', 500); const counter = el('span', 'pf-counter', `${Array.from(draft.bio || '').length}/500 ${tr('chars')}`); ta.addEventListener('input', () => { const n = Array.from(ta.value).length; counter.textContent = `${n}/500 ${tr('chars')}`; counter.classList.toggle('limit', n >= 500); }); const row = el('div', 'pf-char-row'); row.append(el('span', null, tr('bio')), counter); pane.append(field(row, ta));
-      pane.append(field(tr('src'), bind(el('input'), 'src_name', 40)));
+      const srcInput = bind(el('input'), 'src_name', 40);
+      const srcNote = el('small', 'pf-src-note');
+      const syncSrcNote = () => {
+        const hit = boardRowFor(draft.src_name);
+        srcNote.textContent = draft.src_name ? (hit ? `${tr('srcFound')}: ${hit.points} ${tr('pts').toLowerCase()}` : tr('srcNotFound')) : '';
+      };
+      srcInput.addEventListener('input', () => { draft.src_id = ''; if (normId(draft.src_name) !== normId(shown.src_name)) draft.src_verified = false; syncSrcNote(); refreshPreview(); });
+      syncSrcNote();
+      const srcWrap = field(tr('src'), srcInput);
+      srcWrap.append(srcNote);
+      pane.append(srcWrap);
+      if (draft.src_name) {
+        if (draft.src_verified) {
+          pane.append(el('p', 'pf-verify-ok', '✓ ' + tr('verified') + ' · ' + tr('verifyResetHint')));
+        } else if (canModerate()) {
+          const vsw = el('label', 'pf-switch'); const vcb = el('input'); vcb.type = 'checkbox'; vcb.checked = draft.src_verified === true;
+          vcb.addEventListener('change', () => { draft.src_verified = vcb.checked; });
+          const vtx = el('span', 'pf-switch-text'); vtx.append(el('b', null, tr('verifyAdmin')), el('small', null, tr('verifyAdminHint'))); vsw.append(vcb, el('span', 'pf-switch-track'), vtx); pane.append(vsw);
+        } else if (own && shown && own.id === shown.id) {
+          const vb = el('button', 'pf-more-btn', tr('verifyBtn')); vb.type = 'button';
+          vb.addEventListener('click', async () => {
+            const url = new URL(location.href); url.search = '';
+            const req = `LN1HUB speedrun.com verification: ${url.origin}${url.pathname}?u=${encodeURIComponent(shown.username)} (${shown.display_name || shown.username}) -> https://www.speedrun.com/user/${encodeURIComponent(draft.src_name)}`;
+            try { await navigator.clipboard.writeText(req); notice = tr('verifyCopied'); } catch (e) { notice = req; }
+            render(false, true);
+          });
+          const vhint = el('div', 'pf-verify-box'); vhint.append(el('p', 'pf-hint', tr('verifyHint') + ' ' + tr('verifyResetHint')), vb); pane.append(vhint);
+        }
+      }
       const titleInput = el('input'); titleInput.value = draft.title || ''; titleInput.maxLength = 48; titleInput.disabled = !canModerate(); if (canModerate()) titleInput.addEventListener('input', () => { draft.title = titleInput.value; refreshPreview(); }); pane.append(field(tr('title'), titleInput, canModerate() ? '' : tr('titleNote')));
       const sel = el('select'); COUNTRIES.forEach(([code, name]) => { const o = el('option', null, code ? `${code} — ${name}` : tr('noCountry')); o.value = code; sel.append(o); }); sel.value = draft.country_code || ''; sel.addEventListener('change', () => { draft.country_code = sel.value; refreshPreview(); }); pane.append(field(tr('country'), sel));
       const sw = el('label', 'pf-switch'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = draft.show_records !== false; cb.addEventListener('change', () => { draft.show_records = cb.checked; refreshPreview(); });
@@ -295,28 +364,40 @@
     for (const k of ['avatar_url', 'banner_url']) if (d[k] && !httpsUrl(d[k])) { msg.textContent = tr('https'); return; }
     for (const k of ['sticker_1', 'sticker_2']) if (d[k] && /^(https?:)?\/\//i.test(d[k]) && !httpsUrl(d[k])) { msg.textContent = tr('https'); return; }
     if (d.country_code && !COUNTRIES.some((c) => c[0] === d.country_code)) d.country_code = '';
-    const patch = { username: d.username, display_name: cleanText(d.display_name, 40) || null, bio: cleanText(d.bio, 500) || null, src_name: cleanText(d.src_name, 40) || null, country_code: d.country_code || null, accent: hex(d.accent), banner_preset: d.banner_preset === 'custom' || BANNERS.some((b) => b.id === d.banner_preset) ? d.banner_preset : 'dark', frame: frameById(d.frame).id, card_style: d.card_style === 'glass' ? 'glass' : 'default', banner_url: d.banner_url || null, avatar_url: d.avatar_url || null, banner_gradient: d.banner_preset === 'custom' ? (d.banner_gradient || null) : null, name_color: d.name_color ? hex(d.name_color, '#f0f1f4') : null, username_color: d.username_color ? hex(d.username_color, '#a3a8b3') : null, display_font: fontById(d.display_font).id, show_records: d.show_records !== false, sticker_1: normSticker(cleanText(d.sticker_1, 300)) || null, sticker_2: normSticker(cleanText(d.sticker_2, 300)) || null, profile_animation: ANIMATIONS.some((a) => a.id === d.profile_animation) ? d.profile_animation : 'none', particle_effect: PARTICLES.some((p) => p.id === d.particle_effect) ? d.particle_effect : 'none' };
-    if (canModerate()) patch.title = cleanText(d.title, 48) || null;
+    const newSrcName = cleanText(d.src_name, 40) || null;
+    const srcChanged = normId(newSrcName) !== normId(target.src_name);
+    const hit = boardRowFor(newSrcName);
+    const patch = { username: d.username, display_name: cleanText(d.display_name, 40) || null, bio: cleanText(d.bio, 500) || null, src_name: newSrcName, src_id: newSrcName ? (hit && hit.sid ? hit.sid : (srcChanged ? null : target.src_id || null)) : null, src_verified: srcChanged ? false : !!target.src_verified, country_code: d.country_code || null, accent: hex(d.accent), banner_preset: d.banner_preset === 'custom' || BANNERS.some((b) => b.id === d.banner_preset) ? d.banner_preset : 'dark', frame: frameById(d.frame).id, card_style: d.card_style === 'glass' ? 'glass' : 'default', banner_url: d.banner_url || null, avatar_url: d.avatar_url || null, banner_gradient: d.banner_preset === 'custom' ? (d.banner_gradient || null) : null, name_color: d.name_color ? hex(d.name_color, '#f0f1f4') : null, username_color: d.username_color ? hex(d.username_color, '#a3a8b3') : null, display_font: fontById(d.display_font).id, show_records: d.show_records !== false, sticker_1: normSticker(cleanText(d.sticker_1, 300)) || null, sticker_2: normSticker(cleanText(d.sticker_2, 300)) || null, profile_animation: ANIMATIONS.some((a) => a.id === d.profile_animation) ? d.profile_animation : 'none', particle_effect: PARTICLES.some((p) => p.id === d.particle_effect) ? d.particle_effect : 'none' };
+    if (canModerate()) { patch.title = cleanText(d.title, 48) || null; if (!srcChanged) patch.src_verified = d.src_verified === true; }
     msg.textContent = tr('saving');
     const { data: updated, error } = await sb.from('profiles').update(patch).eq('id', target.id).select('id');
-    if (error) { msg.textContent = /column|schema|find column/i.test(error.message || '') ? tr('migration') : (error.code === '23505' ? tr('taken') : tr('err') + error.message); return; }
+    if (error) {
+      const m = error.message || '';
+      msg.textContent = /src_id|src_verified/i.test(m) ? tr('migrationV3') : (/column|schema|find column/i.test(m) ? tr('migration') : (error.code === '23505' ? (/profiles_src_id_key|src_id/i.test(m) ? tr('srcTaken') : tr('taken')) : tr('err') + m));
+      return;
+    }
     if (!updated || !updated.length) { msg.textContent = tr('noRow'); return; }
     shown = { ...shown, ...patch }; if (own && own.id === target.id) own = { ...own, ...patch };
-    if (target.id === (own && own.id)) { try { localStorage.setItem('ln_auth_cache_v1', JSON.stringify({ uid: target.id, name: own.display_name || own.username || 'user', avatar: own.avatar_url || null, row: own, ts: Date.now() })); } catch (e) {} if (window.LNAuth) window.LNAuth.reloadProfile(); }
+    if (target.id === (own && own.id) && window.LNAuth) window.LNAuth.setProfile(own);
     notice = tr('saved');
     if (own && own.id === target.id && new URLSearchParams(location.search).get('u')) history.replaceState(null, '', 'profile.html?u=' + encodeURIComponent(patch.username));
     render(false, true);
   }
 
   function loginView() { const b = el('div', 'pf-empty'); b.append(el('p', null, tr('login'))); const btn = el('button', 'pf-save', tr('loginBtn')); btn.type = 'button'; btn.addEventListener('click', () => window.LNAuth && window.LNAuth.login()); b.append(btn); root.replaceChildren(b); }
-  function currentMe() { return (window.LNAuth && window.LNAuth.session()) || (window.LNAuth && window.LNAuth.storedSession ? window.LNAuth.storedSession() : null) || (function () { try { const c = JSON.parse(localStorage.getItem('ln_auth_cache_v1')); return (c && c.uid) ? { user: { id: c.uid, user_metadata: { full_name: c.name, avatar_url: c.avatar } }, __cached: true } : null; } catch (e) { return null; } })(); }
+  function currentMe() { return (window.LNAuth && window.LNAuth.session()) || null; }
   function applyOwn(p) { if (!p || !me) return; own = p; if (!editing && (!shown || shown.id === p.id)) shown = p; render(false); }
-  function renderFromCache() { try { const m = currentMe(); if (!m) return false; const u = new URLSearchParams(location.search).get('u'); if (u) return false; const row = window.LNAuth && window.LNAuth.profileCache ? window.LNAuth.profileCache() : null; if (row && row.id === m.user.id) { me = m; own = row; shown = row; render(true); return true; } const c = JSON.parse(localStorage.getItem('ln_auth_cache_v1') || 'null'); if (c && c.uid === m.user.id) { me = m; shown = { id: c.uid, display_name: c.name, username: '', avatar_url: c.avatar || null }; own = shown; render(true); return true; } } catch (e) {} return false; }
+  function renderFromCache() { try { const m = currentMe(); if (!m) return false; const u = new URLSearchParams(location.search).get('u'); if (u) return false; const row = window.LNAuth && window.LNAuth.profileCache ? window.LNAuth.profileCache() : null; if (row && row.id === m.user.id) { me = m; own = row; shown = row; render(true); return true; } } catch (e) {} return false; }
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 
   async function init() {
-    const fail = (m) => root.replaceChildren(el('p', 'pf-empty', tr('err') + m));
-    const timer = setTimeout(() => { if (!shown && !document.querySelector('.pf-layout') && !document.querySelector('.pf-empty')) fail('timeout'); }, 10000);
+    const fail = (m) => {
+      const box = el('div', 'pf-empty');
+      box.append(el('p', null, tr('err') + m));
+      const b = el('button', 'pf-save', tr('retry')); b.type = 'button'; b.addEventListener('click', () => location.reload()); box.append(b);
+      root.replaceChildren(box);
+    };
+    const timer = setTimeout(() => { if (!shown && !document.querySelector('.pf-layout') && !document.querySelector('.pf-empty')) fail('timeout'); }, 12000);
     try { await init2(); } catch (e) { fail(e && e.message ? e.message : String(e)); }
     clearTimeout(timer);
   }
@@ -326,16 +407,29 @@
     const cachedOwn = window.LNAuth.profileCache ? window.LNAuth.profileCache() : null;
     if (me && cachedOwn && cachedOwn.id === me.user.id) own = cachedOwn;
     if (u) { try { const r = await withTimeout(sb.from('profiles').select('*').eq('username', u).maybeSingle(), 15000); shown = r.data; } catch (e) { root.replaceChildren(el('p', 'pf-empty', tr('err') + 'timeout')); return; } if (!shown) { root.replaceChildren(el('p', 'pf-empty', tr('notFound'))); return; } render(true); return; }
-    if (me) { const cachedRow = window.LNAuth.profileCache ? window.LNAuth.profileCache() : null; if (cachedRow && cachedRow.id === me.user.id) { own = cachedRow; shown = cachedRow; render(true); } else renderFromCache(); window.LNAuth.reloadProfile(); return; }
+    if (me) {
+      const cachedRow = window.LNAuth.profileCache ? window.LNAuth.profileCache() : null;
+      if (cachedRow && cachedRow.id === me.user.id) { own = cachedRow; shown = cachedRow; render(true); } else renderFromCache();
+      await window.LNAuth.reloadProfile();
+      if (window.LNAuth.profile()) applyOwn(window.LNAuth.profile());
+      else if (!shown) root.replaceChildren(el('p', 'pf-empty', tr('noRow')));
+      return;
+    }
     loginView();
   }
 
   if (window.LNAuth) window.LNAuth.onChange(() => {
     const s = window.LNAuth.session();
-    if (s) { const prevUid = me && me.user && me.user.id; me = s; applyOwn(window.LNAuth.profile() || window.LNAuth.profileCache()); if (!prevUid && !new URLSearchParams(location.search).get('u')) window.LNAuth.reloadProfile(); return; }
-    if (window.LNAuth.storedSession && window.LNAuth.storedSession()) { me = window.LNAuth.storedSession(); applyOwn(window.LNAuth.profileCache()); return; }
-    const c = (function () { try { return JSON.parse(localStorage.getItem('ln_auth_cache_v1')); } catch (e) { return null; } })(); if (c && c.uid) { me = me || { user: { id: c.uid, user_metadata: { full_name: c.name, avatar_url: c.avatar } }, __cached: true }; applyOwn(window.LNAuth.profileCache()); return; }
-    if (me) { me = null; own = null; if (!editing) { shown = null; loginView(); } }
+    if (s) {
+      const prevUid = me && me.user && me.user.id;
+      me = s;
+      const p = window.LNAuth.profile() || (s.__cached ? window.LNAuth.profileCache() : null);
+      if (p) applyOwn(p);
+      if (!prevUid && !new URLSearchParams(location.search).get('u')) window.LNAuth.reloadProfile();
+      return;
+    }
+    if (!window.LNAuth.isBootstrapped()) return;
+    if (me) { me = null; own = null; if (!editing) { shown = null; if (!new URLSearchParams(location.search).get('u')) loginView(); } }
   });
   let uid; if (window.LNAuth) window.LNAuth.onChange(() => { const c = window.LNAuth.session(); const id = c ? c.user.id : null; if (uid === undefined) { uid = id; return; } if (id !== uid) location.reload(); });
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(() => (shown ? render(false, true) : (!me && loginView())), 80); });
