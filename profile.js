@@ -199,11 +199,6 @@
     });
     records.append(list);
 
-    if (p.src_name || p.src_id) {
-      const histSlot = el('div', 'pf-history-slot');
-      if (window.LNProfileHistory) window.LNProfileHistory.mount(histSlot, p);
-      body.append(histSlot);
-    }
     body.append(overview, records);
     w.append(ban, head, body);
     const s1n = stickerNode(d.sticker_1, 'pf-sticker-1'); if (s1n) w.append(s1n);
@@ -355,7 +350,13 @@
       b.addEventListener('click', () => { editing = !editing; draft = editing ? defaultDraft(shown) : null; notice = ''; render(false, true); });
       top.append(b); if (editing) top.append(el('span', 'pf-hint', tr('preview'))); left.append(top);
     }
-    const slot = el('div'); slot.id = 'pf-card-slot'; slot.append(card(editing ? draft : shown)); left.append(slot); wrap.append(left);
+    const slot = el('div'); slot.id = 'pf-card-slot'; slot.append(card(editing ? draft : shown)); left.append(slot);
+    if (!editing && (shown.src_name || shown.src_id)) {
+      const histPanel = el('div', 'pf-history-panel');
+      if (window.LNProfileHistory) window.LNProfileHistory.mount(histPanel, shown);
+      left.append(histPanel);
+    }
+    wrap.append(left);
     if (canEdit && editing) wrap.append(editor());
     root.replaceChildren(wrap); initialRendered = true;
   }

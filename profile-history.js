@@ -1,16 +1,17 @@
 (function () {
   const L = {
-    ru: { title: 'Прогресс рекордов', hint: 'Наведи на точку или нажми, чтобы открыть забег', first: 'Первый рекорд', empty: 'История улучшений пока пуста' },
-    en: { title: 'Record progression', hint: 'Hover a point or click to open the run', first: 'First record', empty: 'No record history yet' },
+    ru: { title: 'Прогресс рекордов', hint: 'Наведи на точку или нажми, чтобы открыть забег', first: 'Первый рекорд', wr: 'Мировой рекорд на тот момент' },
+    en: { title: 'Record progression', hint: 'Hover a point or click to open the run', first: 'First record', wr: 'World record at the time' },
   };
   const CAT_ORDER = ['any', 'restricted', 'dlc_any', 'nomes', 'hundred', 'rope'];
   const IL_ORDER = ['The Prison', 'The Lair', 'The Kitchen', 'The Guest Hall', "The Lady's Quarters"];
   const SHORT = { any: 'Any%', restricted: 'Restricted', dlc_any: 'DLC Any%', nomes: 'Nomes', hundred: '100%', rope: 'Rope%' };
+  const TICK_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
 
   const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
   const tr = (k) => (L[lang()] || L.ru)[k];
   const esc = (s) => window.LNShared.esc(s);
-  const state = new WeakMap();
+  const selectedCatByPlayer = {};
 
   function catLabel(key) {
     if (SHORT[key]) return SHORT[key];
@@ -49,7 +50,7 @@
 
   function fmtDate(iso) {
     const [y, m, d] = iso.split('-');
-    return lang() === 'en' ? `${m}/${d}/${y}` : `${d}.${m}.${y}`;
+    return `${d}.${m}.${y}`;
   }
 
   function fmtDelta(sec) {
@@ -58,42 +59,43 @@
     return `−${m}:${String((sec % 60).toFixed(1)).padStart(4, '0')}`;
   }
 
+  function axisBounds(minV, maxV) {
+    if (maxV - minV < 2) { maxV += 1; minV = Math.max(0, minV - 1); }
+    const span = maxV - minV;
+    const target = span / 4;
+    const step = TICK_STEPS.find(s => s >= target) || Math.ceil(target / 3600) * 3600;
+    return {
+      lo: Math.max(0, Math.floor(minV / step) * step),
+      hi: Math.ceil(maxV / step) * step,
+      step,
+    };
+  }
+
   function buildChart(chain) {
-    const W = 680, H = 250, padL = 58, padR = 18, padT = 18, padB = 32;
+    const W = 680, H = 285, padL = 58, padR = 20, padT = 16, padB = 36;
     const iw = W - padL - padR, ih = H - padT - padB;
     const times = chain.map(p => p.t);
-    let minT = Math.min(...times), maxT = Math.max(...times);
-    if (maxT - minT < 2) { maxT += 1; minT = Math.max(0, minT - 1); }
-    const span = maxT - minT;
-    maxT += span * 0.08;
-    minT = Math.max(0, minT - span * 0.08);
-    const t0 = new Date(chain[0].d + 'T00:00:00Z').getTime();
-    const t1 = new Date(chain[chain.length - 1].d + 'T00:00:00Z').getTime();
-    const xOf = (d) => {
-      if (t1 === t0) return padL + iw / 2;
-      const ts = new Date(d + 'T00:00:00Z').getTime();
-      return padL + ((ts - t0) / (t1 - t0)) * iw;
-    };
-    const yOf = (t) => padT + ((t - minT) / (maxT - minT)) * ih;
+    const { lo, hi, step } = axisBounds(Math.min(...times), Math.max(...times));
+    const n = chain.length;
+    const xOf = (i) => (n === 1 ? padL + iw / 2 : padL + (i / (n - 1)) * iw);
+    const yOf = (t) => padT + ((t - lo) / (hi - lo)) * ih;
 
     let gridHtml = '';
-    for (let i = 0; i <= 4; i++) {
-      const val = minT + (i / 4) * (maxT - minT);
-      const y = yOf(val);
-      gridHtml += `<line class="grid-line" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/><text class="axis-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${esc(fmtAxisTime(val))}</text>`;
+    for (let v = lo; v <= hi + 0.001; v += step) {
+      const y = yOf(v);
+      gridHtml += `<line class="grid-line" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/><text class="axis-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${esc(fmtAxisTime(v))}</text>`;
     }
-    const dateIdx = chain.length > 1 ? [0, Math.floor((chain.length - 1) / 2), chain.length - 1] : [0];
-    const seenX = new Set();
-    dateIdx.forEach(i => {
-      const x = xOf(chain[i].d);
-      const k = Math.round(x);
-      if (seenX.has(k)) return;
-      seenX.add(k);
-      const anchor = i === 0 ? 'start' : (i === chain.length - 1 ? 'end' : 'middle');
-      gridHtml += `<line class="grid-line" x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}"/><text class="axis-label" x="${x.toFixed(1)}" y="${H - 10}" text-anchor="${anchor}">${esc(fmtDate(chain[i].d).slice(0, 5))}</text>`;
+
+    const labelEvery = Math.max(1, Math.ceil(n / 6));
+    chain.forEach((p, i) => {
+      if (i !== 0 && i !== n - 1 && i % labelEvery !== 0) return;
+      if (i === n - 1 && (n - 1) % labelEvery !== 0 && n > 2 && (n - 1) - Math.floor((n - 1) / labelEvery) * labelEvery < labelEvery / 2) return;
+      const x = xOf(i);
+      const anchor = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
+      gridHtml += `<line class="grid-line" x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}"/><text class="axis-label" x="${x.toFixed(1)}" y="${H - 11}" text-anchor="${anchor}">${esc(fmtDate(p.d))}</text>`;
     });
 
-    const pts = chain.map(p => [xOf(p.d), yOf(p.t)]);
+    const pts = chain.map((p, i) => [xOf(i), yOf(p.t)]);
     let line = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
     for (let i = 1; i < pts.length; i++) {
       line += ` L ${pts[i][0].toFixed(1)} ${pts[i - 1][1].toFixed(1)} L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
@@ -104,11 +106,12 @@
     const dots = chain.map((p, i) => {
       const delta = i > 0 ? chain[i - 1].t - p.t : null;
       const [x, y] = pts[i];
-      return `<circle class="dot${i === chain.length - 1 ? ' latest' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === chain.length - 1 ? 5 : 4}" tabindex="0" data-i="${i}" data-delta="${delta == null ? '' : delta.toFixed(3)}"><title>${esc(fmtDate(p.d))} · ${esc(fmtTime(p.t))}</title></circle>`;
+      const cls = 'dot' + (p.wr ? ' wr' : '') + (i === chain.length - 1 ? ' latest' : '');
+      return `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.wr ? 5.2 : (i === chain.length - 1 ? 5 : 4)}" tabindex="0" data-i="${i}" data-delta="${delta == null ? '' : delta.toFixed(3)}"><title>${esc(fmtDate(p.d))} · ${esc(fmtTime(p.t))}${p.wr ? ' · WR' : ''}</title></circle>`;
     }).join('');
 
     return `<svg class="pf-chart" viewBox="0 0 ${W} ${H}" role="img">
-      <defs><linearGradient id="pfChartGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--pf)" stop-opacity="0.22"/><stop offset="100%" stop-color="var(--pf)" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="pfChartGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--pf)" stop-opacity="0.2"/><stop offset="100%" stop-color="var(--pf)" stop-opacity="0"/></linearGradient></defs>
       ${gridHtml}
       <path class="step-area" d="${area}"/>
       <path class="step-line" d="${line}"/>
@@ -117,7 +120,6 @@
   }
 
   function renderBody(slot, p) {
-    const s = state.get(slot);
     const sid = p.src_id || (window.WORLD_DATA || []).find(r => String(r.name).toLowerCase() === String(p.src_name || '').toLowerCase())?.sid;
     const hist = sid && window.HISTORY_DATA ? window.HISTORY_DATA[sid] : null;
     const keys = hist ? sortCats(Object.keys(hist).filter(k => hist[k] && hist[k].length)) : [];
@@ -125,23 +127,26 @@
       slot.innerHTML = '';
       return;
     }
-    if (!s.cat || !hist[s.cat]) s.cat = hist.any ? 'any' : keys[0];
-    const chain = hist[s.cat];
+    const pkey = sid || p.src_name;
+    let cat = selectedCatByPlayer[pkey];
+    if (!cat || !hist[cat]) cat = hist.any ? 'any' : keys[0];
+    selectedCatByPlayer[pkey] = cat;
+    const chain = hist[cat];
 
     slot.innerHTML = `
       <div class="pf-history-head">
         <h3 class="pf-history-title">${esc(tr('title'))}</h3>
         <span class="pf-hint">${esc(tr('hint'))}</span>
       </div>
-      <div class="pf-history-cats">${keys.map(k => `<button type="button" class="pf-history-cat${k === s.cat ? ' active' : ''}" data-cat="${esc(k)}">${esc(catLabel(k))}</button>`).join('')}</div>
+      <div class="pf-history-cats">${keys.map(k => `<button type="button" class="pf-history-cat${k === cat ? ' active' : ''}" data-cat="${esc(k)}">${esc(catLabel(k))}</button>`).join('')}</div>
       <div class="pf-chart-wrap">${buildChart(chain)}<div class="pf-chart-tip"></div></div>
       <div class="pf-hist-list">
         ${chain.map((pt, i) => ({ pt, i })).reverse().map(({ pt, i }) => {
           const delta = i > 0 ? chain[i - 1].t - pt.t : null;
           const href = pt.r ? `https://www.speedrun.com/run/${encodeURIComponent(pt.r)}` : 'https://www.speedrun.com/user/' + encodeURIComponent(p.src_name);
-          return `<a class="pf-hist-row" href="${esc(href)}" target="_blank" rel="noopener">
+          return `<a class="pf-hist-row${pt.wr ? ' is-wr' : ''}" href="${esc(href)}" target="_blank" rel="noopener">
             <span class="pf-hist-date">${esc(fmtDate(pt.d))}</span>
-            <span class="pf-hist-time">${esc(fmtTime(pt.t))}</span>
+            <span class="pf-hist-time">${esc(fmtTime(pt.t))}${pt.wr ? '<span class="pf-hist-wr" title="' + esc(tr('wr')) + '">WR</span>' : ''}</span>
             <span class="pf-hist-delta">${delta == null ? esc(tr('first')) : esc(fmtDelta(delta))}</span>
             <span class="pf-hist-go">↗</span>
           </a>`;
@@ -149,7 +154,7 @@
       </div>`;
 
     slot.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
-      s.cat = b.dataset.cat;
+      selectedCatByPlayer[pkey] = b.dataset.cat;
       renderBody(slot, p);
     }));
 
@@ -159,7 +164,7 @@
       const i = Number(dot.dataset.i);
       const pt = chain[i];
       const delta = dot.dataset.delta ? `−${Number(dot.dataset.delta).toFixed(2)}s` : tr('first');
-      tip.innerHTML = `<b>${esc(fmtTime(pt.t))}</b>${esc(fmtDate(pt.d))} · <span>${esc(delta)}</span>`;
+      tip.innerHTML = `<b>${esc(fmtTime(pt.t))}${pt.wr ? ' · WR' : ''}</b>${esc(fmtDate(pt.d))} · <span>${esc(delta)}</span>`;
       const wrapRect = wrap.getBoundingClientRect();
       const dotRect = dot.getBoundingClientRect();
       tip.classList.add('show');
@@ -180,13 +185,7 @@
   }
 
   function mount(slot, p) {
-    if (!slot) return;
-    const sig = [p.src_id || '', p.src_name || '', lang()].join('|');
-    let s = state.get(slot);
-    if (!s) { s = { sig: '', cat: '' }; state.set(slot, s); }
-    if (s.sig === sig && slot.childNodes.length) return;
-    s.sig = sig;
-    renderBody(slot, p);
+    if (slot) renderBody(slot, p);
   }
 
   window.LNProfileHistory = { mount };

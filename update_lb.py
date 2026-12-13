@@ -158,7 +158,21 @@ def add_points(players, key, name, avatar, pts, category, place=None, label=None
     if not d["avatar"] and avatar:
         d["avatar"] = avatar
 
-def build_history(raw):
+import bisect
+
+def build_history(raw, wr_runs):
+    wr_timeline = {}
+    for hkey, entries in wr_runs.items():
+        entries.sort(key=lambda e: e[0])
+        ts_list = []
+        best_list = []
+        cur = float("inf")
+        for ts, t in entries:
+            if t < cur: cur = t
+            ts_list.append(ts)
+            best_list.append(cur)
+        wr_timeline[hkey] = (ts_list, best_list)
+
     out = {}
     for sid, cats in raw.items():
         player_h = {}
@@ -166,11 +180,15 @@ def build_history(raw):
             entries.sort(key=lambda e: e[0])
             best_t = float("inf")
             chain = []
+            ts_list, best_list = wr_timeline.get(hkey, ([], []))
             for ts, t, rid in entries:
                 if t < best_t:
                     best_t = t
                     pt = {"d": ts[:10], "t": round(t, 3)}
                     if rid: pt["r"] = rid
+                    idx = bisect.bisect_right(ts_list, ts) - 1
+                    if idx >= 0 and t <= best_list[idx] + 1e-6:
+                        pt["wr"] = 1
                     chain.append(pt)
             if chain:
                 player_h[hkey] = chain
@@ -178,11 +196,11 @@ def build_history(raw):
             out[sid] = player_h
     return out
 
-def process_runs(runs, category, players, cplayers, label=None, history=None):
-    _process(runs, category, players, False, label, history)
+def process_runs(runs, category, players, cplayers, label=None, history=None, wr_runs=None):
+    _process(runs, category, players, False, label, history, wr_runs)
     _process(runs, category, cplayers, True, label)
 
-def _process(runs, category, target, console, label=None, history=None):
+def _process(runs, category, target, console, label=None, history=None, wr_runs=None):
     best = {}
     names = {}
     ckey = CAT_KEYS.get(category, category)
@@ -225,6 +243,8 @@ def _process(runs, category, target, console, label=None, history=None):
             if ts:
                 sort_ts = ts if "T" in ts else ts + "T00:00:00Z"
                 history.setdefault(key, {}).setdefault(hkey, []).append((sort_ts, float(t), run.get("id") or ""))
+                if wr_runs is not None:
+                    wr_runs.setdefault(hkey, []).append((sort_ts, float(t)))
 
     for key, place, t, avatar, extra in rank_best(best):
         pts = calc_pts(place, category)
@@ -250,41 +270,42 @@ def main():
     players = {}
     cplayers = {}
     raw_history = {}
+    raw_wr_runs = {}
 
     print("\n--- Сбор данных ---")
     print("Main Any%...")
     runs = fetch_all_runs(cat_id=MAIN_ANY_CAT)
-    process_runs(runs, 'any', players, cplayers, history=raw_history)
+    process_runs(runs, 'any', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
 
     print("DLC Any%...")
     runs = fetch_all_runs(cat_id=DLC_ANY_CAT)
-    process_runs(runs, 'dlc_any', players, cplayers, history=raw_history)
+    process_runs(runs, 'dlc_any', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
 
     print("Restricted...")
     runs = fetch_all_runs(cat_id=RESTRICTED_CAT)
-    process_runs(runs, 'restricted', players, cplayers, history=raw_history)
+    process_runs(runs, 'restricted', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
 
     print("Rope%...")
     runs = fetch_all_runs(cat_id=ROPE_CAT)
-    process_runs(runs, 'rope', players, cplayers, history=raw_history)
+    process_runs(runs, 'rope', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
 
     print("All Nomes/Statues...")
     runs = fetch_all_runs(cat_id=ALL_NOMES_CAT)
-    process_runs(runs, 'all_nomes', players, cplayers, history=raw_history)
+    process_runs(runs, 'all_nomes', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
 
     print("100%...")
     runs = fetch_all_runs(cat_id=HUNDRED_CAT)
-    process_runs(runs, 'hundred', players, cplayers, history=raw_history)
+    process_runs(runs, 'hundred', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
 
     for lvl in MAIN_LEVELS:
         print(f"Main IL: {lvl['name']}...")
         runs = fetch_all_runs(level_id=lvl['id'])
-        process_runs(runs, 'il', players, cplayers, lvl['name'], history=raw_history)
+        process_runs(runs, 'il', players, cplayers, lvl['name'], history=raw_history, wr_runs=raw_wr_runs)
 
     for lvl in DLC_LEVELS:
         print(f"DLC IL: {lvl['name']}...")
         runs = fetch_all_runs(level_id=lvl['id'])
-        process_runs(runs, 'dlc_il', players, cplayers, lvl['name'], history=raw_history)
+        process_runs(runs, 'dlc_il', players, cplayers, lvl['name'], history=raw_history, wr_runs=raw_wr_runs)
 
     result_world = [pack(d) for d in players.values() if d["points"] > 0]
     result_world.sort(key=lambda x: x["points"], reverse=True)
@@ -312,7 +333,7 @@ def main():
     write_js("console_data.js", [("CONSOLE_DATA", result_console)])
     with open("history_data.js", "w", encoding="utf-8") as f:
         f.write("window.HISTORY_DATA = ")
-        json.dump(build_history(raw_history), f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(build_history(raw_history, raw_wr_runs), f, ensure_ascii=False, separators=(",", ":"))
         f.write(";")
 
     print(f"Консольных игроков: {len(result_console)}")
