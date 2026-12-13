@@ -5,7 +5,9 @@
 
   const getLangVal = (obj, lang) => {
     if (typeof obj === 'string') return obj;
-    return (obj && (obj[lang] || obj.ru || obj.en)) || '';
+    if (!obj) return '';
+    if (Object.prototype.hasOwnProperty.call(obj, lang)) return obj[lang] || '';
+    return obj.ru ?? obj.en ?? '';
   };
 
   const videoEmbed = (url) => {
