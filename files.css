@@ -11,6 +11,7 @@
 .fl-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; align-items: start; }
 
 .fl-side { position: sticky; top: calc(var(--nav-height) + 22px); display: flex; flex-direction: column; min-height: 540px; overflow: hidden; background: rgba(18, 20, 25, 0.78); border: 1px solid var(--border); border-radius: 18px; backdrop-filter: blur(10px); }
+.fl-side-art { position: absolute; left: 50%; bottom: 0; z-index: 0; height: 92%; max-width: none; transform: translateX(-50%) scaleX(-1); object-fit: contain; opacity: 0.22; pointer-events: none; -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 92%); mask-image: linear-gradient(to top, #000 40%, transparent 92%); }
 .fl-side-top { position: relative; z-index: 2; padding: 18px 12px 12px; }
 .fl-folder-icon { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 8px 14px; color: var(--accent); background: rgba(242, 194, 48, 0.1); border: 1px solid rgba(242, 194, 48, 0.22); border-radius: 12px; }
 .fl-folder-icon svg { width: 26px; height: 26px; }
@@ -21,8 +22,7 @@
 .fl-nav-btn .cnt { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .fl-nav-btn.active .cnt { color: var(--accent); }
 
-.fl-side-foot { position: relative; margin-top: auto; padding: 22px 18px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; border-top: 1px solid var(--border); overflow: hidden; z-index: 1; }
-.fl-side-art { position: absolute; left: 50%; bottom: -14px; height: 135%; transform: translateX(-50%) scaleX(-1); object-fit: contain; opacity: 0.16; pointer-events: none; -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 92%); mask-image: linear-gradient(to top, #000 35%, transparent 92%); }
+.fl-side-foot { position: relative; z-index: 2; margin-top: auto; padding: 22px 18px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; border-top: 1px solid var(--border); background: linear-gradient(to bottom, transparent, rgba(14, 15, 18, 0.45)); }
 .fl-side-logo { position: relative; z-index: 1; width: 64px; height: auto; margin-bottom: 8px; opacity: 0.9; }
 .fl-side-foot b { position: relative; z-index: 1; font-family: 'Oswald', sans-serif; font-size: 0.95rem; letter-spacing: 0.8px; }
 .fl-side-foot span { position: relative; z-index: 1; font-size: 0.72rem; color: var(--muted); }
