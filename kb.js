@@ -82,38 +82,7 @@
     closeSuggest();
     if (it.kind === 'file') { location.href = 'files.html'; return; }
     if (it.kind === 'guide') { openGuides(); return; }
-    openTerms(it.slug);
-  }
-
-  function termHtml(term) {
-    const l = lang();
-    const body = getLangVal(term.body, l) || [];
-    const items = term.items || [];
-    return `<article class="kb2-term" id="kb2-term-${esc(term.slug)}">
-      <h3>${esc(term.term)}</h3>
-      ${term.alt ? `<p class="kb2-term-alt">${esc(term.alt)}</p>` : ''}
-      <p class="kb2-term-def">${esc(getLangVal(term.definition, l))}</p>
-      ${body.map(p => `<p>${esc(p)}</p>`).join('')}
-      ${items.length ? `<ul>${items.map(it => `<li><b>${esc(it.label)}</b><span>${esc(getLangVal(it.text, l))}</span></li>`).join('')}</ul>` : ''}
-    </article>`;
-  }
-
-  function openTerms(focusSlug) {
-    modal.innerHTML = `
-      <div class="kb2-modal-head">
-        <h2>${esc(t('tab_terms'))} · ${terms.length}</h2>
-        <button class="kb2-modal-close" type="button" aria-label="${esc(t('modal_ok'))}">×</button>
-      </div>
-      <div class="kb2-modal-body">${terms.map(termHtml).join('')}</div>`;
-    modal.querySelector('.kb2-modal-close').addEventListener('click', () => modal.close());
-    if (!modal.open) modal.showModal();
-    if (focusSlug) {
-      const el = modal.querySelector('#kb2-term-' + CSS.escape(focusSlug));
-      if (el) {
-        el.scrollIntoView({ block: 'center' });
-        el.style.borderColor = 'var(--accent)';
-      }
-    }
+    location.href = 'terms.html#' + encodeURIComponent(it.slug);
   }
 
   function openGuides() {
@@ -154,13 +123,8 @@
   });
   btn.addEventListener('click', submitSearch);
   document.addEventListener('click', (e) => { if (!e.target.closest('.kb2-search')) closeSuggest(); });
-  document.querySelectorAll('[data-kb-open]').forEach(c => c.addEventListener('click', () => {
-    if (c.dataset.kbOpen === 'guides') openGuides();
-    else openTerms();
-  }));
+  document.querySelectorAll('[data-kb-open="guides"]').forEach(c => c.addEventListener('click', openGuides));
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
 
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(closeSuggest, 80); });
-  const focusSlug = new URLSearchParams(location.search).get('term');
-  if (focusSlug) openTerms(focusSlug);
 })();

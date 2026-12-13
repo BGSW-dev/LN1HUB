@@ -27,7 +27,7 @@
       out.push({
         title: item.alt ? `${item.term} (${item.alt})` : item.term,
         description: getLangVal(item.definition, l),
-        url: `kb.html?term=${encodeURIComponent(item.slug)}`,
+        url: `terms.html#${encodeURIComponent(item.slug)}`,
         text: (getLangVal(item.body, l) || []).join(' ') + ' ' + (item.items || []).map(i => `${i.label} ${getLangVal(i.text, l)}`).join(' '),
       });
     }
