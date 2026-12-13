@@ -87,9 +87,14 @@
     }
 
     const labelEvery = Math.max(1, Math.ceil(n / 6));
-    chain.forEach((p, i) => {
-      if (i !== 0 && i !== n - 1 && i % labelEvery !== 0) return;
-      if (i === n - 1 && (n - 1) % labelEvery !== 0 && n > 2 && (n - 1) - Math.floor((n - 1) / labelEvery) * labelEvery < labelEvery / 2) return;
+    const labelIdx = [];
+    for (let i = 0; i < n; i += labelEvery) labelIdx.push(i);
+    if (n > 1 && labelIdx[labelIdx.length - 1] !== n - 1) {
+      if (n - 1 - labelIdx[labelIdx.length - 1] < labelEvery) labelIdx.pop();
+      labelIdx.push(n - 1);
+    }
+    labelIdx.forEach(i => {
+      const p = chain[i];
       const x = xOf(i);
       const anchor = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
       gridHtml += `<line class="grid-line" x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}"/><text class="axis-label" x="${x.toFixed(1)}" y="${H - 11}" text-anchor="${anchor}">${esc(fmtDate(p.d))}</text>`;

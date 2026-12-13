@@ -1,4 +1,4 @@
-.pf-history-panel { margin-top: 18px; padding: 18px 20px 20px; background: rgba(18, 20, 25, 0.78); border: 1px solid var(--border); border-radius: 18px; backdrop-filter: blur(10px); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32); }
+.pf-history-panel { --pf: var(--accent); --pf-line: rgba(242, 194, 48, 0.4); margin-top: 18px; padding: 18px 20px 20px; background: rgba(18, 20, 25, 0.78); border: 1px solid var(--border); border-radius: 18px; backdrop-filter: blur(10px); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32); }
 .pf-history-panel:empty { display: none; }
 .pf-history { margin-top: 24px; }
 .pf-history-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
