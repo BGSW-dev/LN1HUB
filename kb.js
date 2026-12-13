@@ -6,14 +6,13 @@
   const terms = D.terms || [];
   const guides = D.guides || [];
   const files = D.files || [];
-  const { esc, getLangVal, videoEmbed } = window.LNShared;
+  const { getLangVal } = window.LNShared;
   const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
   const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е');
 
   const input = document.getElementById('kb2-search-input');
   const btn = document.getElementById('kb2-search-btn');
   const suggest = document.getElementById('kb2-suggest');
-  const modal = document.getElementById('kb2-modal');
   let activeIdx = -1;
 
   function findItems(q) {
@@ -74,38 +73,14 @@
   function submitSearch() {
     const items = findItems(input.value);
     if (items.length) openItem(items[Math.max(0, activeIdx)]);
-    else if (input.value.trim()) {
-      renderSuggest();
-    }
+    else if (input.value.trim()) renderSuggest();
   }
 
   function openItem(it) {
     closeSuggest();
     if (it.kind === 'file') { location.href = 'files.html'; return; }
-    if (it.kind === 'guide') { openGuides(); return; }
+    if (it.kind === 'guide') { location.href = 'guides.html'; return; }
     location.href = 'terms.html#' + encodeURIComponent(it.slug);
-  }
-
-  function openGuides() {
-    const l = lang();
-    modal.innerHTML = `
-      <div class="kb2-modal-head">
-        <h2>${esc(t('tab_guides'))}</h2>
-        <button class="kb2-modal-close" type="button" aria-label="${esc(t('modal_ok'))}">×</button>
-      </div>
-      <div class="kb2-modal-body">
-        <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">${esc(t('kb2_soon'))}</p>
-        ${guides.map(g => {
-          const embed = videoEmbed(g.video);
-          return `<article class="kb2-term">
-            <h3>${esc(getLangVal(g.title, l))}</h3>
-            <p>${esc(getLangVal(g.description, l))}</p>
-            ${embed ? `<p><a href="${esc(g.video)}" target="_blank" rel="noopener" style="color:var(--accent)">Watch ↗</a></p>` : `<p style="color:var(--accent)">${esc(t('video_soon'))}</p>`}
-          </article>`;
-        }).join('')}
-      </div>`;
-    modal.querySelector('.kb2-modal-close').addEventListener('click', () => modal.close());
-    if (!modal.open) modal.showModal();
   }
 
   input.addEventListener('input', renderSuggest);
@@ -124,8 +99,5 @@
   });
   btn.addEventListener('click', submitSearch);
   document.addEventListener('click', (e) => { if (!e.target.closest('.kb2-search')) closeSuggest(); });
-  document.querySelectorAll('[data-kb-open="guides"]').forEach(c => c.addEventListener('click', openGuides));
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
-
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(closeSuggest, 80); });
 })();

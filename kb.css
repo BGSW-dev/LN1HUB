@@ -37,26 +37,6 @@
 .kb2-card-arrow svg { width: 16px; height: 16px; }
 .kb2-card:hover .kb2-card-arrow { color: #1a1405; background: var(--accent); border-color: var(--accent); transform: translateX(3px); }
 
-.kb2-modal { width: min(760px, calc(100vw - 32px)); max-height: 84vh; padding: 0; color: var(--text); background: rgba(18, 20, 25, 0.98); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65); }
-.kb2-modal::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px); }
-.kb2-modal-head { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--border); }
-.kb2-modal-head h2 { flex: 1; margin: 0; font-family: 'Oswald', sans-serif; font-size: 1.5rem; font-weight: 500; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; }
-.kb2-modal-close { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; font-size: 1.2rem; color: var(--muted); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 50%; cursor: pointer; }
-.kb2-modal-close:hover { color: var(--accent); border-color: var(--accent); }
-.kb2-modal-body { padding: 18px 22px 22px; overflow-y: auto; max-height: calc(84vh - 68px); }
-.kb2-term { padding: 14px 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 12px; }
-.kb2-term + .kb2-term { margin-top: 10px; }
-.kb2-term h3 { margin: 0; font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.5px; }
-.kb2-term-alt { margin: 2px 0 0; font-size: 0.78rem; color: var(--accent); }
-.kb2-term-def { margin: 8px 0 0; font-size: 0.95rem; font-weight: 600; }
-.kb2-term p:last-child { margin-bottom: 0; }
-.kb2-term p { color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
-.kb2-term ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.kb2-term li { padding: 8px 12px; background: rgba(255, 255, 255, 0.04); border-radius: 8px; font-size: 0.85rem; }
-.kb2-term li b { display: block; color: var(--text); }
-.kb2-term li span { color: var(--muted); }
-.kb2-soon { padding: 28px 12px; text-align: center; color: var(--muted); }
-
 @media (max-width: 900px) {
   .kb2-page { padding: 32px 16px 48px; gap: 32px; }
   .kb2-cards { grid-template-columns: 1fr; gap: 16px; }

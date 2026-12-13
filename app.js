@@ -32,7 +32,7 @@
       });
     }
     for (const g of guides) {
-      out.push({ title: getLangVal(g.title, l), description: getLangVal(g.description, l), url: 'kb.html', text: '' });
+      out.push({ title: getLangVal(g.title, l), description: getLangVal(g.description, l), url: 'guides.html', text: '' });
     }
     for (const p of hall.players) {
       out.push({ title: p.name, description: getLangVal(p.bio, l) || '', url: `hall.html#player-${p.slug}`, text: '' });

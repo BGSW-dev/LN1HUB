@@ -46,6 +46,10 @@ const TRANSLATIONS = {
     fl_choose_file: "Выбрать файл", fl_select_file: "Нажми, чтобы выбрать файл (до 50 МБ)",
     fl_uploading: "Загрузка…", fl_cancel: "Отмена", fl_delete_confirm: "Удалить этот файл?",
     fl_need_v4: "Примените supabase_migration_v4.sql в Supabase для загрузки файлов.", fl_too_big: "Файл больше 50 МБ.",
+    g_full_game: "Full Game", g_ils: "ILs", g_other: "Другое", g_add: "Добавить гайд", g_empty: "Гайды пока не добавлены.",
+    g_upload_title: "Новый гайд", g_level: "Уровень", g_video_url: "Ссылка на видео (YouTube, Twitch, Rutube)",
+    g_image_url: "Своя обложка (https://…, необязательно)", g_image_hint: "Для YouTube превью подставится автоматически.",
+    g_save: "Сохранить", g_saving: "Сохранение…", g_watch: "Открыть на сайте", g_need_v5: "Примените supabase_migration_v5.sql в Supabase для добавления гайдов.", g_bad_url: "Укажите корректную ссылку https:// на видео.",
 
     lb_title: "Лидерборд", lb_sub: "Очки по категориям: Any%, Any% Restricted, DLC и все IL (включая DLC).",
     lb_tab_ru: "Русскоязычная", lb_tab_world: "Мировая",
@@ -113,6 +117,10 @@ const TRANSLATIONS = {
     fl_choose_file: "Choose file", fl_select_file: "Click to choose a file (up to 50 MB)",
     fl_uploading: "Uploading…", fl_cancel: "Cancel", fl_delete_confirm: "Delete this file?",
     fl_need_v4: "Apply supabase_migration_v4.sql in Supabase to upload files.", fl_too_big: "File is larger than 50 MB.",
+    g_full_game: "Full Game", g_ils: "ILs", g_other: "Other", g_add: "Add guide", g_empty: "No guides added yet.",
+    g_upload_title: "New guide", g_level: "Level", g_video_url: "Video link (YouTube, Twitch, Rutube)",
+    g_image_url: "Custom cover (https://…, optional)", g_image_hint: "YouTube thumbnails are filled in automatically.",
+    g_save: "Save", g_saving: "Saving…", g_watch: "Open on original site", g_need_v5: "Apply supabase_migration_v5.sql in Supabase to add guides.", g_bad_url: "Enter a valid https:// video link.",
 
     lb_title: "Leaderboard", lb_sub: "Points by category: Any%, Any% Restricted, DLC and all ILs (including DLC).",
     lb_tab_ru: "Russian", lb_tab_world: "World",
