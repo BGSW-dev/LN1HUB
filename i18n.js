@@ -38,7 +38,6 @@ const TRANSLATIONS = {
     kb2_terms_desc: "Правила, термины\nи полезная информация",
     kb2_soon: "Полные страницы раздела скоро появятся.",
     tm_crumb: "База Знаний",
-    tm_sub: "Основные термины и понятия Little Nightmares.",
     tm_search_ph: "Поиск по терминам...",
 
     lb_title: "Лидерборд", lb_sub: "Очки по категориям: Any%, Any% Restricted, DLC и все IL (включая DLC).",
@@ -99,7 +98,6 @@ const TRANSLATIONS = {
     kb2_terms_desc: "Rules, terms\nand useful information",
     kb2_soon: "Full section pages are coming soon.",
     tm_crumb: "Knowledge Base",
-    tm_sub: "Core terms and concepts of Little Nightmares.",
     tm_search_ph: "Search terms...",
 
     lb_title: "Leaderboard", lb_sub: "Points by category: Any%, Any% Restricted, DLC and all ILs (including DLC).",
