@@ -44,7 +44,7 @@
     }
     const l = lang();
     list.innerHTML = visible.map(({ term, i }) => {
-      const img = `img/terms/${String((i % 15) + 1).padStart(2, '0')}.jpg`;
+      const img = term.image_url || `img/terms/${String((i % 15) + 1).padStart(2, '0')}.jpg`;
       const body = getLangVal(term.body, l) || [];
       const items = term.items || [];
       const altText = getLangVal(term.alt, l);
@@ -118,7 +118,11 @@
           <label class="tm-field"><span>${esc(t('tm_body_en'))}</span><textarea name="body_en" rows="3">${esc(term ? (getLangVal(term.body, 'en') || []).join('\n') : '')}</textarea></label>
         </div>
         <label class="tm-field"><span>${esc(t('tm_items_hint'))}</span><textarea name="items" rows="2">${esc(term ? itemsToText(term.items) : '')}</textarea></label>
-        <label class="tm-field" style="width:140px"><span>${esc(t('tm_order'))}</span><input type="number" name="sort_order" value="${term ? (term.sort_order || 0) : terms.length + 1}"></label>
+        <div class="tm-row2">
+          <label class="tm-field"><span>${esc(t('tm_order'))}</span><input type="number" name="sort_order" value="${term ? (term.sort_order || 0) : terms.length + 1}"></label>
+          <label class="tm-field"><span>${esc(t('tm_image'))}</span><input type="url" name="image_url" placeholder="https://..." value="${esc(term && term.image_url ? term.image_url : '')}"></label>
+        </div>
+        <label class="tm-file-pick"><span id="tm-img-preview">${term && term.image_url ? `<img src="${esc(term.image_url)}" alt="">` : esc(t('tm_choose_img'))}</span><input type="file" id="tm-img-file" accept="image/*"></label>
         <p class="tm-form-msg" id="tm-form-msg"></p>
         <div class="tm-form-actions">
           <button type="button" class="tm-cancel" id="tm-cancel-btn">${esc(t('fl_cancel'))}</button>
@@ -149,7 +153,17 @@
     msg.textContent = t('g_saving');
     const altRu = form.alt_ru.value.trim(), altEn = form.alt_en.value.trim();
     const bodyRu = lines(form.body_ru.value), bodyEn = lines(form.body_en.value);
+    const imgFile = modal.querySelector('#tm-img-file').files[0];
+    let imageUrl = form.image_url.value.trim() || null;
+    if (imgFile) {
+      const safe = imgFile.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
+      const path = `${Date.now()}-${safe}`;
+      const up = await sb.storage.from('term-images').upload(path, imgFile, { upsert: false });
+      if (up.error) { msg.textContent = t('err') + up.error.message; btn.disabled = false; return; }
+      imageUrl = sb.storage.from('term-images').getPublicUrl(path).data.publicUrl;
+    }
     const payload = {
+      image_url: imageUrl,
       term: form.term.value.trim(),
       slug: form.slug.value.trim() || slugify(form.term.value),
       alt: { ru: altRu || altEn, en: altEn },
