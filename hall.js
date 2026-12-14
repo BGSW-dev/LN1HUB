@@ -68,7 +68,7 @@
           : `<div class="hf-avatar">${esc(e.nickname.charAt(0).toUpperCase())}</div>`;
         return `<article class="hf-strip" data-id="${esc(e.id)}" tabindex="0" style="--img:url('${esc(e.image_url)}');--pos:${pos}">
           ${ava}
-          <div class="hf-strip-bg"></div>
+          <div class="hf-strip-bg"><div class="hf-strip-blur"></div></div>
           <div class="hf-shade"></div>
           ${isAdmin && !e.local ? `<button type="button" class="hf-del" data-del="${esc(e.id)}" aria-label="Delete">×</button>` : ''}
           <div class="hf-info">
