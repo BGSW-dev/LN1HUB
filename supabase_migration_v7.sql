@@ -1,3 +1,21 @@
+create or replace function public.ln_is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((
+    select lower(coalesce(p.role, '')) = 'admin'
+        or lower(coalesce(p.badges::text, '')) like '%admin%'
+    from public.profiles p
+    where p.id = auth.uid()
+  ), false);
+$$;
+
+revoke all on function public.ln_is_admin() from public;
+grant execute on function public.ln_is_admin() to anon, authenticated;
+
 create table if not exists public.hof_entries (
   id uuid primary key default gen_random_uuid(),
   year int not null check (year between 2010 and 2100),
