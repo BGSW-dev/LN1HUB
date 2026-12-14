@@ -79,6 +79,11 @@
 .nw-submit { padding: 9px 20px; font: inherit; font-size: 0.86rem; font-weight: 600; color: #1a1405; background: var(--accent); border: 0; border-radius: 999px; cursor: pointer; }
 .nw-submit:disabled { opacity: 0.6; cursor: default; }
 .nw-cancel { padding: 9px 16px; font: inherit; font-size: 0.85rem; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.nw-preview-btn { padding: 9px 16px; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--accent); background: rgba(242, 194, 48, 0.08); border: 1px solid rgba(242, 194, 48, 0.35); border-radius: 999px; cursor: pointer; }
+.nw-preview-btn:hover { background: rgba(242, 194, 48, 0.16); }
+.nw-prev-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+.nw-prev-strip:empty { display: none; }
+.nw-prev-strip img { width: 110px; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--border); border-radius: 8px; }
 
 @media (max-width: 900px) {
   .nw-page { padding: 28px 16px 48px; }

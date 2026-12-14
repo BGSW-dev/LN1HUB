@@ -92,14 +92,14 @@
     }));
   }
 
-  function openReader(p) {
+  function openReader(p, isPreview = false) {
     const l = lang();
     const title = getLangVal(p.title, l);
     const body = getLangVal(p.body, l) || getLangVal(p.excerpt, l);
     const extras = Array.isArray(p.extra_images) ? p.extra_images : [];
     const links = Array.isArray(p.links) ? p.links : [];
     const linkedFile = filesList.find(f => f.id === p.file_id);
-    const adminBar = isAdmin && !p.local ? `<div class="nw-admin-bar">
+    const adminBar = !isPreview && isAdmin && !p.local ? `<div class="nw-admin-bar">
       <button type="button" class="nw-mini-btn" id="nw-edit-post">${esc(t('tm_edit'))}</button>
       <button type="button" class="nw-mini-btn danger" id="nw-del-post">×</button>
     </div>` : '';
@@ -180,13 +180,46 @@
           <label class="nw-field"><span>${esc(t('nw_extra_urls'))}</span><textarea name="extra_urls" rows="2">${esc(p && Array.isArray(p.extra_images) ? p.extra_images.join('\n') : '')}</textarea></label>
           <label class="nw-file-pick"><span>${esc(t('nw_extra_imgs'))}</span><input type="file" id="nw-extra-files" accept="image/*" multiple></label>
         </div>
+        <div class="nw-prev-strip" id="nw-extra-prev">${p && Array.isArray(p.extra_images) ? p.extra_images.map(u => `<img src="${esc(u)}" alt="">`).join('') : ''}</div>
         <label class="nw-field"><span>${esc(t('nw_links_hint'))}</span><textarea name="links" rows="2">${esc(p ? linksToText(p.links) : '')}</textarea></label>
         <p class="nw-form-msg" id="nw-form-msg"></p>
         <div class="nw-form-actions">
+          <button type="button" class="nw-preview-btn" id="nw-preview-btn">${esc(t('nw_preview'))}</button>
+          <span style="flex:1"></span>
           <button type="button" class="nw-cancel" id="nw-cancel-btn">${esc(t('fl_cancel'))}</button>
           <button type="submit" class="nw-submit" id="nw-submit-btn">${esc(t('g_save'))}</button>
         </div>
       </form>`;
+    const mainInput = adminModal.querySelector('#nw-main-file');
+    mainInput.addEventListener('change', () => {
+      const f = mainInput.files[0];
+      adminModal.querySelector('#nw-main-prev').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" alt="">` : (form.image_url.value ? `<img src="${esc(form.image_url.value)}" alt="">` : esc(t('hf_choose_img')));
+    });
+    const extraInput = adminModal.querySelector('#nw-extra-files');
+    const syncExtraPrev = () => {
+      const urls = String(form.extra_urls.value || '').split('\n').map(x => x.trim()).filter(Boolean);
+      const files = [...extraInput.files].map(f => URL.createObjectURL(f));
+      adminModal.querySelector('#nw-extra-prev').innerHTML = [...urls, ...files].map(u => `<img src="${esc(u)}" alt="">`).join('');
+    };
+    extraInput.addEventListener('change', syncExtraPrev);
+    form.extra_urls.addEventListener('input', syncExtraPrev);
+    adminModal.querySelector('#nw-preview-btn').addEventListener('click', () => {
+      const titleRu = form.title_ru.value.trim() || '—';
+      const exRu = form.excerpt_ru.value.trim();
+      const mainFile = mainInput.files[0];
+      const previewPost = {
+        title: { ru: titleRu, en: form.title_en.value.trim() || titleRu },
+        excerpt: { ru: exRu, en: form.excerpt_en.value.trim() || exRu },
+        body: { ru: form.body_ru.value.trim() || exRu, en: form.body_en.value.trim() },
+        category: form.category.value,
+        published_at: form.published_at.value,
+        image_url: mainFile ? URL.createObjectURL(mainFile) : (form.image_url.value.trim() || null),
+        extra_images: [...String(form.extra_urls.value || '').split('\n').map(x => x.trim()).filter(Boolean), ...[...extraInput.files].map(f => URL.createObjectURL(f))],
+        file_id: form.file_id.value || null,
+        links: textToLinks(form.links.value),
+      };
+      openReader(previewPost, true);
+    });
     adminModal.querySelector('.nw-modal-close').addEventListener('click', () => adminModal.close());
     adminModal.querySelector('#nw-cancel-btn').addEventListener('click', () => adminModal.close());
     adminModal.querySelector('#nw-form').addEventListener('submit', savePost);
