@@ -62,7 +62,12 @@
     listBox.innerHTML = visible.map((p, i) => {
       const title = getLangVal(p.title, l);
       const desc = getLangVal(p.excerpt, l);
+      const cardAdmin = isAdmin && !p.local ? `<div class="nw-card-admin">
+        <button type="button" class="nw-mini-btn" data-edit-card="${esc(p.id)}" aria-label="${esc(t('nw_edit'))}">✎</button>
+        <button type="button" class="nw-mini-btn danger" data-del-card="${esc(p.id)}" aria-label="Delete">×</button>
+      </div>` : '';
       return `<article class="nw-card" data-id="${esc(p.id)}" style="--i:${Math.min(i, 8)}">
+        ${cardAdmin}
         <div class="nw-thumb${p.image_url ? '' : ' empty'}">${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy">` : '<img src="img/kb/ln1-logo.png" alt="" style="width:60%;height:auto;object-fit:contain;">'}</div>
         <div>
           <div class="nw-meta"><span>${esc(fmtDate(p.published_at))}</span><span class="nw-tag">${esc(t(CAT_KEYS[p.category] || 'nw_events'))}</span></div>
@@ -75,6 +80,15 @@
     listBox.querySelectorAll('[data-id]').forEach(c => c.addEventListener('click', () => {
       const p = posts.find(x => x.id === c.dataset.id);
       if (p) openReader(p);
+    }));
+    listBox.querySelectorAll('[data-edit-card]').forEach(b => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const p = posts.find(x => x.id === b.dataset.editCard);
+      if (p) openEditor(p);
+    }));
+    listBox.querySelectorAll('[data-del-card]').forEach(b => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deletePost(b.dataset.delCard);
     }));
   }
 
@@ -219,9 +233,10 @@
         links: textToLinks(form.links.value),
       };
       const res = editingId
-        ? await sb.from('news').update(payload).eq('id', editingId)
-        : await sb.from('news').insert({ ...payload, created_by: (window.LNAuth.session() || {}).user?.id || null });
+        ? await sb.from('news').update(payload).eq('id', editingId).select('id')
+        : await sb.from('news').insert({ ...payload, created_by: (window.LNAuth.session() || {}).user?.id || null }).select('id');
       if (res.error) throw res.error;
+      if (!res.data || !res.data.length) throw new Error(t('noPerm') || 'RLS: 0 rows updated');
       adminModal.close();
       await loadNews();
     } catch (err) {
