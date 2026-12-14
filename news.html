@@ -6,17 +6,21 @@
   <title data-i18n="nav_news">Новости — Little Nightmares</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="supabase.min.js" as="script">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="news.css?v=36">
 </head>
 <body>
+
+  <a href="index.html" class="back-btn-fixed" aria-label="На главную">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  </a>
 
   <header class="main-navbar">
     <a href="index.html" class="brand">
       <img src="logo.jpg" class="brand-icon" alt="Logo" style="border-radius: 8px; object-fit: contain;">
       <div class="brand-text">
-        
         <strong>Little Nightmares</strong>
       </div>
     </a>
@@ -46,25 +50,37 @@
     </div>
   </header>
 
-  <main class="news-page">
-    <section class="page-hero">
-      <h1 class="page-title" data-i18n="news_title_page">НОВОСТИ</h1>
-      <p class="page-subtitle" data-i18n="news_subtitle">Последние новости и обновления сообщества</p>
-    </section>
+  <main class="nw-page" id="nw-root">
+    <header class="nw-head">
+      <h1 class="nw-title" data-i18n="news_title_page">Новости</h1>
+      <button class="nw-add-btn" id="nw-add-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="nw_add">Добавить новость</span>
+      </button>
+    </header>
 
-    <div class="news-layout">
-      <div class="news-list" id="news-list-container"></div>
+    <div class="nw-layout">
+      <section class="nw-list" id="nw-list"></section>
 
-      <aside class="news-sidebar">
-        <h3 data-i18n="news_categories">Категории</h3>
-        <ul class="category-list" id="news-categories-container"></ul>
+      <aside class="nw-side">
+        <img src="img/news/beglec.jpg" class="nw-side-art" alt="" aria-hidden="true">
+        <div class="nw-side-inner">
+          <div class="nw-side-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <h3 data-i18n="news_categories">Категории</h3>
+          </div>
+          <nav class="nw-cats" id="nw-cats"></nav>
+        </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="nw-reader-modal" class="nw-modal"></dialog>
+  <dialog id="nw-admin-modal" class="nw-modal"></dialog>
+
   <footer class="main-footer">
     <div class="footer-social">
-      <a href="https://discord.gg/tU3BwVSgSN" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></a>
+      <a href="https://discord.gg/tU3BwVSgSN" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.077.077 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></a>
     </div>
   </footer>
 
@@ -79,22 +95,11 @@
     </div>
   </dialog>
 
-  <dialog id="news-modal" class="modal">
-    <div class="modal-content">
-      <h2 id="news-modal-title" style="text-align: left; margin-bottom: 10px; color: var(--text); font-family: 'Oswald', sans-serif; font-size: 1.8rem;"></h2>
-      <div style="display:flex; gap: 12px; align-items:center; margin-bottom: 20px;">
-        <span id="news-modal-tag" class="news-tag"></span>
-        <span id="news-modal-date" class="news-date" style="font-size: 0.9rem;"></span>
-      </div>
-      <p id="news-modal-desc" style="font-size: 1.1rem; line-height: 1.6;"></p>
-      <form method="dialog" style="margin-top: 30px;"><button class="btn" data-i18n="modal_ok">Понятно</button></form>
-    </div>
-  </dialog>
-
   <script src="data.js"></script>
-  <script src="i18n.js?v=35"></script>
-  <script src="shared.js?v=35"></script>
-  <script src="auth.js?v=35"></script>
-  <script src="app.js?v=35"></script>
+  <script src="i18n.js?v=36"></script>
+  <script src="shared.js?v=36"></script>
+  <script src="auth.js?v=36"></script>
+  <script src="app.js?v=36"></script>
+  <script src="news.js?v=36"></script>
 </body>
 </html>

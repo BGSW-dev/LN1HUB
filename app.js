@@ -4,12 +4,9 @@
   const guides = D.guides || [];
   const hall = D.hall || { players: [], events: [] };
   const NEWS_DATA = window.NEWS_DATA || [];
-  const TAG_NAMES_EN = { 'Обновления': 'Updates', 'Турниры': 'Tournaments', 'Гайды': 'Guides', 'Сообщество': 'Community' };
   const { esc, getLangVal } = window.LNShared;
 
   const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
-  const tagLabel = (tag) => lang() === 'en' ? (TAG_NAMES_EN[tag] || tag) : tag;
-  const newsText = (v) => getLangVal(v, lang());
   const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е');
   const stem = (s) => s.length >= 5 ? s.slice(0, Math.max(4, s.length - 2)) : s;
   const fmt = (n) => Number.isInteger(n) ? String(n) : Number(n).toFixed(1);
@@ -147,64 +144,26 @@
 
   function renderDashboardLatestNews() {
     const container = document.getElementById('dash-latest-news-content');
-    if (!container || !NEWS_DATA.length) return;
-    const news = NEWS_DATA[0];
+    if (!container) return;
+    let latest = null;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('ln_news_cache_v1'));
+      if (Array.isArray(cached) && cached.length) latest = cached[0];
+    } catch (e) {}
+    if (!latest && NEWS_DATA.length) latest = NEWS_DATA[0];
+    if (!latest) return;
+    const l = lang();
+    const title = typeof latest.title === 'object' ? getLangVal(latest.title, l) : latest.title;
+    const desc = latest.excerpt ? getLangVal(latest.excerpt, l) : (typeof latest.desc === 'object' ? getLangVal(latest.desc, l) : latest.desc);
+    const date = latest.published_at ? latest.published_at.split('-').reverse().join('.') : latest.date;
     container.innerHTML = `
-      <div class="news-img"></div>
+      <div class="news-img"${latest.image_url ? ` style="background-image:url('${esc(latest.image_url)}');background-size:cover;"` : ''}></div>
       <div class="news-text">
-        <h4>${esc(newsText(news.title))}</h4>
-        <p>${esc(newsText(news.desc))}</p>
-        <span class="news-date">${esc(news.date)}</span>
+        <h4>${esc(title)}</h4>
+        <p>${esc(desc || '')}</p>
+        <span class="news-date">${esc(date || '')}</span>
       </div>`;
-    container.onclick = () => openNewsModal(news);
-  }
-
-  function openNewsModal(news) {
-    const modal = document.getElementById('news-modal');
-    if (!modal) return;
-    document.getElementById('news-modal-title').textContent = newsText(news.title);
-    document.getElementById('news-modal-tag').textContent = tagLabel(news.tag);
-    document.getElementById('news-modal-date').textContent = news.date;
-    document.getElementById('news-modal-desc').textContent = newsText(news.desc);
-    modal.showModal();
-  }
-
-  function renderNewsPage(activeTag = 'all') {
-    const container = document.getElementById('news-list-container');
-    const categoriesEl = document.getElementById('news-categories-container');
-    if (!container || !categoriesEl) return;
-
-    const counts = {};
-    NEWS_DATA.forEach(news => { counts[news.tag] = (counts[news.tag] || 0) + 1; });
-
-    categoriesEl.innerHTML = `<li class="${activeTag === 'all' ? 'active' : ''}" data-tag="all"><span>${esc(t('news_all'))}</span> <span class="count">${NEWS_DATA.length}</span></li>`
-      + Object.keys(counts).map(tag => `<li class="${activeTag === tag ? 'active' : ''}" data-tag="${esc(tag)}"><span>${esc(tagLabel(tag))}</span> <span class="count">${counts[tag]}</span></li>`).join('');
-
-    const filtered = activeTag === 'all' ? NEWS_DATA : NEWS_DATA.filter(n => n.tag === activeTag);
-    container.innerHTML = filtered.length ? filtered.map(n => `
-      <article class="news-card" data-id="${n.id}">
-        <div class="news-img-large"></div>
-        <div class="news-content-box">
-          <div class="news-meta">
-            <span class="news-tag">${esc(tagLabel(n.tag))}</span>
-            <span class="news-date">${esc(n.date)}</span>
-          </div>
-          <h2>${esc(newsText(n.title))}</h2>
-          <p>${esc(newsText(n.desc))}</p>
-        </div>
-        <div class="news-arrow">&rsaquo;</div>
-      </article>`).join('')
-      : `<p style="color:var(--muted); text-align:center; padding: 20px;">${esc(t('news_empty'))}</p>`;
-
-    container.querySelectorAll('.news-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const news = NEWS_DATA.find(x => x.id === parseInt(card.dataset.id, 10));
-        if (news) openNewsModal(news);
-      });
-    });
-    categoriesEl.querySelectorAll('li').forEach(li => {
-      li.addEventListener('click', () => renderNewsPage(li.dataset.tag));
-    });
+    container.onclick = () => { location.href = latest.local || !latest.id ? 'news.html' : 'news.html?id=' + encodeURIComponent(latest.id); };
   }
 
   window.refreshAllContent = function () {
@@ -219,10 +178,6 @@
       renderDashboardTop(btn ? btn.dataset.lb : 'world');
     }
     if (document.getElementById('dash-latest-news-content')) renderDashboardLatestNews();
-    if (document.getElementById('news-list-container')) {
-      const activeLi = document.querySelector('#news-categories-container li.active');
-      renderNewsPage(activeLi ? activeLi.dataset.tag : 'all');
-    }
   };
 
   function initModals() {
@@ -260,10 +215,6 @@
       infoBtn.addEventListener('click', () => infoModal.showModal());
       infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.close(); });
     }
-    const newsModal = document.getElementById('news-modal');
-    if (newsModal) {
-      newsModal.addEventListener('click', (e) => { if (e.target === newsModal) newsModal.close(); });
-    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -288,7 +239,6 @@
         }
       }
       if (document.getElementById('dash-latest-news-content')) renderDashboardLatestNews();
-      if (document.getElementById('news-list-container')) renderNewsPage('all');
       initModals();
     } catch (err) {
       console.error('Ошибка при инициализации сайта:', err);

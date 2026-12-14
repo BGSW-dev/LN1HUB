@@ -112,7 +112,7 @@
       const sz = fmtSize(f);
       const href = f.url || (sb ? sb.storage.from('kb-files').getPublicUrl(f.file_path).data.publicUrl : '');
       const animStyle = firstRender ? ` style="--i:${Math.min(i, 10)}"` : ' style="animation:none"';
-      return `<article class="fl-card"${animStyle}>
+      return `<article class="fl-card" id="file-${esc(f.id)}"${animStyle}>
         <div class="fl-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>${esc(extOf(f))}</b></div>
         <div class="fl-card-main">
           <h3 class="fl-card-title">${esc(title)}</h3>
