@@ -100,7 +100,7 @@
     const links = Array.isArray(p.links) ? p.links : [];
     const linkedFile = filesList.find(f => f.id === p.file_id);
     const adminBar = !isPreview && isAdmin && !p.local ? `<div class="nw-admin-bar">
-      <button type="button" class="nw-mini-btn" id="nw-edit-post">${esc(t('tm_edit'))}</button>
+      <button type="button" class="nw-mini-btn" id="nw-edit-post">${esc(t('nw_edit'))}</button>
       <button type="button" class="nw-mini-btn danger" id="nw-del-post">×</button>
     </div>` : '';
 
@@ -190,6 +190,7 @@
           <button type="submit" class="nw-submit" id="nw-submit-btn">${esc(t('g_save'))}</button>
         </div>
       </form>`;
+    const form = adminModal.querySelector('#nw-form');
     const mainInput = adminModal.querySelector('#nw-main-file');
     mainInput.addEventListener('change', () => {
       const f = mainInput.files[0];
