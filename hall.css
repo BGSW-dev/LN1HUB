@@ -36,11 +36,14 @@
 .hf-strip:hover .hf-del { opacity: 1; }
 .hf-del:hover { color: #ff7b7b; border-color: rgba(255, 123, 123, 0.5); }
 
-.hf-year-foot { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 26px; padding: 16px 6px 0; }
+.hf-year-foot { display: flex; align-items: flex-end; gap: 22px; padding: 16px 6px 0; }
 .hf-year-num { font-family: 'Oswald', sans-serif; font-size: 3.8rem; font-weight: 700; line-height: 0.88; letter-spacing: -1px; color: #e5e7eb; }
-.hf-year-names { padding-bottom: 4px; text-align: center; }
-.hf-year-names::before { content: ''; display: block; height: 1px; margin-bottom: 12px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28) 15%, rgba(255, 255, 255, 0.28) 85%, transparent); }
-.hf-year-names span { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #c6c9d1; }
+.hf-year-names { flex: 0 1 auto; padding-bottom: 3px; text-align: center; white-space: nowrap; }
+.hf-year-names::before { content: ''; display: block; height: 1px; margin-bottom: 10px; background: rgba(255, 255, 255, 0.32); }
+.hf-year-names span { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #9ea3ad; }
+.hf-foot-nick { font-style: normal; transition: color 0.25s, font-weight 0.25s; }
+.hf-foot-nick.active { color: #ffffff; font-weight: 800; }
+.hf-year-foot .hf-edit-year { margin-left: auto; }
 .hf-empty { padding: 40px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 16px; }
 
 .hf-hist { margin-top: 52px; border-top: 1px solid var(--border); }

@@ -86,7 +86,7 @@
         <div class="hf-row">${strips}</div>
         <div class="hf-year-foot">
           <span class="hf-year-num">${year}</span>
-          <div class="hf-year-names"><span>${list.map(e => esc(e.nickname.toUpperCase())).join(' &nbsp;/&nbsp; ')}</span></div>
+          <div class="hf-year-names"><span>${list.map(e => `<i class="hf-foot-nick" data-nick-for="${esc(e.id)}">${esc(e.nickname.toUpperCase())}</i>`).join(' / ')}</span></div>
           ${editBtn}
         </div>
       </section>`;
@@ -98,6 +98,12 @@
         const entry = entries.find(x => x.id === s.dataset.id);
         if (entry) openProfileStub(entry);
       };
+      const footNick = yearsBox.querySelector(`[data-nick-for="${s.dataset.id}"]`);
+      const syncNick = (on) => { if (footNick) footNick.classList.toggle('active', on); };
+      s.addEventListener('mouseenter', () => syncNick(true));
+      s.addEventListener('mouseleave', () => syncNick(false));
+      s.addEventListener('focus', () => syncNick(true));
+      s.addEventListener('blur', () => syncNick(false));
       s.addEventListener('click', open);
       s.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); open(); } });
     });
