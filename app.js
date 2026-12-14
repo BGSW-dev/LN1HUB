@@ -1,123 +1,6 @@
 (function () {
   const D = window.DATA || {};
-  const terms = D.terms || [];
-  const guides = D.guides || [];
-  const hall = D.hall || { players: [], events: [] };
-  const NEWS_DATA = window.NEWS_DATA || [];
-  const { esc, getLangVal } = window.LNShared;
-
-  const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
-  const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е');
-  const stem = (s) => s.length >= 5 ? s.slice(0, Math.max(4, s.length - 2)) : s;
   const fmt = (n) => Number.isInteger(n) ? String(n) : Number(n).toFixed(1);
-
-  function buildIndex() {
-    const l = lang();
-    const out = [
-      { title: t('nav_lb'), description: t('nav_lb_desc'), url: 'leaderboard.html', text: '' },
-      { title: t('nav_kb'), description: t('nav_kb_desc'), url: 'kb.html', text: '' },
-      { title: t('nav_hall'), description: t('nav_hall_desc'), url: 'hall.html', text: '' },
-      { title: t('nav_news'), description: t('dash_news'), url: 'news.html', text: '' },
-    ];
-    for (const item of terms) {
-      const alt = getLangVal(item.alt, l);
-      out.push({
-        title: alt && alt.toLowerCase() !== item.term.toLowerCase() ? `${item.term} (${alt})` : item.term,
-        description: getLangVal(item.definition, l),
-        url: `terms.html#${encodeURIComponent(item.slug)}`,
-        text: (getLangVal(item.body, l) || []).join(' ') + ' ' + (item.items || []).map(i => `${i.label} ${getLangVal(i.text, l)}`).join(' '),
-      });
-    }
-    for (const g of guides) {
-      out.push({ title: getLangVal(g.title, l), description: getLangVal(g.description, l), url: 'guides.html', text: '' });
-    }
-    for (const p of hall.players) {
-      out.push({ title: p.name, description: getLangVal(p.bio, l) || '', url: `hall.html#player-${p.slug}`, text: '' });
-    }
-    for (const e of hall.events) {
-      out.push({ title: getLangVal(e.title, l), description: getLangVal(e.text, l), url: `hall.html#event-${e.slug}`, text: '' });
-    }
-    return out.map((e) => ({
-      ...e,
-      _title: norm(e.title),
-      _hay: norm([e.title, e.description, e.text].filter(Boolean).join(' ')),
-    }));
-  }
-
-  let INDEX = buildIndex();
-
-  function search(q, limit = 8) {
-    const tokens = norm(q).split(/\s+/).filter(Boolean).map(stem);
-    if (!tokens.length) return [];
-    const hits = [];
-    for (const item of INDEX) {
-      if (!tokens.every(token => item._hay.includes(token))) continue;
-      let score = 0;
-      for (const token of tokens) {
-        if (item._title.includes(token)) score += 2;
-        if (item._title.startsWith(token)) score += 1;
-      }
-      hits.push({ item, score });
-    }
-    hits.sort((a, b) => b.score - a.score);
-    return hits.slice(0, limit).map(h => h.item);
-  }
-
-  function initSearch() {
-    const root = document.querySelector('[data-search]');
-    if (!root) return;
-    const input = root.querySelector('input');
-    const list = root.querySelector('[data-results]');
-    let active = -1;
-
-    function close() { list.hidden = true; list.replaceChildren(); active = -1; }
-
-    function render(results) {
-      list.replaceChildren();
-      active = -1;
-      if (!results.length) {
-        const li = document.createElement('li');
-        li.className = 'empty';
-        li.textContent = root.dataset.empty || (lang() === 'en' ? 'Nothing found' : 'Ничего не найдено');
-        list.append(li);
-      } else {
-        for (const r of results) {
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = r.url;
-          const title = document.createElement('strong');
-          title.textContent = r.title;
-          a.append(title);
-          if (r.description) {
-            const d = document.createElement('span');
-            d.textContent = r.description;
-            a.append(d);
-          }
-          li.append(a);
-          list.append(li);
-        }
-      }
-      list.hidden = false;
-    }
-
-    input.addEventListener('input', () => {
-      if (!input.value.trim()) return close();
-      render(search(input.value));
-    });
-    input.addEventListener('keydown', (e) => {
-      const links = [...list.querySelectorAll('a')];
-      if (e.key === 'Escape') { close(); input.blur(); return; }
-      if (e.key === 'ArrowDown' && links.length) {
-        e.preventDefault();
-        active = (active + 1 + links.length) % links.length;
-        links[active].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'Enter') {
-        const target = links[active] || links[0];
-        if (target) { e.preventDefault(); window.location.href = target.href; }
-      }
-    });
-    document.addEventListener('click', (e) => { if (!root.contains(e.target)) close(); });
-  }
 
   function renderDashboardTop(which) {
     const tbody = document.getElementById('dash-top-body');
@@ -167,7 +50,6 @@
   }
 
   window.refreshAllContent = function () {
-    INDEX = buildIndex();
     if (document.getElementById('dash-top-body')) {
       let btn = document.querySelector('.dash-tabs .active');
       if (lang() === 'en' && btn && btn.dataset.lb === 'ru') {
@@ -220,7 +102,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     try {
       applyLanguage(lang());
-      initSearch();
       if (document.getElementById('dash-top-body')) {
         renderDashboardTop('world');
         const btnRu = document.getElementById('dash-tab-ru');
