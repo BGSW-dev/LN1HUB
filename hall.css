@@ -15,11 +15,12 @@
 .hf-year { animation: kbIn 0.55s var(--ease) calc(var(--i, 0) * 0.08s) backwards; }
 .hf-row { display: flex; gap: 4px; height: 540px; padding-top: 34px; }
 .hf-strip { position: relative; flex: 1 1 0; min-width: 0; cursor: pointer; transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-.hf-strip-bg { position: absolute; inset: 0; overflow: hidden; background-image: var(--img); background-size: cover; background-position: var(--pos, center); background-repeat: no-repeat; filter: grayscale(1) brightness(0.78); transition: filter 0.4s ease; }
-.hf-strip-blur { position: absolute; inset: -24px; background-image: var(--img); background-size: cover; background-position: center; filter: blur(22px) brightness(0.35); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
-.hf-row:hover .hf-strip:not(:hover) { flex: 0.78 1 0; }
+.hf-strip-media { position: absolute; inset: 0; overflow: hidden; background: #0e0f12; }
+.hf-strip-bg { position: absolute; inset: 0; background-image: var(--img); background-size: cover; background-position: var(--pos, center); background-repeat: no-repeat; filter: grayscale(1) brightness(0.78); transition: filter 0.4s ease; }
+.hf-strip-blur { position: absolute; inset: -20px; background-image: var(--img); background-size: cover; background-position: center; filter: blur(18px) brightness(0.35); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+.hf-row:hover .hf-strip:not(:hover) { flex: 0.8 1 0; }
 .hf-row:hover .hf-strip:not(:hover) .hf-strip-bg { filter: grayscale(1) brightness(0.45); }
-.hf-strip:hover, .hf-strip:focus-visible { flex: 2.5 1 0; }
+.hf-strip:hover, .hf-strip:focus-visible { flex: 1.9 1 0; }
 .hf-strip:hover .hf-strip-bg, .hf-strip:focus-visible .hf-strip-bg { background-size: contain; background-position: center bottom; filter: none; }
 .hf-strip:hover .hf-strip-blur, .hf-strip:focus-visible .hf-strip-blur { opacity: 1; }
 .hf-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(10, 11, 14, 0.85) 0%, transparent 38%); opacity: 0.4; transition: opacity 0.4s; }
