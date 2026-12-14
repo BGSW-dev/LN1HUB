@@ -91,3 +91,48 @@
 @media (prefers-reduced-motion: reduce) {
   .fl-card { animation: none; }
 }
+
+.fl-page { max-width: 1440px; padding: 64px 48px 80px; }
+.fl-head { margin-bottom: 38px; padding-bottom: 28px; }
+.fl-title { font-size: clamp(3.8rem, 6vw, 6.2rem); letter-spacing: -0.025em; }
+.fl-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 40px; }
+.fl-side { min-height: 510px; background: rgba(18, 20, 25, 0.72); border-radius: var(--radius); }
+.fl-side-top { padding: 20px 12px 12px; }
+.fl-folder-icon { width: 38px; height: 38px; margin: 0 10px 20px; background: transparent; border: 0; }
+.fl-nav { gap: 2px; }
+.fl-nav-btn { padding: 11px 12px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.fl-nav-btn.active { color: var(--accent); }
+.fl-side-foot { padding-bottom: 26px; }
+.fl-side-logo { width: 82px; }
+.fl-content { gap: 24px; }
+.fl-search { padding: 12px 16px; border-radius: var(--radius-sm); }
+.fl-grid { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+.fl-card { gap: 20px; padding: 19px 10px; background: transparent; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; backdrop-filter: none; }
+.fl-card:hover { background: rgba(255, 255, 255, 0.025); border-color: var(--border); transform: none; }
+.fl-card:target { background: var(--accent-soft); border-color: var(--accent-line); box-shadow: none; }
+.fl-ext { width: 52px; height: 56px; background: transparent; border: 0; border-right: 1px solid var(--border); border-radius: 0; }
+.fl-ext svg { width: 18px; height: 18px; }
+.fl-ext b { font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 500; }
+.fl-card-title { font-family: 'Oswald', sans-serif; font-size: 1.15rem; font-weight: 500; letter-spacing: 0.015em; }
+.fl-card-desc { margin-top: 4px; font-size: 0.8rem; }
+.fl-card-meta { margin-top: 8px; }
+.fl-dl { width: 38px; height: 38px; border-radius: var(--radius-sm); }
+.fl-del { border-radius: var(--radius-sm); }
+.fl-empty { margin-top: 20px; border-radius: var(--radius-sm); }
+.fl-add-btn, .fl-submit, .fl-cancel { border-radius: var(--radius-sm); }
+.fl-modal { border-radius: var(--radius); }
+.fl-modal-head { padding: 20px 24px; }
+.fl-modal-head h2 { color: var(--text); }
+.fl-modal-close { border-radius: var(--radius-sm); }
+.fl-modal-body { gap: 16px; padding: 22px 24px 24px; }
+.fl-field { gap: 7px; }
+.fl-field input[type="text"], .fl-field select { padding: 11px 13px; border-radius: var(--radius-sm); }
+.fl-file-drop { padding: 14px; border-radius: var(--radius-sm); }
+.fl-submit, .fl-cancel { min-height: 40px; }
+@media (max-width: 760px) {
+  .fl-page { padding: 36px 16px 52px; }
+  .fl-layout { gap: 24px; }
+  .fl-card { gap: 12px; padding: 16px 4px; }
+  .fl-card-desc { white-space: normal; }
+  .fl-card-meta { gap: 8px; }
+}

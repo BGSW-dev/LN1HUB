@@ -6,6 +6,7 @@ const TRANSLATIONS = {
     search_ph: "Поиск по сайту", back: "На главную",
     footer_tg: "ТГК", footer_discord: "Дискорд",
 
+    home_hero_desc: "Дом сообщества спидраннеров Little Nightmares. Рекорды, знания и история — в одном месте.",
     home_card_lb: "Лучшие результаты сообщества",
     home_card_kb: "Термины, гайды и полезные файлы",
     home_card_hall: "Великие игроки и исторические события",
@@ -100,6 +101,7 @@ const TRANSLATIONS = {
     search_ph: "Search the site", back: "Home",
     footer_tg: "TG", footer_discord: "Discord",
 
+    home_hero_desc: "The home of the Little Nightmares speedrunning community. Records, knowledge and history — all in one place.",
     home_card_lb: "Best community results",
     home_card_kb: "Terms, guides and useful files",
     home_card_hall: "Great players and historical events",
