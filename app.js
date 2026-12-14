@@ -1,5 +1,7 @@
 (function () {
-  const D = window.DATA || {};
+  const NEWS_DATA = window.NEWS_DATA || [];
+  const { esc, getLangVal } = window.LNShared;
+  const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
   const fmt = (n) => Number.isInteger(n) ? String(n) : Number(n).toFixed(1);
 
   function renderDashboardTop(which) {
