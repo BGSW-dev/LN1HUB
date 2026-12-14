@@ -1,173 +1,259 @@
-
-
-
-
-
 (function () {
   const root = document.getElementById('hof-root');
   if (!root) return;
 
-  if (typeof TRANSLATIONS !== 'undefined') {
-    Object.assign(TRANSLATIONS.ru, {
-      hof_title: 'Зал славы', hof_sub: 'Легенды, оставившие след в истории спидранов Little Nightmares.',
-      hof_ach: 'Достижения', hof_empty: 'Пока пусто', hof_open: 'Подробнее', hof_gallery: 'Галерея', hof_records: 'Лучшие текущие рекорды', hof_close: 'Закрыть', hof_video: 'Видео',
-    });
-    Object.assign(TRANSLATIONS.en, {
-      hof_title: 'Hall of Fame', hof_sub: 'Legends who left their mark on Little Nightmares speedrunning.',
-      hof_ach: 'Achievements', hof_empty: 'Nothing here yet', hof_open: 'Details', hof_gallery: 'Gallery', hof_records: 'Best current records', hof_close: 'Close', hof_video: 'Video',
-    });
-  }
-  const tr = (k) => (typeof t === 'function' ? t(k) : k);
-  const lang = () => { try { return localStorage.getItem('siteLang') || 'ru'; } catch (e) { return 'ru'; } };
-  const pick = (v) => (v && typeof v === 'object' ? v[lang()] || v.ru || v.en || '' : v || '');
-  const hall = (window.DATA && window.DATA.hall) || {};
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const isImg = (s) => typeof s === 'string' && (/^https?:\/\//i.test(s) || /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(s));
+  const { esc, getLangVal } = window.LNShared;
+  const lang = () => (typeof currentLang === 'function' ? currentLang() : 'ru');
+  const yearsBox = document.getElementById('hf-years');
+  const addBtn = document.getElementById('hf-add-btn');
+  const adminModal = document.getElementById('hf-admin-modal');
+  const profileModal = document.getElementById('hf-profile-modal');
 
-  
-  const pool = [].concat(window.WORLD_DATA || [], window.RU_DATA || [], window.CONSOLE_DATA || []);
-  const fromBoards = (name) => { const n = String(name).toLowerCase(); const f = pool.find((p) => String(p.name).toLowerCase() === n && p.avatar); return f ? f.avatar : ''; };
+  let sb = null;
+  let pub = null;
+  let entries = [];
+  let isAdmin = false;
+  let dbReady = true;
+  const CACHE_KEY = 'ln_hof_cache_v1';
 
-  function avatarBg(p) {
-    const url = isImg(p.avatar) ? p.avatar : fromBoards(p.name);
-    const bg = el('div', 'hof-bg');
-    if (url) bg.style.backgroundImage = 'url("' + String(url).replace(/"/g, '%22') + '")';
-    else { bg.classList.add('plain'); bg.append(el('span', 'hof-initial', String(p.name || '?').trim().charAt(0).toUpperCase())); }
-    return bg;
+  function isAdminRow(p) {
+    return !!p && (String(p.role || '').toLowerCase() === 'admin' || (Array.isArray(p.badges) && p.badges.some(b => String(b).toLowerCase() === 'admin')));
   }
 
-  
-  function card(p, i, onClick) {
-    const c = el('article', 'hof-card'); c.tabIndex = 0; c.setAttribute('role', 'button'); c.style.setProperty('--i', Math.min(i || 0, 11));
-    c.append(avatarBg(p), el('div', 'hof-shade'));
-    const body = el('div', 'hof-body');
-    body.append(el('h3', 'hof-name', p.name));
-    if (p.years) body.append(el('span', 'hof-years', p.years));
-    const bio = pick(p.bio);
-    if (bio) body.append(el('p', 'hof-teaser', bio.split('\n')[0]));
-    const more = el('span', 'hof-more'); more.append(el('span', null, tr('hof_open')), el('i', null, '→')); body.append(more);
-    c.append(body);
-    c.addEventListener('click', () => onClick(c));
-    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(c); } });
-    return c;
+  function fallbackEntries() {
+    const w = window.WORLD_DATA || [];
+    const pick = (name, img, year, order) => {
+      const row = w.find(p => p.name.toLowerCase() === name.toLowerCase());
+      return {
+        id: 'demo-' + name,
+        year,
+        nickname: name,
+        real_name: '',
+        avatar_url: row && row.avatar ? row.avatar : '',
+        image_url: img,
+        sort_order: order,
+        local: true,
+      };
+    };
+    return [
+      pick('NiceGouda', 'img/hall/six-1.jpg', 2025, 1),
+      pick('Ghhhosto', 'img/hall/six-2.jpg', 2025, 2),
+      pick('Nikko', 'img/hall/six-3.jpg', 2025, 3),
+    ];
   }
 
-  
-  let stage = null;
-
-  function section(title, d) {
-    const s = el('section', 'hof-d-sec'); s.style.setProperty('--d', d);
-    if (title) s.append(el('h4', 'hof-d-title', title));
-    return s;
+  function storagePath(url) {
+    const m = String(url || '').match(/\/hof-images\/([^?]+)/);
+    return m ? decodeURIComponent(m[1]) : '';
   }
-
-  function detail(p) {
-    const box = el('div', 'hof-detail'); let d = 0;
-    const bio = pick(p.bio); const ach = (p.achievements || []).map(pick).filter(Boolean);
-    const links = Object.entries(p.links || {}).filter(([, v]) => /^https?:\/\//i.test(v));
-    const text = pick(p.story) || bio;
-    if (text || ach.length || links.length) {
-      const s = section('', d++); s.classList.add('hof-d-text');
-      if (text) text.split('\n').filter(Boolean).forEach((para) => s.append(el('p', 'hof-d-p', para)));
-      if (ach.length) { s.append(el('h4', 'hof-d-title', tr('hof_ach'))); const ul = el('ul', 'hof-ach'); ach.forEach((a) => ul.append(el('li', null, a))); s.append(ul); }
-      if (links.length) { const l = el('div', 'hof-links'); links.forEach(([k, v]) => { const a = el('a', null, k); a.href = v; a.target = '_blank'; a.rel = 'noopener'; l.append(a); }); s.append(l); }
-      box.append(s);
-    }
-    const imgs = (p.images || []).map((x) => (typeof x === 'string' ? { src: x } : x)).filter((x) => isImg(x.src));
-    if (imgs.length) {
-      const s = section(tr('hof_gallery'), d++); const g = el('div', 'hof-gallery');
-      imgs.forEach((im, k) => {
-        const f = el('figure', 'hof-fig'); f.style.setProperty('--k', Math.min(k, 8));
-        const img = document.createElement('img'); img.src = im.src; img.alt = ''; img.loading = 'lazy';
-        f.append(img); const cap = pick(im.caption); if (cap) f.append(el('figcaption', null, cap));
-        f.addEventListener('click', () => lightbox(im.src, cap)); g.append(f);
-      });
-      s.append(g); box.append(s);
-    }
-    const recs = p.records || [];
-    if (recs.length) {
-      const s = section(tr('hof_records'), d++); s.classList.add('hof-d-rec'); const list = el('div', 'hof-rec');
-      recs.forEach((r, k) => {
-        const row = el('div', 'hof-rec-row'); row.style.setProperty('--k', Math.min(k, 8));
-        row.append(el('span', 'hof-rec-cat', pick(r.cat)), el('span', 'hof-rec-time', r.time || ''));
-        row.append(el('span', 'hof-rec-place', r.place ? '#' + r.place : ''));
-        if (isImg(r.link) || /^https?:\/\//i.test(r.link || '')) { const a = el('a', 'hof-rec-link', tr('hof_video')); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; row.append(a); } else row.append(el('span'));
-        list.append(row);
-      });
-      s.append(list); box.append(s);
-    }
-    return box;
-  }
-
-  function lightbox(src, cap) {
-    const lb = el('div', 'hof-lb'); const img = document.createElement('img'); img.src = src; lb.append(img);
-    if (cap) lb.append(el('span', null, cap));
-    lb.addEventListener('click', (e) => { e.stopPropagation(); lb.classList.remove('show'); setTimeout(() => lb.remove(), 250); });
-    document.body.append(lb); requestAnimationFrame(() => lb.classList.add('show'));
-  }
-
-  function openPlayer(p, srcCard) {
-    if (stage) return;
-    const from = srcCard.getBoundingClientRect();
-    stage = el('div', 'hof-stage'); stage.setAttribute('role', 'dialog');
-    const inner = el('div', 'hof-stage-in');
-    const hero = card(p, 0, () => closePlayer()); hero.classList.add('focus'); hero.style.animation = 'none';
-    hero.style.width = from.width + 'px'; hero.style.maxWidth = '100%';
-    const x = el('button', 'hof-x', '×'); x.type = 'button'; x.setAttribute('aria-label', tr('hof_close')); x.addEventListener('click', () => closePlayer());
-    const det = detail(p);
-    inner.append(hero, det); stage.append(inner, x);
-    stage.addEventListener('click', (e) => { if (e.target === stage || e.target === inner) closePlayer(); });
-    document.body.append(stage); document.body.style.overflow = 'hidden';
-    stage._ctx = { srcCard, hero, det };
-    srcCard.classList.add('ghost');
-    
-    const to = hero.getBoundingClientRect();
-    hero.style.transition = 'none';
-    hero.style.transform = `translate(${from.left - to.left}px, ${from.top - to.top}px)`;
-    void hero.offsetWidth;
-    stage.classList.add('show');
-    hero.style.transition = ''; hero.style.transform = '';
-    setTimeout(() => stage && stage.classList.add('detail-in'), 380);
-  }
-
-  function closePlayer(instant) {
-    const st = stage; if (!st) return; stage = null;
-    const { srcCard, hero } = st._ctx;
-    const done = () => { st.remove(); srcCard.classList.remove('ghost'); document.body.style.overflow = ''; };
-    if (instant) return done();
-    st.classList.remove('detail-in'); st.classList.add('closing');
-    setTimeout(() => {
-      const a = hero.getBoundingClientRect(), b = srcCard.getBoundingClientRect();
-      hero.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px)`;
-      st.classList.remove('show');
-      setTimeout(done, 520);
-    }, 220);
-  }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const lb = document.querySelector('.hof-lb'); lb ? lb.click() : closePlayer(); } });
 
   function render() {
-    const grid = document.getElementById('hof-grid');
-    closePlayer(true);
-    grid.replaceChildren();
-    const list = hall.players || [];
-    if (!list.length) grid.append(el('p', 'hof-empty', tr('hof_empty')));
-    list.forEach((p, i) => grid.append(card(p, i, (c) => openPlayer(p, c))));
+    if (!entries.length) {
+      yearsBox.innerHTML = `<p class="hf-empty">${esc(t('hf_empty'))}</p>`;
+      return;
+    }
+    const byYear = new Map();
+    entries.forEach(e => {
+      if (!byYear.has(e.year)) byYear.set(e.year, []);
+      byYear.get(e.year).push(e);
+    });
+    const years = [...byYear.keys()].sort((a, b) => b - a);
 
-    const ev = document.getElementById('hof-events');
-    const events = hall.events || [];
-    ev.replaceChildren();
-    if (!events.length) ev.append(el('p', 'hof-empty', tr('hof_empty')));
-    events.forEach((e) => {
-      const a = el('article', 'event'); a.append(el('span', 'event-date', e.date || ''));
-      const b = el('div', 'event-card'); b.append(el('h3', null, pick(e.title)), el('p', null, pick(e.text))); a.append(b); ev.append(a);
+    yearsBox.innerHTML = years.map((year, yi) => {
+      const list = byYear.get(year).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0) || a.nickname.localeCompare(b.nickname));
+      const strips = list.map((e, i) => {
+        const pos = list.length === 1 ? '50% 25%' : (i === 0 ? '10% 25%' : (i === list.length - 1 ? '90% 25%' : '50% 25%'));
+        const ava = e.avatar_url
+          ? `<div class="hf-avatar"><img src="${esc(e.avatar_url)}" alt="" loading="lazy"></div>`
+          : `<div class="hf-avatar">${esc(e.nickname.charAt(0).toUpperCase())}</div>`;
+        return `<article class="hf-strip" data-id="${esc(e.id)}" tabindex="0" style="--img:url('${esc(e.image_url)}');--pos:${pos}">
+          ${ava}
+          <div class="hf-strip-bg"></div>
+          <div class="hf-shade"></div>
+          ${isAdmin && !e.local ? `<button type="button" class="hf-del" data-del="${esc(e.id)}" aria-label="Delete">×</button>` : ''}
+          <div class="hf-info">
+            <b class="hf-nick">${esc(e.nickname)}</b>
+            ${e.real_name ? `<span class="hf-real">${esc(e.real_name)}</span>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+      return `<section class="hf-year" style="--i:${Math.min(yi, 6)}">
+        <div class="hf-row">${strips}</div>
+        <div class="hf-year-foot">
+          <span class="hf-year-num">${year}</span>
+          <div class="hf-year-names"><span>${list.map(e => esc(e.nickname.toUpperCase())).join(' &nbsp;/&nbsp; ')}</span></div>
+        </div>
+      </section>`;
+    }).join('');
+
+    yearsBox.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteEntry(b.dataset.del);
+    }));
+    yearsBox.querySelectorAll('.hf-strip').forEach(s => {
+      const open = () => {
+        const entry = entries.find(x => x.id === s.dataset.id);
+        if (entry) openProfileStub(entry);
+      };
+      s.addEventListener('click', open);
+      s.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); open(); } });
     });
   }
 
-  const hist = document.getElementById('hof-hist'); const btn = document.getElementById('hof-hist-btn');
-  btn.addEventListener('click', () => { const on = !hist.classList.contains('open'); hist.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); });
-  setTimeout(() => root.classList.add('hof-ready'), 1600);
+  function openProfileStub(e) {
+    profileModal.innerHTML = `
+      <div class="hf-modal-head">
+        <h2>${esc(e.nickname)} · ${e.year}</h2>
+        <button type="button" class="hf-modal-close" aria-label="${esc(t('fl_cancel'))}">×</button>
+      </div>
+      <div class="hf-soon">${esc(t('hf_soon_profile'))}</div>`;
+    profileModal.querySelector('.hf-modal-close').addEventListener('click', () => profileModal.close());
+    profileModal.showModal();
+  }
 
-  const prev = window.refreshAllContent;
-  window.refreshAllContent = function (l) { if (prev) prev(l); render(); };
+  async function uploadImg(file) {
+    if (!file) return '';
+    if (file.size > 52428800) throw new Error(t('fl_too_big'));
+    const safe = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
+    const path = `${Date.now()}-${safe}`;
+    const up = await sb.storage.from('hof-images').upload(path, file, { upsert: false });
+    if (up.error) throw new Error(up.error.message);
+    return sb.storage.from('hof-images').getPublicUrl(path).data.publicUrl;
+  }
+
+  function openAdminModal() {
+    if (!dbReady) { alert(t('hf_need_v7')); return; }
+    adminModal.innerHTML = `
+      <div class="hf-modal-head">
+        <h2>${esc(t('hf_add'))}</h2>
+        <button type="button" class="hf-modal-close" aria-label="${esc(t('fl_cancel'))}">×</button>
+      </div>
+      <form class="hf-modal-body" id="hf-form">
+        <div class="hf-row2">
+          <label class="hf-field"><span>${esc(t('hf_year'))} *</span><input type="number" name="year" min="2010" max="2100" value="${new Date().getFullYear()}" required></label>
+          <label class="hf-field"><span>${esc(t('hf_order'))}</span><input type="number" name="sort_order" value="0"></label>
+        </div>
+        <label class="hf-field"><span>${esc(t('hf_nick'))} *</span><input type="text" name="nickname" maxlength="40" required></label>
+        <label class="hf-field"><span>${esc(t('hf_realname'))}</span><input type="text" name="real_name" maxlength="60"></label>
+        <label class="hf-file"><b>${esc(t('hf_avatar'))}</b><span>${esc(t('hf_choose_img'))}</span><input type="file" name="avatar_file" accept="image/*"></label>
+        <label class="hf-field"><span>Avatar URL</span><input type="url" name="avatar_url" placeholder="https://..."></label>
+        <label class="hf-file"><b>${esc(t('hf_image'))}</b><span>${esc(t('hf_choose_img'))}</span><input type="file" name="image_file" accept="image/*" required></label>
+        <label class="hf-field"><span>Image URL</span><input type="url" name="image_url" placeholder="https://..."></label>
+        <p class="hf-form-msg" id="hf-form-msg"></p>
+        <div class="hf-form-actions">
+          <button type="button" class="hf-cancel" id="hf-cancel-btn">${esc(t('fl_cancel'))}</button>
+          <button type="submit" class="hf-submit" id="hf-submit-btn">${esc(t('g_save'))}</button>
+        </div>
+      </form>`;
+    adminModal.querySelector('.hf-modal-close').addEventListener('click', () => adminModal.close());
+    adminModal.querySelector('#hf-cancel-btn').addEventListener('click', () => adminModal.close());
+    adminModal.querySelector('#hf-form').addEventListener('submit', saveEntry);
+    adminModal.showModal();
+  }
+
+  async function saveEntry(e) {
+    e.preventDefault();
+    const form = e.target;
+    const msg = adminModal.querySelector('#hf-form-msg');
+    const submit = adminModal.querySelector('#hf-submit-btn');
+    submit.disabled = true;
+    msg.textContent = t('g_saving');
+    try {
+      const avFile = form.avatar_file.files[0];
+      const imgFile = form.image_file.files[0];
+      const avatarUrl = avFile ? await uploadImg(avFile) : (form.avatar_url.value.trim() || null);
+      const imageUrl = imgFile ? await uploadImg(imgFile) : form.image_url.value.trim();
+      if (!imageUrl) throw new Error(t('hf_image'));
+      const ins = await sb.from('hof_entries').insert({
+        year: parseInt(form.year.value, 10),
+        nickname: form.nickname.value.trim(),
+        real_name: form.real_name.value.trim() || null,
+        avatar_url: avatarUrl,
+        image_url: imageUrl,
+        sort_order: parseInt(form.sort_order.value, 10) || 0,
+        created_by: (window.LNAuth.session() || {}).user?.id || null,
+      });
+      if (ins.error) throw new Error(ins.error.message);
+      adminModal.close();
+      await loadEntries();
+    } catch (err) {
+      msg.textContent = t('err') + (err.message || err);
+      submit.disabled = false;
+    }
+  }
+
+  async function deleteEntry(id) {
+    const entry = entries.find(x => x.id === id);
+    if (!entry || !confirm(t('fl_delete_confirm'))) return;
+    const del = await sb.from('hof_entries').delete().eq('id', id);
+    if (del.error) { alert(del.error.message); return; }
+    const paths = [storagePath(entry.image_url), storagePath(entry.avatar_url)].filter(Boolean);
+    if (paths.length) await sb.storage.from('hof-images').remove(paths);
+    await loadEntries();
+  }
+
+  async function loadEntries() {
+    if (!pub) return;
+    try {
+      const r = await pub.from('hof_entries').select('*').order('year', { ascending: false }).order('sort_order', { ascending: true }).order('created_at', { ascending: true });
+      if (r.error) {
+        dbReady = false;
+        if (!entries.length) entries = fallbackEntries();
+      } else {
+        dbReady = true;
+        const next = r.data || [];
+        const changed = JSON.stringify(next) !== JSON.stringify(entries);
+        entries = next;
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(next)); } catch (e) {}
+        if (!changed) { render(); return; }
+      }
+    } catch (e) {
+      dbReady = false;
+      if (!entries.length) entries = fallbackEntries();
+    }
+    render();
+  }
+
+  function renderHistory() {
+    const box = document.getElementById('hof-events');
+    const events = (window.DATA && window.DATA.hall && window.DATA.hall.events) || [];
+    const l = lang();
+    box.innerHTML = events.map(e => `<article class="event"><span class="event-date">${esc(e.date || '')}</span><div class="event-card"><h3>${esc(getLangVal(e.title, l))}</h3><p>${esc(getLangVal(e.text, l))}</p></div></article>`).join('');
+  }
+
+  const hist = document.getElementById('hof-hist');
+  const histBtn = document.getElementById('hof-hist-btn');
+  histBtn.addEventListener('click', () => {
+    const on = !hist.classList.contains('open');
+    hist.classList.toggle('open', on);
+    histBtn.setAttribute('aria-expanded', on);
+  });
+
+  adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.close(); });
+  profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.close(); });
+  addBtn.addEventListener('click', openAdminModal);
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(() => { render(); renderHistory(); }, 80); });
+
+  try {
+    const c = JSON.parse(sessionStorage.getItem(CACHE_KEY));
+    if (Array.isArray(c)) entries = c;
+  } catch (e) {}
+  if (!entries.length) entries = fallbackEntries();
   render();
+  renderHistory();
+
+  if (window.LNAuth) {
+    window.LNAuth.ready.then((client) => {
+      sb = client;
+      pub = (window.LNAuth.publicSb && window.LNAuth.publicSb()) || client;
+      isAdmin = isAdminRow(window.LNAuth.profile() || window.LNAuth.profileCache());
+      addBtn.hidden = !isAdmin;
+      loadEntries();
+    });
+    window.LNAuth.onChange(() => {
+      const nextAdmin = isAdminRow(window.LNAuth.profile() || (window.LNAuth.session()?.__cached ? window.LNAuth.profileCache() : null));
+      addBtn.hidden = !nextAdmin;
+      if (nextAdmin !== isAdmin) { isAdmin = nextAdmin; render(); }
+    });
+  }
 })();

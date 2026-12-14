@@ -51,6 +51,10 @@ const TRANSLATIONS = {
     g_image_url: "Своя обложка (https://…, необязательно)", g_image_hint: "Для YouTube превью подставится автоматически.",
     g_save: "Сохранить", g_saving: "Сохранение…", g_watch: "Открыть на сайте", g_need_v5: "Примените supabase_migration_v5.sql в Supabase для добавления гайдов.", g_bad_url: "Укажите корректную ссылку https:// на видео.",
     g_author: "Автор (необязательно, например Nikko)", g_by: "Автор:",
+    hf_add: "Добавить игрока", hf_year: "Год", hf_nick: "Ник игрока", hf_realname: "Полное имя (необязательно)",
+    hf_avatar: "Аватарка (круг сверху)", hf_image: "Фото для карточки *", hf_order: "Порядок в году",
+    hf_soon_profile: "Отдельный профиль Зала Славы скоро появится.", hf_empty: "Игроки пока не добавлены.",
+    hf_need_v7: "Примените supabase_migration_v7.sql в Supabase для управления Залом Славы.", hf_choose_img: "Выбрать изображение",
 
     lb_title: "Лидерборд", lb_sub: "Очки по категориям: Any%, Any% Restricted, DLC и все IL (включая DLC).",
     lb_tab_ru: "Русскоязычная", lb_tab_world: "Мировая",
@@ -123,6 +127,10 @@ const TRANSLATIONS = {
     g_image_url: "Custom cover (https://…, optional)", g_image_hint: "YouTube thumbnails are filled in automatically.",
     g_save: "Save", g_saving: "Saving…", g_watch: "Open on original site", g_need_v5: "Apply supabase_migration_v5.sql in Supabase to add guides.", g_bad_url: "Enter a valid https:// video link.",
     g_author: "Author (optional, e.g. Nikko)", g_by: "By",
+    hf_add: "Add player", hf_year: "Year", hf_nick: "Player nickname", hf_realname: "Full name (optional)",
+    hf_avatar: "Avatar (top circle)", hf_image: "Card photo *", hf_order: "Order in year",
+    hf_soon_profile: "A dedicated Hall of Fame profile is coming soon.", hf_empty: "No players added yet.",
+    hf_need_v7: "Apply supabase_migration_v7.sql in Supabase to manage the Hall of Fame.", hf_choose_img: "Choose image",
 
     lb_title: "Leaderboard", lb_sub: "Points by category: Any%, Any% Restricted, DLC and all ILs (including DLC).",
     lb_tab_ru: "Russian", lb_tab_world: "World",
