@@ -55,6 +55,8 @@ const TRANSLATIONS = {
     hf_avatar: "Аватарка (круг сверху)", hf_image: "Фото для карточки *", hf_order: "Порядок в году",
     hf_soon_profile: "Отдельный профиль Зала Славы скоро появится.", hf_empty: "Игроки пока не добавлены.",
     hf_need_v7: "Примените supabase_migration_v7.sql в Supabase для управления Залом Славы.", hf_choose_img: "Выбрать изображение",
+    hf_add_year: "Добавить год", hf_edit_year: "Изменить год", hf_players_count: "Игроков в году", hf_player_n: "Игрок", hf_banner: "Баннер карточки",
+    hf_delete_year: "Удалить год", hf_delete_year_confirm: "Удалить этот год вместе со всеми игроками?", hf_no_admin_db: "База не видит права администратора. Проверьте role = 'admin' в таблице profiles и выполните supabase_migration_v7.sql.",
 
     lb_title: "Лидерборд", lb_sub: "Очки по категориям: Any%, Any% Restricted, DLC и все IL (включая DLC).",
     lb_tab_ru: "Русскоязычная", lb_tab_world: "Мировая",
@@ -131,6 +133,8 @@ const TRANSLATIONS = {
     hf_avatar: "Avatar (top circle)", hf_image: "Card photo *", hf_order: "Order in year",
     hf_soon_profile: "A dedicated Hall of Fame profile is coming soon.", hf_empty: "No players added yet.",
     hf_need_v7: "Apply supabase_migration_v7.sql in Supabase to manage the Hall of Fame.", hf_choose_img: "Choose image",
+    hf_add_year: "Add year", hf_edit_year: "Edit year", hf_players_count: "Players in year", hf_player_n: "Player", hf_banner: "Card banner",
+    hf_delete_year: "Delete year", hf_delete_year_confirm: "Delete this year and all of its players?", hf_no_admin_db: "Database does not see admin rights. Check role = 'admin' in profiles and apply supabase_migration_v7.sql.",
 
     lb_title: "Leaderboard", lb_sub: "Points by category: Any%, Any% Restricted, DLC and all ILs (including DLC).",
     lb_tab_ru: "Russian", lb_tab_world: "World",
