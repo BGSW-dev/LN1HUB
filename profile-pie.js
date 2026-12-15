@@ -82,9 +82,9 @@
       });
   }
 
-  function head(total, cats) {
+  function head(total, cats, tabs = '') {
     const scope = total ? `<span class="pf-pie-scope">${esc(total + ' ' + runsWord(total) + ' · ' + cats + ' ' + catsWord(cats))}</span>` : '';
-    return `<div class="pf-pie-head"><h3 class="pf-pie-title">${esc(tr('title'))}</h3>${scope}</div>`;
+    return `<div class="pf-pie-head">${tabs}<h3 class="pf-pie-title">${esc(tr('title'))}</h3>${scope}</div>`;
   }
 
   function stateView(message, loading) {
@@ -209,13 +209,13 @@
     const tabs = `<div class="pf-pie-filters" role="tablist">${['all', 'full', 'il'].map(f => `<button type="button" role="tab" class="pf-pie-filter${filter === f ? ' active' : ''}" data-filter="${f}" aria-selected="${filter === f}">${esc(tr(f))}</button>`).join('')}</div>`;
 
     if (!allItems.length) {
-      slot.innerHTML = head(0, 0) + tabs + stateView(tr('empty'), false);
+      slot.innerHTML = head(0, 0, tabs) + stateView(tr('empty'), false);
       slot.classList.add('is-empty');
       return;
     }
     slot.classList.remove('is-empty');
     const total = items.reduce((sum, it) => sum + it.count, 0);
-    slot.innerHTML = head(total, items.length) + tabs + (items.length ? `<div class="pf-pie-body">
+    slot.innerHTML = head(total, items.length, tabs) + (items.length ? `<div class="pf-pie-body">
       <div class="pf-pie-chart-col"><div class="pf-pie-chart-wrap">
         ${donut(items, total)}
         <div class="pf-pie-tip" role="tooltip" aria-hidden="true"></div>
