@@ -9,7 +9,7 @@
 .pfe-goal { margin: 10px 0 12px; font-size: 0.84rem; line-height: 1.45; color: var(--muted); }
 .pfe-bar { height: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.07); border-radius: 999px; }
 .pfe-bar-fill { height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--pf) 65%, #fff), var(--pf)); border-radius: inherit; transition: width 0.6s var(--ease); }
-.pfe-ach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pfe-ach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 248px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; }
 .pfe-ach { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; background: rgba(255, 255, 255, 0.025); border: 1px solid transparent; border-radius: var(--radius-sm); opacity: 0.48; }
 .pfe-ach.on { opacity: 1; background: color-mix(in srgb, var(--pf) 8%, transparent); border-color: color-mix(in srgb, var(--pf) 26%, transparent); }
 .pfe-ach-ico { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; color: var(--pf); background: color-mix(in srgb, var(--pf) 12%, transparent); border-radius: 8px; }

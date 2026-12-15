@@ -288,7 +288,7 @@
           <button type="button" class="pfe-all-btn" aria-label="${esc(tr('showAll'))}" title="${esc(tr('showAll'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
         </div>
       </div>
-      ${earned.length ? `<div class="pfe-ach-grid">${earned.slice(0, 6).map(a => achTile(a, false)).join('')}</div>` : `<p class="pfe-empty">${esc(tr('locked'))}</p>`}`;
+      ${earned.length ? `<div class="pfe-ach-grid">${earned.map(a => achTile(a, false)).join('')}</div>` : `<p class="pfe-empty">${esc(tr('locked'))}</p>`}`;
 
     slot.querySelector('.pfe-all-btn').addEventListener('click', (e) => {
       e.stopPropagation();
