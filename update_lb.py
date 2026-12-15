@@ -196,11 +196,11 @@ def build_history(raw, wr_runs):
             out[sid] = player_h
     return out
 
-def process_runs(runs, category, players, cplayers, label=None, history=None, wr_runs=None):
-    _process(runs, category, players, False, label, history, wr_runs)
+def process_runs(runs, category, players, cplayers, label=None, history=None, wr_runs=None, counts=None, seen=None):
+    _process(runs, category, players, False, label, history, wr_runs, counts, seen)
     _process(runs, category, cplayers, True, label)
 
-def _process(runs, category, target, console, label=None, history=None, wr_runs=None):
+def _process(runs, category, target, console, label=None, history=None, wr_runs=None, counts=None, seen=None):
     best = {}
     names = {}
     ckey = CAT_KEYS.get(category, category)
@@ -230,6 +230,19 @@ def _process(runs, category, target, console, label=None, history=None, wr_runs=
 
         avatar = p.get("assets", {}).get("image", {}).get("uri", "")
         t = run["times"]["primary_t"]
+
+        # Статистика профиля: сколько забегов игрока приходится на каждую
+        # категорию. Считаем именно забеги (не PB), с теми же фильтрами, что и
+        # остальная статистика (verified + нужная платформа). Повторы одного и
+        # того же забега (пагинация, пересечения выборок) отбрасываем по run id.
+        if counts is not None:
+            rid = run.get("id")
+            dedupe = (key, rid) if rid else (
+                key, run.get("weblink") or "", run.get("submitted") or run.get("date") or "", round(float(t), 3))
+            if dedupe not in seen:
+                seen.add(dedupe)
+                cat_counts = counts.setdefault(key, {})
+                cat_counts[hkey] = cat_counts.get(hkey, 0) + 1
 
         links = (run.get("videos") or {}).get("links") or []
         video = (links[0].get("uri") if links and isinstance(links[0], dict) else "") or ""
@@ -271,41 +284,49 @@ def main():
     cplayers = {}
     raw_history = {}
     raw_wr_runs = {}
+    raw_counts = {}
+    seen_runs = set()
+
+    # Данные профиля (история рекордов + счётчики забегов) собираются только
+    # из основного ПК-среза, ровно как и график активности.
+    def process_pc(runs, category, label=None):
+        process_runs(runs, category, players, cplayers, label,
+                     raw_history, raw_wr_runs, raw_counts, seen_runs)
 
     print("\n--- Сбор данных ---")
     print("Main Any%...")
     runs = fetch_all_runs(cat_id=MAIN_ANY_CAT)
-    process_runs(runs, 'any', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
+    process_pc(runs, 'any')
 
     print("DLC Any%...")
     runs = fetch_all_runs(cat_id=DLC_ANY_CAT)
-    process_runs(runs, 'dlc_any', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
+    process_pc(runs, 'dlc_any')
 
     print("Restricted...")
     runs = fetch_all_runs(cat_id=RESTRICTED_CAT)
-    process_runs(runs, 'restricted', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
+    process_pc(runs, 'restricted')
 
     print("Rope%...")
     runs = fetch_all_runs(cat_id=ROPE_CAT)
-    process_runs(runs, 'rope', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
+    process_pc(runs, 'rope')
 
     print("All Nomes/Statues...")
     runs = fetch_all_runs(cat_id=ALL_NOMES_CAT)
-    process_runs(runs, 'all_nomes', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
+    process_pc(runs, 'all_nomes')
 
     print("100%...")
     runs = fetch_all_runs(cat_id=HUNDRED_CAT)
-    process_runs(runs, 'hundred', players, cplayers, history=raw_history, wr_runs=raw_wr_runs)
+    process_pc(runs, 'hundred')
 
     for lvl in MAIN_LEVELS:
         print(f"Main IL: {lvl['name']}...")
         runs = fetch_all_runs(level_id=lvl['id'])
-        process_runs(runs, 'il', players, cplayers, lvl['name'], history=raw_history, wr_runs=raw_wr_runs)
+        process_pc(runs, 'il', lvl['name'])
 
     for lvl in DLC_LEVELS:
         print(f"DLC IL: {lvl['name']}...")
         runs = fetch_all_runs(level_id=lvl['id'])
-        process_runs(runs, 'dlc_il', players, cplayers, lvl['name'], history=raw_history, wr_runs=raw_wr_runs)
+        process_pc(runs, 'dlc_il', lvl['name'])
 
     result_world = [pack(d) for d in players.values() if d["points"] > 0]
     result_world.sort(key=lambda x: x["points"], reverse=True)
@@ -334,7 +355,12 @@ def main():
     with open("history_data.js", "w", encoding="utf-8") as f:
         f.write("window.HISTORY_DATA = ")
         json.dump(build_history(raw_history, raw_wr_runs), f, ensure_ascii=False, separators=(",", ":"))
-        f.write(";")
+        f.write(";\nwindow.HISTORY_COUNTS = ")
+        json.dump(raw_counts, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\n")
+
+    total_runs = sum(sum(c.values()) for c in raw_counts.values())
+    print(f"Забегов в статистике профилей: {total_runs} у {len(raw_counts)} игроков")
 
     print(f"Консольных игроков: {len(result_console)}")
     print(f"\n✅ Готово! Мировых игроков: {len(result_world)}. Русских игроков: {len(result_ru)}")

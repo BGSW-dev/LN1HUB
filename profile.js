@@ -524,6 +524,10 @@
       histPanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
       if (window.LNProfileHistory) window.LNProfileHistory.mount(histPanel, shown);
       left.append(histPanel);
+      const piePanel = el('div', 'pf-pie-panel');
+      piePanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
+      if (window.LNProfilePie) window.LNProfilePie.mount(piePanel, shown);
+      left.append(piePanel);
     }
     wrap.append(left);
     if (canEdit && editing) wrap.append(editor());

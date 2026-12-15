@@ -146,8 +146,15 @@
     </svg>`;
   }
 
+  function resolveSid(p) {
+    if (!p) return null;
+    if (p.src_id) return p.src_id;
+    const row = (window.WORLD_DATA || []).find(r => String(r.name).toLowerCase() === String(p.src_name || '').toLowerCase());
+    return row && row.sid ? row.sid : null;
+  }
+
   function renderBody(slot, p) {
-    const sid = p.src_id || (window.WORLD_DATA || []).find(r => String(r.name).toLowerCase() === String(p.src_name || '').toLowerCase())?.sid;
+    const sid = resolveSid(p);
     const hist = sid && window.HISTORY_DATA ? window.HISTORY_DATA[sid] : null;
     const keys = hist ? sortCats(Object.keys(hist).filter(k => hist[k] && hist[k].length)) : [];
     if (!keys.length) {
@@ -216,5 +223,5 @@
     if (slot) renderBody(slot, p);
   }
 
-  window.LNProfileHistory = { mount };
+  window.LNProfileHistory = { mount, catLabel, sortCats, resolveSid };
 })();
