@@ -1,9 +1,6 @@
 (function () {
   const SIZE = 280, CX = 140, CY = 140, R = 104, SW = 34;
   const CIRC = 2 * Math.PI * R;
-
-  // Пастельная палитра строится от цвета акцента профиля: сектора получают
-  // спокойные оттенки с большим шагом по тону, чтобы соседние доли различались.
   const HUE_STEPS = [0, 158, 62, 212, 104, 292, 24, 246, 132, 332, 186, 78, 268, 14];
   const TONES = [[46, 76], [40, 74], [50, 78], [44, 75], [38, 72], [44, 80], [56, 78], [42, 75], [36, 74], [46, 80], [40, 82], [44, 71], [40, 77], [52, 82]];
 
@@ -75,9 +72,6 @@
       return `hsl(${h}, ${s}%, ${l}%)`;
     });
   }
-
-  // Счётчики уже посчитаны в снапшоте (update_lb.py) по всем забегам игрока.
-  // Здесь остаётся только отсортировать категории и посчитать доли.
   function resolveEntries(counts) {
     if (!counts) return [];
     const keys = Object.keys(counts).filter((k) => Number(counts[k]) > 0);
@@ -237,7 +231,6 @@
   function mount(slot, p) {
     if (!slot) return;
     if (!window.HISTORY_COUNTS) {
-      // Снапшот статистики ещё грузится (или недоступен) — не рисуем пустую диаграмму.
       if (slot.__pfPieWait == null) slot.__pfPieWait = 0;
       if (slot.__pfPieWait < 8) {
         slot.innerHTML = head(0, 0) + stateView(tr('loading'), true);

@@ -211,7 +211,7 @@
   const countryName = (code) => (COUNTRIES.find((c) => c[0] === code) || [null, tr('noCountry')])[1];
   const flagUrl = (code) => /^[a-z]{2}$/i.test(code || '') ? `https://flagcdn.com/w40/${code.toLowerCase()}.png` : '';
 
-  let sb = null, me = null, own = null, shown = null, editing = false, draft = null, notice = '', editTab = 'profile', lastSig = '', initialRendered = false;
+  let sb = null, me = null, own = null, shown = null, editing = false, draft = null, notice = '', editTab = 'profile', lastSig = '', initialRendered = false, profileCharts = null;
   let modal = null;
 
   function isAdminProfile(p) { return !!p && (normId(p.role) === 'admin' || (Array.isArray(p.badges) && p.badges.some((b) => normId(b) === 'admin'))); }
@@ -520,14 +520,17 @@
     }
     const slot = el('div'); slot.id = 'pf-card-slot'; slot.append(card(editing ? draft : shown)); left.append(slot);
     if (!editing && (shown.src_name || shown.src_id)) {
-      const histPanel = el('div', 'pf-history-panel');
-      histPanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
-      if (window.LNProfileHistory) window.LNProfileHistory.mount(histPanel, shown);
-      left.append(histPanel);
-      const piePanel = el('div', 'pf-pie-panel');
-      piePanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
-      if (window.LNProfilePie) window.LNProfilePie.mount(piePanel, shown);
-      left.append(piePanel);
+      const chartsKey = [shown.id, shown.src_id || '', shown.src_name || '', shown.accent || '', lang()].join('|');
+      if (!profileCharts || profileCharts.key !== chartsKey) {
+        const histPanel = el('div', 'pf-history-panel');
+        histPanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
+        if (window.LNProfileHistory) window.LNProfileHistory.mount(histPanel, shown);
+        const piePanel = el('div', 'pf-pie-panel');
+        piePanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
+        if (window.LNProfilePie) window.LNProfilePie.mount(piePanel, shown);
+        profileCharts = { key: chartsKey, histPanel, piePanel };
+      }
+      left.append(profileCharts.histPanel, profileCharts.piePanel);
     }
     wrap.append(left);
     if (canEdit && editing) wrap.append(editor());
