@@ -1,22 +1,49 @@
 (function () {
   const SIZE = 280, CX = 140, CY = 140, R = 104, SW = 34;
   const CIRC = 2 * Math.PI * R;
-  const HUE_STEPS = [0, 158, 62, 212, 104, 292, 24, 246, 132, 332, 186, 78, 268, 14];
-  const TONES = [[46, 76], [40, 74], [50, 78], [44, 75], [38, 72], [44, 80], [56, 78], [42, 75], [36, 74], [46, 80], [40, 82], [44, 71], [40, 77], [52, 82]];
+
+  const CAT_COLORS = {
+    any: '#f2c230',
+    restricted: '#e88b3a',
+    dlc_any: '#e05d5d',
+    hundred: '#5fd3a5',
+    nomes: '#8fd14f',
+    rope: '#b48bf2',
+    'il:The Prison': '#6ea8fe',
+    'il:The Lair': '#56c2d6',
+    'il:The Kitchen': '#f28cb6',
+    'il:The Guest Hall': '#c792ea',
+    "il:The Lady's Quarters": '#f0e6a8',
+    'dlc_il:The Depths': '#4f9cf9',
+    'dlc_il:The Hideaway': '#7ee2a8',
+    'dlc_il:The Residence': '#d4a5ff',
+  };
+  const VALUE_ORDER = [
+    'any', 'restricted', 'dlc_any', 'hundred', 'nomes',
+    'il:The Prison', 'il:The Lair', 'il:The Kitchen', 'il:The Guest Hall', "il:The Lady's Quarters",
+    'dlc_il:The Depths', 'dlc_il:The Hideaway', 'dlc_il:The Residence',
+    'rope',
+  ];
+  const colorOf = (key) => CAT_COLORS[key] || '#94a3b8';
+  const isIL = (key) => key.startsWith('il:') || key.startsWith('dlc_il:');
 
   const L = {
     ru: {
       title: 'Круговая диаграмма забегов',
+      all: 'All', full: 'Full Game', il: 'ILs',
       cat: 'Категория', runsCol: 'Забеги', share: 'Доля',
       empty: 'У игрока пока нет засчитанных забегов.',
+      emptyFilter: 'В этой группе пока нет забегов.',
       noData: 'Статистика забегов пока недоступна.',
       loading: 'Загрузка статистики…',
       aria: (runs, cats) => `Распределение забегов по категориям: ${runs}, ${cats}`,
     },
     en: {
       title: 'Runs pie chart',
+      all: 'All', full: 'Full Game', il: 'ILs',
       cat: 'Category', runsCol: 'Runs', share: 'Share',
       empty: 'This player has no counted runs yet.',
+      emptyFilter: 'No runs in this group yet.',
       noData: 'Run stats are unavailable right now.',
       loading: 'Loading stats…',
       aria: (runs, cats) => `Runs by category: ${runs}, ${cats}`,
@@ -27,6 +54,7 @@
   const tr = (k) => (L[lang()] || L.ru)[k];
   const esc = (s) => window.LNShared.esc(s);
   const hist = () => window.LNProfileHistory || {};
+  const filterBySlot = new WeakMap();
 
   function plural(n, one, few, many) {
     const m10 = n % 10, m100 = n % 100;
@@ -34,68 +62,36 @@
     if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
     return many;
   }
-  const runsWord = (n) => lang() === 'en'
-    ? (n === 1 ? 'run' : 'runs')
-    : plural(n, 'забег', 'забега', 'забегов');
-  const catsWord = (n) => lang() === 'en'
-    ? (n === 1 ? 'category' : 'categories')
-    : plural(n, 'категория', 'категории', 'категорий');
+  const runsWord = (n) => lang() === 'en' ? (n === 1 ? 'run' : 'runs') : plural(n, 'забег', 'забега', 'забегов');
+  const catsWord = (n) => lang() === 'en' ? (n === 1 ? 'category' : 'categories') : plural(n, 'категория', 'категории', 'категорий');
 
   function pctLabel(count, total) {
     const v = Math.round((count / total) * 1000) / 10;
     return (Number.isInteger(v) ? v.toFixed(0) : v.toFixed(1)) + '%';
   }
 
-  function hueOf(color) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(String(color || ''));
-    if (!m) return 45;
-    const n = parseInt(m[1], 16);
-    const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
-    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-    if (d < 0.0001) return 45;
-    let h;
-    if (max === r) h = ((g - b) / d) % 6;
-    else if (max === g) h = (b - r) / d + 2;
-    else h = (r - g) / d + 4;
-    h *= 60;
-    return h < 0 ? h + 360 : h;
-  }
-
-  function palette(accent, n) {
-    const base = hueOf(accent);
-    return Array.from({ length: n }, (_, i) => {
-      const cycle = Math.floor(i / HUE_STEPS.length);
-      const h = Math.round((base + HUE_STEPS[i % HUE_STEPS.length]) % 360);
-      const tone = TONES[i % TONES.length];
-      const s = Math.max(22, tone[0] - cycle * 5);
-      const l = Math.min(88, tone[1] + cycle * 4);
-      return `hsl(${h}, ${s}%, ${l}%)`;
-    });
-  }
-  function resolveEntries(counts) {
+  function resolveEntries(counts, filter) {
     if (!counts) return [];
-    const keys = Object.keys(counts).filter((k) => Number(counts[k]) > 0);
-    if (!keys.length) return [];
-    const ordered = hist().sortCats ? hist().sortCats(keys) : keys.slice();
-    const rank = {};
-    ordered.forEach((k, i) => { rank[k] = i; });
-    return keys
-      .map((k) => ({ key: k, count: Number(counts[k]), label: hist().catLabel ? hist().catLabel(k) : k }))
-      .sort((a, b) => b.count - a.count || rank[a.key] - rank[b.key]);
+    return Object.keys(counts)
+      .filter((k) => Number(counts[k]) > 0)
+      .filter((k) => filter === 'all' || (filter === 'il' ? isIL(k) : !isIL(k)))
+      .map((k) => ({ key: k, count: Number(counts[k]), label: hist().catLabel ? hist().catLabel(k) : k, color: colorOf(k) }))
+      .sort((a, b) => {
+        const ia = VALUE_ORDER.indexOf(a.key), ib = VALUE_ORDER.indexOf(b.key);
+        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || b.count - a.count;
+      });
   }
 
   function head(total, cats) {
-    const scope = total
-      ? `<span class="pf-pie-scope">${esc(total + ' ' + runsWord(total) + ' · ' + cats + ' ' + catsWord(cats))}</span>`
-      : '';
-    return `<div class="pf-pie-head">${scope}<h3 class="pf-pie-title">${esc(tr('title'))}</h3></div>`;
+    const scope = total ? `<span class="pf-pie-scope">${esc(total + ' ' + runsWord(total) + ' · ' + cats + ' ' + catsWord(cats))}</span>` : '';
+    return `<div class="pf-pie-head"><h3 class="pf-pie-title">${esc(tr('title'))}</h3>${scope}</div>`;
   }
 
   function stateView(message, loading) {
     return `<div class="pf-pie-state">${loading ? '<span class="pf-pie-spinner" aria-hidden="true"></span>' : ''}<span>${esc(message)}</span></div>`;
   }
 
-  function donut(items, colors, total) {
+  function donut(items, total) {
     const single = items.length === 1;
     let acc = 0;
     const segs = items.map((it, i) => {
@@ -104,7 +100,7 @@
       const dash = Math.max(0.6, len - gap);
       const start = acc;
       acc += len;
-      return `<circle class="pf-pie-seg" data-i="${i}" data-len="${dash.toFixed(2)}" cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${colors[i]}" stroke-width="${SW}" stroke-dasharray="0 ${CIRC.toFixed(2)}" stroke-dashoffset="${(-start).toFixed(2)}" transform="rotate(-90 ${CX} ${CY})"></circle>`;
+      return `<circle class="pf-pie-seg" data-i="${i}" data-len="${dash.toFixed(2)}" cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${it.color}" stroke-width="${SW}" stroke-dasharray="${dash.toFixed(2)} ${CIRC.toFixed(2)}" stroke-dashoffset="${(-start).toFixed(2)}" transform="rotate(-90 ${CX} ${CY})"></circle>`;
     }).join('');
     const aria = tr('aria')(total + ' ' + runsWord(total), items.length + ' ' + catsWord(items.length));
     return `<svg class="pf-pie-svg" viewBox="0 0 ${SIZE} ${SIZE}" role="img" aria-label="${esc(aria)}">
@@ -115,11 +111,11 @@
     </svg>`;
   }
 
-  function legend(items, colors, total) {
+  function legend(items, total) {
     return `<div class="pf-pie-cols"><span>${esc(tr('cat'))}</span><span>${esc(tr('runsCol'))}</span><span>${esc(tr('share'))}</span></div>
       <ul class="pf-pie-list">
         ${items.map((it, i) => `<li class="pf-pie-row" data-i="${i}">
-          <span class="pf-pie-name"><i class="pf-pie-dot" style="background:${colors[i]}"></i><span title="${esc(it.label)}">${esc(it.label)}</span></span>
+          <span class="pf-pie-name"><i class="pf-pie-dot" style="background:${it.color}"></i><span title="${esc(it.label)}">${esc(it.label)}</span></span>
           <span class="pf-pie-num">${it.count}</span>
           <span class="pf-pie-pct">${pctLabel(it.count, total)}</span>
         </li>`).join('')}
@@ -131,9 +127,9 @@
   function animate(svg) {
     const segs = Array.from(svg.querySelectorAll('.pf-pie-seg'));
     if (!segs.length) return;
-    const done = () => segs.forEach((s) => { s.style.strokeDasharray = `${s.dataset.len} ${CIRC.toFixed(2)}`; });
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { done(); return; }
+    if (reduce) return;
+    segs.forEach((s) => { s.style.strokeDasharray = `0 ${CIRC.toFixed(2)}`; });
     const dur = 760, t0 = performance.now();
     const tick = (now) => {
       if (!svg.isConnected) return;
@@ -202,30 +198,40 @@
         pinned = i; activate(i, null);
       });
     });
-
-    animate(svg);
   }
 
-  function render(slot, p) {
+  function render(slot, p, animateIn = true) {
+    const filter = filterBySlot.get(slot) || 'all';
     const sid = hist().resolveSid ? hist().resolveSid(p) : null;
     const source = window.HISTORY_COUNTS;
-    const items = resolveEntries(sid && source ? source[sid] : null);
-    if (!items.length) {
-      slot.innerHTML = head(0, 0) + stateView(tr('empty'), false);
+    const allItems = resolveEntries(sid && source ? source[sid] : null, 'all');
+    const items = resolveEntries(sid && source ? source[sid] : null, filter);
+    const tabs = `<div class="pf-pie-filters" role="tablist">${['all', 'full', 'il'].map(f => `<button type="button" role="tab" class="pf-pie-filter${filter === f ? ' active' : ''}" data-filter="${f}" aria-selected="${filter === f}">${esc(tr(f))}</button>`).join('')}</div>`;
+
+    if (!allItems.length) {
+      slot.innerHTML = head(0, 0) + tabs + stateView(tr('empty'), false);
       slot.classList.add('is-empty');
       return;
     }
+    slot.classList.remove('is-empty');
     const total = items.reduce((sum, it) => sum + it.count, 0);
-    const colors = palette(p && p.accent, items.length);
-    slot.innerHTML = head(total, items.length) + `<div class="pf-pie-body">
+    slot.innerHTML = head(total, items.length) + tabs + (items.length ? `<div class="pf-pie-body">
       <div class="pf-pie-chart-col"><div class="pf-pie-chart-wrap">
-        ${donut(items, colors, total)}
+        ${donut(items, total)}
         <div class="pf-pie-tip" role="tooltip" aria-hidden="true"></div>
       </div></div>
-      <div class="pf-pie-legend">${legend(items, colors, total)}</div>
-    </div>`;
-    slot.classList.remove('is-empty');
-    bind(slot, items, total);
+      <div class="pf-pie-legend">${legend(items, total)}</div>
+    </div>` : stateView(tr('emptyFilter'), false));
+
+    slot.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+      filterBySlot.set(slot, b.dataset.filter);
+      if (current) current.clear();
+      render(slot, p, false);
+    }));
+    if (items.length) {
+      bind(slot, items, total);
+      if (animateIn) animate(slot.querySelector('.pf-pie-svg'));
+    }
   }
 
   function mount(slot, p) {
@@ -242,11 +248,10 @@
       slot.classList.add('is-empty');
       return;
     }
-    render(slot, p);
+    render(slot, p, true);
   }
 
   document.addEventListener('click', () => { if (current) current.clear(); });
 
   window.LNProfilePie = { mount };
 })();
-

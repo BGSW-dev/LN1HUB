@@ -3,7 +3,8 @@
 .pf-history { margin-top: 24px; }
 .pf-history-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .pf-history-title { margin: 0; font-family: 'Oswald', sans-serif; font-size: 1.15rem; font-weight: 500; letter-spacing: 0.5px; }
-.pf-history-cats { display: flex; gap: 6px; padding-bottom: 4px; overflow-x: auto; scrollbar-width: thin; margin-bottom: 10px; }
+.pf-history-cats { display: flex; gap: 6px; padding-bottom: 4px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; line-height: 1.2; margin-bottom: 10px; }
+.pf-history-cats::-webkit-scrollbar { display: none; }
 .pf-history-cat { flex-shrink: 0; padding: 5px 12px; font: inherit; font-size: 0.76rem; font-weight: 500; color: var(--muted); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s; }
 .pf-history-cat:hover { color: var(--text); }
 .pf-history-cat.active { color: #1a1405; background: var(--pf); border-color: var(--pf); font-weight: 600; }
@@ -46,6 +47,10 @@
 .pf-history-panel { margin-top: 24px; padding: 28px 32px 30px; background: rgba(18, 20, 25, 0.78); border-radius: var(--radius); box-shadow: var(--shadow-1); }
 .pf-pie-title { order: -1; margin: 0 auto 0 0; }
 .pf-pie-panel { margin-top: 18px; }
+.pf-pie-filters { display: inline-flex; gap: 4px; padding: 4px; margin: -6px 0 18px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border); border-radius: 999px; }
+.pf-pie-filter { padding: 6px 15px; font: inherit; font-size: 0.76rem; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-radius: 999px; cursor: pointer; transition: color var(--duration-fast), background var(--duration-fast); }
+.pf-pie-filter:hover { color: var(--text); }
+.pf-pie-filter.active { color: var(--accent-ink); background: var(--accent); }
 .pf-history-head { margin-bottom: 20px; }
 .pf-history-title { font-size: 1.4rem; text-transform: uppercase; }
 .pf-history-cats { gap: 0; margin-bottom: 18px; padding: 0; border-bottom: 1px solid var(--border); }
