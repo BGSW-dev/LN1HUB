@@ -196,7 +196,6 @@
     const txt = ru ? {
       base: 'Базовая формула', mult: 'Множители категорий и вкладки', place: 'Место', baseCol: 'База',
       included: 'Входит во вкладку', main: 'Main', all: 'Main (все категории)',
-      formula: 'Очки за категорию = max(2.0; округлить(база(место) × множитель; 1 знак)). За любой результат в категории начисляется минимум 2.0 очка.',
       bases: ['1–10: 1000 − (место − 1) × 50 (от 1000 до 550)', '11–20: 550 − (место − 10) × 15 (от 535 до 400)', '21+: max(0; 400 − (место − 20) × 5) (от 395 до 0)'],
       cats: [
         ['Any%', '×1.0', 'Any% + Any% Restricted'],
@@ -220,7 +219,6 @@
     } : {
       base: 'Base formula', mult: 'Category multipliers and tabs', place: 'Place', baseCol: 'Base',
       included: 'Included in tab', main: 'Main', all: 'Main (all categories)',
-      formula: 'Category points = max(2.0; round(base(place) × multiplier; 1 decimal)). Any entry in a category earns at least 2.0 points.',
       bases: ['1–10: 1000 − (place − 1) × 50 (1000 down to 550)', '11–20: 550 − (place − 10) × 15 (535 down to 400)', '21+: max(0; 400 − (place − 20) × 5) (395 down to 0)'],
       cats: [
         ['Any%', '×1.0', 'Any% + Any% Restricted'],
@@ -252,7 +250,6 @@
           <button class="lbn-rules-close" id="lbn-rules-close" type="button" aria-label="${esc(tr('modal_ok'))}">×</button>
         </div>
         <div class="lbn-rules-body">
-          <p class="lbn-rules-formula">${esc(txt.formula)}</p>
           <h3>${esc(txt.base)}</h3>
           <ul class="lbn-rules-bases">${txt.bases.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
           <div class="lbn-rules-scroll">

@@ -215,8 +215,8 @@
 .lbn-rules-close { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; font-size: 1.2rem; color: var(--muted); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 50%; cursor: pointer; }
 .lbn-rules-close:hover { color: var(--accent); border-color: var(--accent); }
 .lbn-rules-body { padding: 18px 22px 22px; overflow-y: auto; max-height: calc(86vh - 68px); }
-.lbn-rules-formula { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.5; color: var(--text); }
 .lbn-rules-body h3 { margin: 18px 0 8px; font-size: 0.95rem; color: var(--accent); }
+.lbn-rules-body > h3:first-child { margin-top: 0; }
 .lbn-rules-bases, .lbn-rules-notes { margin: 0; padding-left: 20px; font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
 .lbn-rules-scroll { overflow-x: auto; }
 .lbn-rules-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
