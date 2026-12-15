@@ -270,7 +270,7 @@
     const [title, desc] = a[l] || a.ru;
     const prog = showProgress && !a.on
       ? `<small>${esc(desc)}</small><small class="pfe-prog">${esc(a.note || `${Math.min(a.cur || 0, a.max || 1)} / ${a.max || 1}`)}</small>`
-      : `<small>${esc(a.on && a.note ? a.note : desc)}</small>`;
+      : `<small>${esc(desc)}</small>`;
     return `<div class="pfe-ach${a.on ? ' on' : ''}${a.glow && a.on ? ' glow' : ''}${a.softGlow && a.on ? ' soft-glow' : ''}">
       <span class="pfe-ach-ico">${a.icon}</span>
       <span class="pfe-ach-txt"><b>${esc(title)}</b>${prog}</span>
