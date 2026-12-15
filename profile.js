@@ -6,12 +6,12 @@
     ru: {
       login: 'Войдите, чтобы увидеть свой профиль', loginBtn: 'Войти через Discord', notFound: 'Профиль не найден', edit: 'Редактировать', done: 'Готово', save: 'Сохранить', saving: 'Сохранение…', saved: 'Сохранено ✓', err: 'Ошибка: ', taken: 'Этот ник уже занят', bad: 'Ник: 3–24 символа, латиница, цифры, _ . -', migration: 'Не хватает новых полей профиля. Примените supabase_migration.sql в Supabase.', noRow: 'Профиль не найден в базе данных. Перезайдите через Discord или напишите администратору.',
       name: 'Отображаемое имя', username: 'Ник (в ссылке профиля)', bio: 'О себе', accent: 'Цвет акцента', banner: 'Баннер', bannerUrl: 'Своя картинка или GIF (https://…)', avatar: 'Ссылка на аватар (https://…) — пусто = из Discord', frame: 'Рамка аватара', src: 'Ник на speedrun.com', pts: 'Очки', world: 'Мировая таблица', place: 'место', noPts: 'Укажи ник на speedrun.com, чтобы увидеть очки', since: 'На сайте с ', customize: 'Кастомизация', preview: 'Так профиль видят другие', https: 'Ссылка должна начинаться с https://', empty: 'Пока ничего не написано.', records: 'Records', overview: 'Профиль', noRecords: 'Рекорды пока не найдены', title: 'Титул', titleNote: 'Титул выдают администраторы.', role: 'Роль', roleUser: 'Игрок', roleMod: 'Модератор', roleAdmin: 'Администратор', country: 'Страна', noCountry: 'Не указана', more: 'Ещё…', close: 'Закрыть', appearance: 'Оформление', colors: 'Цвета', effects: 'Эффекты', profileTab: 'Профиль', background: 'Подложка профиля', defaultStyle: 'Стандартная', glassStyle: 'Стекло', stickers: 'Стикеры', sticker1: 'Стикер 1 (эмодзи или https://…)', sticker2: 'Стикер 2 (эмодзи или https://…)', nameColor: 'Цвет имени', usernameColor: 'Цвет ника', defaultColor: 'По умолчанию', gradient: 'Свой градиент баннера', from: 'Начальный цвет', to: 'Конечный цвет', angle: 'Угол', animation: 'Анимация карточки', particles: 'Частицы', animNone: 'Без анимации', animPulse: 'Пульсация свечения', animFloat: 'Левитация', animGlitch: 'Глитч', particlesNone: 'Нет частиц', particlesEmbers: 'Искры', particlesDust: 'Пыльца', font: 'Шрифт имени', adminEdit: 'Административное редактирование', adminHint: 'Вы редактируете чужой профиль.', chars: 'символов', select: 'Выбрать', showRecords: 'Показывать рекорды', showRecordsHint: 'Если выключено, рекорды скрыты в профиле для всех.',
-      loading: 'Загрузка профиля…', retry: 'Повторить', noPerm: 'Нет прав на изменение этого профиля', verified: 'Подтверждён', unverified: 'Не подтверждён', verifyBtn: 'Подтвердить аккаунт', verifyCopied: 'Заявка скопирована! Отправь её администратору в Discord (baki_drovosek).', verifyHint: 'У speedrun.com нет OAuth, поэтому владение подтверждает админ. Нажми кнопку и отправь скопированную заявку администратору в Discord.', verifyResetHint: 'При смене ника подтверждение сбрасывается.', verifyAdmin: 'Владение speedrun.com подтверждено', verifyAdminHint: 'Ставь галочку только после проверки, что игрок действительно владеет этим аккаунтом.', srcFound: 'Найден в таблице', srcNotFound: 'В таблице пока не найден — можно сохранить, очки появятся после добавления в рейтинг', srcTaken: 'Этот аккаунт speedrun.com уже привязан к другому профилю', migrationV3: 'Примените supabase_migration_v3.sql в Supabase для привязки speedrun.com.', openRun: 'Открыть забег',
+      loading: 'Загрузка профиля…', retry: 'Повторить', noPerm: 'Нет прав на изменение этого профиля', verified: 'Подтверждён', unverified: 'Не подтверждён', verifyBtn: 'Подтвердить аккаунт', verifyCopied: 'Заявка скопирована! Отправь её администратору в Discord (baki_drovosek).', verifyHint: 'У speedrun.com нет OAuth, поэтому владение подтверждает админ. Нажми кнопку и отправь скопированную заявку администратору в Discord.', verifyResetHint: 'При смене ника подтверждение сбрасывается.', verifyAdmin: 'Владение speedrun.com подтверждено', verifyAdminHint: 'Ставь галочку только после проверки, что игрок действительно владеет этим аккаунтом.', srcFound: 'Найден в таблице', srcNotFound: 'В таблице пока не найден — можно сохранить, очки появятся после добавления в рейтинг', srcTaken: 'Этот аккаунт speedrun.com уже привязан к другому профилю', migrationV3: 'Примените supabase_migration_v3.sql в Supabase для привязки speedrun.com.', socials: 'Соцсети', socialsHint: 'Ссылки на ваши каналы — появятся в профиле рядом со статистикой.', socialBad: 'Неверная ссылка', socialCopied: 'Ник скопирован', migrationV11: 'Не хватает поля соцсетей. Примените supabase_migration_v11.sql в Supabase.', openRun: 'Открыть забег',
     },
     en: {
       login: 'Log in to see your profile', loginBtn: 'Log in with Discord', notFound: 'Profile not found', edit: 'Edit', done: 'Done', save: 'Save', saving: 'Saving…', saved: 'Saved ✓', err: 'Error: ', taken: 'This username is taken', bad: 'Username: 3–24 chars, letters, digits, _ . -', migration: 'New profile fields are missing. Apply supabase_migration.sql in Supabase.', noRow: 'Profile was not found in the database. Log in again via Discord or contact an administrator.',
       name: 'Display name', username: 'Username (in profile link)', bio: 'About me', accent: 'Accent color', banner: 'Banner', bannerUrl: 'Custom image or GIF (https://…)', avatar: 'Avatar link (https://…) — empty = from Discord', frame: 'Avatar frame', src: 'speedrun.com name', pts: 'Points', world: 'World table', place: 'place', noPts: 'Add your speedrun.com name to see points', since: 'Member since ', customize: 'Customization', preview: 'This is how others see you', https: 'Link must start with https://', empty: 'Nothing written yet.', records: 'Records', overview: 'Profile', noRecords: 'No records found yet', title: 'Title', titleNote: 'Titles are granted by administrators.', role: 'Role', roleUser: 'Player', roleMod: 'Moderator', roleAdmin: 'Admin', country: 'Country', noCountry: 'Not set', more: 'More...', close: 'Close', appearance: 'Appearance', colors: 'Colors', effects: 'Effects', profileTab: 'Profile', background: 'Profile background', defaultStyle: 'Default', glassStyle: 'Glass', stickers: 'Stickers', sticker1: 'Sticker 1 (emoji or https://…)', sticker2: 'Sticker 2 (emoji or https://…)', nameColor: 'Display name color', usernameColor: 'Username color', defaultColor: 'Default', gradient: 'Custom banner gradient', from: 'From', to: 'To', angle: 'Angle', animation: 'Card animation', particles: 'Particles', animNone: 'No animation', animPulse: 'Glow pulse', animFloat: 'Levitation', animGlitch: 'Glitch', particlesNone: 'No particles', particlesEmbers: 'Embers', particlesDust: 'Dust', font: 'Display name font', adminEdit: 'Administrative editing', adminHint: 'You are editing another player’s profile.', chars: 'characters', select: 'Select', showRecords: 'Show records', showRecordsHint: 'When off, records are hidden on your profile for everyone.',
-      loading: 'Loading profile…', retry: 'Retry', noPerm: 'You do not have permission to edit this profile', verified: 'Verified', unverified: 'Unverified', verifyBtn: 'Verify account', verifyCopied: 'Request copied! Send it to an administrator on Discord (baki_drovosek).', verifyHint: 'speedrun.com has no OAuth, so an admin verifies ownership. Click the button and send the copied request to an admin on Discord.', verifyResetHint: 'Changing your nickname resets verification.', verifyAdmin: 'speedrun.com ownership verified', verifyAdminHint: 'Check this only after confirming the player owns the speedrun.com account.', srcFound: 'Found on leaderboard', srcNotFound: 'Not on the leaderboard yet — you can save, points will appear once added', srcTaken: 'This speedrun.com account is already linked to another profile', migrationV3: 'Apply supabase_migration_v3.sql in Supabase to enable speedrun.com linking.', openRun: 'Open run'
+      loading: 'Loading profile…', retry: 'Retry', noPerm: 'You do not have permission to edit this profile', verified: 'Verified', unverified: 'Unverified', verifyBtn: 'Verify account', verifyCopied: 'Request copied! Send it to an administrator on Discord (baki_drovosek).', verifyHint: 'speedrun.com has no OAuth, so an admin verifies ownership. Click the button and send the copied request to an admin on Discord.', verifyResetHint: 'Changing your nickname resets verification.', verifyAdmin: 'speedrun.com ownership verified', verifyAdminHint: 'Check this only after confirming the player owns the speedrun.com account.', srcFound: 'Found on leaderboard', srcNotFound: 'Not on the leaderboard yet — you can save, points will appear once added', srcTaken: 'This speedrun.com account is already linked to another profile', migrationV3: 'Apply supabase_migration_v3.sql in Supabase to enable speedrun.com linking.', socials: 'Socials', socialsHint: 'Links to your channels — they appear on the profile next to the stats.', socialBad: 'Invalid link', socialCopied: 'Nickname copied', migrationV11: 'Socials field is missing. Apply supabase_migration_v11.sql in Supabase.', openRun: 'Open run'
     }
   };
   const lang = () => { try { return localStorage.getItem('siteLang') || 'ru'; } catch (e) { return 'ru'; } };
@@ -61,6 +61,152 @@
   const CAT_NAMES = { any: ['Any%', 'Any%'], restricted: ['Any% Restricted', 'Any% Restricted'], rope: ['Rope%', 'Rope%'], nomes: ['All Nomes / Statues', 'All Nomes / Statues'], hundred: ['100%', '100%'], dlc_any: ['Any% All DLC', 'Any% All DLC'], il: ['IL', 'IL'], dlc_il: ['DLC IL', 'DLC IL'] };
   const CAT_ORDER = ['any', 'restricted', 'rope', 'nomes', 'hundred', 'dlc_any', 'il', 'dlc_il'];
 
+  /* Соцсети: id, пример для placeholder, подсказка по форматам, иконка */
+  const SOCIALS = [
+    {
+      id: 'twitch', label: 'Twitch', ph: 'twitch.tv/nick',
+      hint: { ru: 'twitch.tv/nick · player.twitch.tv/?channel=nick', en: 'twitch.tv/nick · player.twitch.tv/?channel=nick' },
+      icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>'
+    },
+    {
+      id: 'youtube', label: 'YouTube', ph: 'youtube.com/@nick',
+      hint: { ru: 'youtube.com/@nick · /c/nick · /user/nick · /channel/UC…', en: 'youtube.com/@nick · /c/nick · /user/nick · /channel/UC…' },
+      icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4L15.8 12z"/></svg>'
+    },
+    {
+      id: 'bilibili', label: 'BiliBili', ph: 'space.bilibili.com/12345',
+      hint: { ru: 'space.bilibili.com/12345 · bilibili.com/space/12345', en: 'space.bilibili.com/12345 · bilibili.com/space/12345' },
+      icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2 10 4.5h4L16.5 2 18 3.5 16.5 5H20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.5L6 3.5zM7 9.5a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1zm9 0a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1z"/></svg>'
+    },
+    {
+      id: 'discord', label: 'Discord', copy: true, ph: 'nick или nick#0000',
+      hint: { ru: 'Ник, а не ссылка — по клику копируется', en: 'Nickname, not a link — click to copy' },
+      icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>'
+    }
+  ];
+  /* Приводит ввод к каноническому виду; null — неверная ссылка, '' — пусто */
+  const TWITCH_RESERVED = new Set(['videos', 'directory', 'search', 'settings', 'subscriptions', 'inventory', 'drops', 'wallet', 'turbo', 'friends', 'jobs', 'downloads', 'store', 'p', 'login', 'signup', 'about', 'privacy', 'terms']);
+  const twitchUrl = (nick) => (TWITCH_RESERVED.has(nick) ? null : 'https://twitch.tv/' + nick);
+
+  function parseSocial(id, raw) {
+    const s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    if (id === 'twitch') {
+      let m = s.match(/^(?:https?:\/\/)?(?:[a-z0-9-]+\.)?twitch\.tv\/\?(?:[^#]*?&)?channel=([a-z0-9_]{3,25})/i);
+      if (m) return twitchUrl(m[1].toLowerCase());
+      m = s.match(/^(?:https?:\/\/)?(?:www\.|m\.)?twitch\.tv\/(?:tv\/)?([a-z0-9_]{3,25})(?:[/?#].*)?$/i);
+      if (m) return twitchUrl(m[1].toLowerCase());
+      m = s.match(/^@?([a-z0-9_]{3,25})$/i);
+      return m ? twitchUrl(m[1].toLowerCase()) : null;
+    }
+    if (id === 'youtube') {
+      let m = s.match(/^@([a-z0-9._-]{3,30})$/i);
+      if (m) return 'https://www.youtube.com/@' + m[1];
+      m = s.match(/^(?:https?:\/\/)?(?:www\.|m\.)?youtube\.com\/(?:@([a-z0-9._-]{3,30})|c\/([a-z0-9._-]{2,60})|user\/([a-z0-9._-]{2,60})|channel\/(UC[a-z0-9_-]{10,30}))\/?(?:[?#].*)?$/i);
+      if (!m) return null;
+      if (m[1]) return 'https://www.youtube.com/@' + m[1];
+      if (m[2]) return 'https://www.youtube.com/c/' + m[2];
+      if (m[3]) return 'https://www.youtube.com/user/' + m[3];
+      return 'https://www.youtube.com/channel/' + m[4];
+    }
+    if (id === 'bilibili') {
+      let m = s.match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:space\.)?bilibili\.com\/(?:space\/)?(\d{3,20})\/?(?:[?#].*)?$/i);
+      if (m) return 'https://space.bilibili.com/' + m[1];
+      m = s.match(/^(\d{3,20})$/);
+      return m ? 'https://space.bilibili.com/' + m[1] : null;
+    }
+    if (id === 'discord') {
+      if (/^https?:\/\//i.test(s) || /discord\.(gg|com|io)/i.test(s)) return null;
+      const nick = s.replace(/^@/, '');
+      return /^[a-z0-9._-]{2,32}(?:#\d{4})?$/i.test(nick) ? nick : null;
+    }
+    return null;
+  }
+
+  function socialText(id, value) {
+    if (id === 'discord') return value;
+    try { const u = new URL(value); return (u.hostname + u.pathname).replace(/\/$/, ''); } catch (e) { return value; }
+  }
+
+  /* Подсказка в body: не обрезается overflow карточки */
+  let socialTipEl = null;
+  function socialTip() {
+    if (!socialTipEl) {
+      socialTipEl = el('div', 'pf-social-tip');
+      socialTipEl.setAttribute('role', 'tooltip');
+      document.body.append(socialTipEl);
+    }
+    return socialTipEl;
+  }
+  function showSocialTip(node, text) {
+    const tip = socialTip();
+    tip.textContent = text;
+    tip.classList.add('show');
+    const r = node.getBoundingClientRect();
+    tip.style.visibility = 'hidden';
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let top = r.top - th - 10;
+    if (top < 8) top = r.bottom + 10;
+    let left = r.left + r.width / 2 - tw / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - tw - 8));
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+    tip.style.visibility = '';
+  }
+  function hideSocialTip() { if (socialTipEl) socialTipEl.classList.remove('show'); }
+  document.addEventListener('scroll', hideSocialTip, true);
+  window.addEventListener('resize', hideSocialTip);
+
+  /* Блок соцсетей в карточке: показываем только валидные значения */
+  function socialsBlock(p) {
+    const data = p && p.socials && typeof p.socials === 'object' ? p.socials : null;
+    if (!data) return null;
+    const items = SOCIALS.map((s) => ({ s, v: parseSocial(s.id, data[s.id]) })).filter((x) => x.v);
+    if (!items.length) return null;
+    const box = el('div', 'pf-socials');
+    box.append(el('span', 'pf-socials-title', tr('socials')));
+    const row = el('div', 'pf-socials-row');
+    items.forEach(({ s, v }) => {
+      let node;
+      if (s.copy) { node = el('button', 'pf-social'); node.type = 'button'; }
+      else { node = el('a', 'pf-social'); node.href = v; node.target = '_blank'; node.rel = 'noopener noreferrer'; }
+      const label = s.label + ' · ' + socialText(s.id, v);
+      node.setAttribute('aria-label', label);
+      node.dataset.tip = label;
+      node.innerHTML = s.icon;
+      node.addEventListener('mouseenter', () => showSocialTip(node, node.dataset.tip));
+      node.addEventListener('mouseleave', hideSocialTip);
+      node.addEventListener('focus', () => showSocialTip(node, node.dataset.tip));
+      node.addEventListener('blur', hideSocialTip);
+      if (s.copy) {
+        let timer = null;
+        const copy = () => {
+          const done = () => {
+            node.classList.add('copied');
+            node.dataset.tip = tr('socialCopied');
+            showSocialTip(node, node.dataset.tip);
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              node.classList.remove('copied');
+              node.dataset.tip = label;
+              if (socialTipEl && socialTipEl.classList.contains('show')) showSocialTip(node, label);
+            }, 1600);
+          };
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done).catch(() => {});
+            else done();
+          } catch (e) {}
+        };
+        node.addEventListener('mouseenter', copy);
+        node.addEventListener('focus', copy);
+        node.addEventListener('click', copy);
+      }
+      row.append(node);
+    });
+    box.append(row);
+    return box;
+  }
+
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const httpsUrl = (s) => typeof s === 'string' && /^https:\/\/[^\s"'<>]+$/i.test(s);
   const hex = (s, fallback = '#f2c230') => (/^#[0-9a-fA-F]{6}$/.test(s || '') ? s : fallback);
@@ -81,7 +227,7 @@
   function canModerate() { return !!(me && own && isAdminProfile(own)); }
   function canEditShown() { return !!(me && own && shown && (own.id === shown.id || isAdminProfile(own))); }
   function defaultDraft(p) {
-    return { display_name: p.display_name || '', username: p.username || '', bio: p.bio || '', src_name: p.src_name || '', src_id: p.src_id || '', src_verified: !!p.src_verified, title: p.title || '', role: p.role || 'user', country_code: p.country_code || '', accent: p.accent || '#f2c230', banner_preset: p.banner_preset || 'dark', banner_url: p.banner_url || '', avatar_url: p.avatar_url || '', frame: p.frame || 'none', card_style: p.card_style || 'default', banner_gradient: p.banner_gradient || null, name_color: p.name_color || '', username_color: p.username_color || '', display_font: p.display_font || 'oswald', show_records: p.show_records !== false, sticker_1: p.sticker_1 || '', sticker_2: p.sticker_2 || '', profile_animation: p.profile_animation || 'none', particle_effect: p.particle_effect || 'none' };
+    return { display_name: p.display_name || '', username: p.username || '', bio: p.bio || '', src_name: p.src_name || '', src_id: p.src_id || '', src_verified: !!p.src_verified, title: p.title || '', role: p.role || 'user', country_code: p.country_code || '', accent: p.accent || '#f2c230', banner_preset: p.banner_preset || 'dark', banner_url: p.banner_url || '', avatar_url: p.avatar_url || '', frame: p.frame || 'none', card_style: p.card_style || 'default', banner_gradient: p.banner_gradient || null, name_color: p.name_color || '', username_color: p.username_color || '', display_font: p.display_font || 'oswald', show_records: p.show_records !== false, sticker_1: p.sticker_1 || '', sticker_2: p.sticker_2 || '', profile_animation: p.profile_animation || 'none', particle_effect: p.particle_effect || 'none', socials: (p.socials && typeof p.socials === 'object' && !Array.isArray(p.socials)) ? { ...p.socials } : {} };
   }
   function gradientCss(g) { return g && hex(g.from, '') && hex(g.to, '') ? `linear-gradient(${Number(g.angle) || 135}deg, ${hex(g.from)}, ${hex(g.to)})` : bannerById('dark').css; }
   function bannerCss(p) { const d = defaultDraft(p); return d.banner_preset === 'custom' ? gradientCss(d.banner_gradient) : bannerById(d.banner_preset).css; }
@@ -184,6 +330,8 @@
     }
     overview.append(st);
     if (p.created_at) overview.append(el('p', 'pf-since', tr('since') + new Date(p.created_at).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ru-RU')));
+    const socBlock = socialsBlock(p);
+    if (socBlock) { overview.append(socBlock); overview.classList.add('has-socials'); }
 
     const records = el('div', 'pf-pane-records'); records.hidden = d.show_records === false; records.append(el('h3', 'pf-section-title', tr('records')));
     const list = el('div', 'pf-records');
@@ -279,6 +427,35 @@
       const sel = el('select'); COUNTRIES.forEach(([code, name]) => { const o = el('option', null, code ? `${code} — ${name}` : tr('noCountry')); o.value = code; sel.append(o); }); sel.value = draft.country_code || ''; sel.addEventListener('change', () => { draft.country_code = sel.value; refreshPreview(); }); pane.append(field(tr('country'), sel));
       const sw = el('label', 'pf-switch'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = draft.show_records !== false; cb.addEventListener('change', () => { draft.show_records = cb.checked; refreshPreview(); });
       const tx = el('span', 'pf-switch-text'); tx.append(el('b', null, tr('showRecords')), el('small', null, tr('showRecordsHint'))); sw.append(cb, el('span', 'pf-switch-track'), tx); pane.append(sw);
+
+      const socBox = el('div', 'pf-socials-edit');
+      socBox.append(el('h3', 'pf-socials-edit-title', tr('socials')));
+      socBox.append(el('p', 'pf-hint', tr('socialsHint')));
+      SOCIALS.forEach((s) => {
+        const input = el('input');
+        input.type = 'text';
+        input.maxLength = 120;
+        input.placeholder = s.ph;
+        input.value = (draft.socials && draft.socials[s.id]) || '';
+        const note = el('small', 'pf-social-note');
+        const sync = () => {
+          const raw = input.value.trim();
+          if (!draft.socials) draft.socials = {};
+          draft.socials[s.id] = raw;
+          const norm = parseSocial(s.id, raw);
+          const bad = !!raw && !norm;
+          input.classList.toggle('invalid', bad);
+          note.classList.toggle('bad', bad);
+          note.textContent = bad ? tr('socialBad') : (norm ? '✓ ' + (s.copy ? norm : socialText(s.id, norm)) : (s.hint[lang()] || ''));
+          refreshPreview();
+        };
+        input.addEventListener('input', sync);
+        note.textContent = s.hint[lang()] || '';
+        const f = field(s.label, input);
+        f.append(note);
+        socBox.append(f);
+      });
+      pane.append(socBox);
     }
 
     if (editTab === 'appearance') {
@@ -373,6 +550,15 @@
     const srcChanged = normId(newSrcName) !== normId(target.src_name);
     const hit = boardRowFor(newSrcName);
     const patch = { username: d.username, display_name: cleanText(d.display_name, 40) || null, bio: cleanText(d.bio, 500) || null, src_name: newSrcName, src_id: newSrcName ? (hit && hit.sid ? hit.sid : (srcChanged ? null : target.src_id || null)) : null, src_verified: srcChanged ? false : !!target.src_verified, country_code: d.country_code || null, accent: hex(d.accent), banner_preset: d.banner_preset === 'custom' || BANNERS.some((b) => b.id === d.banner_preset) ? d.banner_preset : 'dark', frame: frameById(d.frame).id, card_style: d.card_style === 'glass' ? 'glass' : 'default', banner_url: d.banner_url || null, avatar_url: d.avatar_url || null, banner_gradient: d.banner_preset === 'custom' ? (d.banner_gradient || null) : null, name_color: d.name_color ? hex(d.name_color, '#f0f1f4') : null, username_color: d.username_color ? hex(d.username_color, '#a3a8b3') : null, display_font: fontById(d.display_font).id, show_records: d.show_records !== false, sticker_1: normSticker(cleanText(d.sticker_1, 300)) || null, sticker_2: normSticker(cleanText(d.sticker_2, 300)) || null, profile_animation: ANIMATIONS.some((a) => a.id === d.profile_animation) ? d.profile_animation : 'none', particle_effect: PARTICLES.some((p) => p.id === d.particle_effect) ? d.particle_effect : 'none' };
+    const socials = {};
+    for (const s of SOCIALS) {
+      const raw = String((d.socials && d.socials[s.id]) || '').trim();
+      if (!raw) continue;
+      const norm = parseSocial(s.id, raw);
+      if (!norm) { msg.textContent = tr('socialBad') + ' — ' + s.label; return; }
+      socials[s.id] = norm;
+    }
+    patch.socials = socials;
     if (canModerate()) { patch.title = cleanText(d.title, 48) || null; patch.role = ['user', 'mod', 'admin'].includes(d.role) ? d.role : 'user'; if (!srcChanged) patch.src_verified = d.src_verified === true; }
     shown = { ...shown, ...patch };
     if (own && own.id === target.id) { own = { ...own, ...patch }; if (window.LNAuth) window.LNAuth.setProfile(own); }
@@ -385,7 +571,7 @@
       shown = target;
       if (own && own.id === target.id) { own = { ...target }; if (window.LNAuth) window.LNAuth.setProfile(own); }
       const m = (error && error.message) || '';
-      notice = !error ? tr('noPerm') : (/src_id|src_verified/i.test(m) ? tr('migrationV3') : (/column|schema|find column/i.test(m) ? tr('migration') : (error.code === '23505' ? (/profiles_src_id_key|src_id/i.test(m) ? tr('srcTaken') : tr('taken')) : tr('err') + m)));
+      notice = !error ? tr('noPerm') : (/socials/i.test(m) ? tr('migrationV11') : (/src_id|src_verified/i.test(m) ? tr('migrationV3') : (/column|schema|find column/i.test(m) ? tr('migration') : (error.code === '23505' ? (/profiles_src_id_key|src_id/i.test(m) ? tr('srcTaken') : tr('taken')) : tr('err') + m))));
       render(false, true);
     }
   }
