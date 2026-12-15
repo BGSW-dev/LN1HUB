@@ -130,7 +130,7 @@
 .nw-modal-close { border-radius: var(--radius-sm); }
 .nw-modal-body { gap: 18px; padding: 24px 28px 28px; }
 .nw-hero-img { border-radius: var(--radius-sm); }
-.nw-reader-p { font-size: 1rem; line-height: 1.8; }
+.nw-reader-p { display: block; margin: 0; font-size: 1.02rem; line-height: 1.8; color: #e2e5eb; white-space: pre-line; }
 .nw-extra-grid img { border-radius: var(--radius-sm); }
 .nw-links-box { border-left: 2px solid var(--accent-line); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .nw-mini-btn { border-radius: 6px; }

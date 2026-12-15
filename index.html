@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="preload" href="supabase.min.js?v=101" as="script">
-  <link rel="stylesheet" href="styles.css?v=101">
+  <link rel="preload" href="supabase.min.js?v=102" as="script">
+  <link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body>
 
@@ -53,9 +53,25 @@
         <img src="img/kb/ln1-logo.png" class="hero-logo" alt="Little Nightmares">
         <h1 class="hero-title">Little Nightmares</h1>
         <div class="hero-subtitle">Speedrunning Hub</div>
-        <div class="hero-actions">
-          <a href="leaderboard.html" class="btn-primary"><span data-i18n="nav_lb">Лидерборд</span><span aria-hidden="true">→</span></a>
-          <a href="kb.html" class="btn-secondary"><span data-i18n="nav_kb">База Знаний</span><span aria-hidden="true">→</span></a>
+        <div class="hero-plates">
+          <a href="leaderboard.html" class="hero-plate" style="--plate-img: url('img/kb/guides.jpg')">
+            <span class="hero-plate-shade"></span>
+            <span class="hero-plate-body">
+              <span class="hero-plate-kicker">Speedrun.com</span>
+              <span class="hero-plate-title" data-i18n="nav_lb">Лидерборд</span>
+              <span class="hero-plate-desc" data-i18n="nav_lb_desc">Места и очки игроков</span>
+            </span>
+            <span class="hero-plate-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="kb.html" class="hero-plate" style="--plate-img: url('img/kb/terms.jpg')">
+            <span class="hero-plate-shade"></span>
+            <span class="hero-plate-body">
+              <span class="hero-plate-kicker">Guides · Files · Terms</span>
+              <span class="hero-plate-title" data-i18n="nav_kb">База Знаний</span>
+              <span class="hero-plate-desc" data-i18n="home_card_kb">Термины, гайды и полезные файлы</span>
+            </span>
+            <span class="hero-plate-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
         </div>
       </div>
     </section>
@@ -143,13 +159,13 @@
     </div>
   </dialog>
 
-  <script src="data.js?v=101"></script>
-  <script src="world_data.js?v=101"></script>
-  <script src="ru_data.js?v=101"></script>
-  <script src="i18n.js?v=101"></script>
-  <script src="shared.js?v=101"></script>
-  <script src="auth.js?v=101"></script>
-  <script src="app.js?v=101"></script>
-  <script src="search.js?v=101"></script>
+  <script src="data.js?v=102"></script>
+  <script src="world_data.js?v=102"></script>
+  <script src="ru_data.js?v=102"></script>
+  <script src="i18n.js?v=102"></script>
+  <script src="shared.js?v=102"></script>
+  <script src="auth.js?v=102"></script>
+  <script src="app.js?v=102"></script>
+  <script src="search.js?v=102"></script>
 </body>
 </html>

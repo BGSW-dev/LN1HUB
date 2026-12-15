@@ -124,9 +124,10 @@
 .hf-page { max-width: 1440px; padding: 56px 48px 80px; }
 .hf-hero { align-items: center; margin-bottom: 56px; text-align: center; }
 .hf-hero-logo { width: 126px; margin: 0 auto 20px; opacity: 0.9; }
-.hf-hero-title { align-items: center; font-weight: 500; letter-spacing: 0.02em; }
-.hf-hero-title > span:first-child, .hf-hero-title > span:last-child { font-size: clamp(3.4rem, 6vw, 5.8rem); line-height: 0.98; }
-.hf-hero-of { margin: 10px 0; font-size: 0.9rem; letter-spacing: 0.4em; }
+.hf-hero-title { align-items: center; font-weight: 500; letter-spacing: 0.04em; }
+.hf-hero-title > span { display: block; text-align: center; }
+.hf-hero-title > span:first-child, .hf-hero-title > span:last-child { font-size: clamp(3.4rem, 6vw, 5.8rem); line-height: 0.98; margin-right: -0.04em; }
+.hf-hero-of { margin: 10px 0; margin-right: -0.4em; font-size: 0.9rem; letter-spacing: 0.4em; }
 .hf-add-btn { top: auto; bottom: 4px; border-radius: var(--radius-sm); }
 .hf-years { gap: 76px; }
 .hf-row { gap: 7px; height: 570px; padding-top: 56px; }

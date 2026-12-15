@@ -101,7 +101,11 @@
 @media (max-width: 700px) { #lbn-co-tabs .lbn-tab { padding: 10px 8px; } }
 
 
+.lbn-grid { transition: grid-template-columns 0.45s var(--ease); }
 .lbn-grid[data-open="co"] { grid-template-columns: 84px minmax(0, 1fr); }
+.lbn-panel.lbn-enter .lbn-head, .lbn-panel.lbn-enter .lbn-tabs, .lbn-panel.lbn-enter .lbn-board, .lbn-panel.lbn-enter .lbn-more { animation: lbnSwapIn 0.45s var(--ease) both; }
+.lbn-panel.lbn-enter .lbn-rows .lbn-row { animation: lbnRow 0.45s var(--ease) calc(var(--i, 0) * 0.05s) backwards !important; }
+@keyframes lbnSwapIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
 .lbn-panel { min-width: 0; overflow: hidden; position: relative; }
 .lbn-strip { display: none; }
 .lbn-panel.collapsed { padding: 0; }
