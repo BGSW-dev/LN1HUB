@@ -233,7 +233,7 @@ img, svg { display: block; }
 .btn-primary:hover { background: #f0f1f4; border-color: #f0f1f4; transform: translateY(-2px); }
 .btn-secondary { color: var(--text); background: rgba(14, 15, 18, 0.5); border-color: var(--border-strong); }
 .btn-secondary:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-.home-plates-bottom { margin-top: 20px; }
+.home-plates-bottom { margin-top: -30px; margin-bottom: 36px; }
 .dashboard { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr); gap: 14px; width: min(100%, var(--content)); margin: 0 auto; padding: 14px 32px 72px; }
 .dash-panel { min-width: 0; padding: 28px; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); backdrop-filter: blur(12px); }
 .dash-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
