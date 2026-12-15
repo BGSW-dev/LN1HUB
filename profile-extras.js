@@ -87,7 +87,7 @@
         check: (c) => ({ on: c.hasWR }) },
       { id: 'ex_wr', group: 'special', icon: ICONS.exwr, glow: false,
         ru: ['Экс-рекорд', 'Иметь бывший мировой рекорд'], en: ['Former Champion', 'Hold a former World Record'],
-        check: (c) => ({ on: c.hasExWR }) },
+        check: (c) => ({ on: c.st.exwr === true || c.hasExWR }) },
       { id: 'almost_wr', group: 'special', icon: ICONS.heart, glow: false,
         ru: ['Ты всё равно был невероятен', 'Отстать от мирового рекорда на 2% и меньше'], en: ['Still Incredible', 'Finish within 2% of the World Record'],
         check: (c) => ({ on: c.within2pct }) },
@@ -96,16 +96,16 @@
         check: (c) => ({ on: c.exactMinute }) },
       { id: 'mario', group: 'special', icon: ICONS.bolt, glow: true,
         ru: ['Мы в Марио?', 'Обогнать мировой рекорд на 10 миллисекунд и меньше'], en: ['Are We in Mario?', 'Beat a World Record by 10 milliseconds or less'],
-        check: () => ({ on: false, note: '0 / 1' }) },
+        check: (c) => ({ on: c.st.mario === true }) },
       { id: 'duelist', group: 'special', icon: ICONS.sword, glow: false,
         ru: ['Дуэлянт', '3 раза побить мировой рекорд одного и того же игрока'], en: ['Duelist', 'Beat the same player\'s World Record 3 times'],
-        check: () => ({ on: false, note: '0 / 3' }) },
+        check: (c) => ({ on: (c.st.duels || 0) >= 3, cur: c.st.duels || 0, max: 3 }) },
       { id: 'era', group: 'special', icon: ICONS.crown, glow: true,
         ru: ['Эра', 'Иметь 10 мировых рекордов одновременно'], en: ['Era', 'Hold 10 World Records simultaneously'],
-        check: () => ({ on: false, note: '0 / 10' }) },
+        check: (c) => ({ on: (c.st.era || 0) >= 10, cur: c.st.era || 0, max: 10 }) },
       { id: 'wr_3y', group: 'special', icon: ICONS.crown, glow: true, softGlow: true,
         ru: ['Непобедимый', 'Держать мировой рекорд более 3 лет'], en: ['Invincible', 'Hold a World Record for over 3 years'],
-        check: () => ({ on: false, note: '0 / 3y' }) },
+        check: (c) => ({ on: c.st.wr3y === true }) },
       { id: 'christmas', group: 'special', icon: ICONS.gift, glow: false,
         ru: ['Merry Christmas!', 'Совершить забег 31 декабря или 1 января'], en: ['Merry Christmas!', 'Complete a run on Dec 31 or Jan 1'],
         check: (c) => ({ on: c.christmas }) },
@@ -114,7 +114,7 @@
         check: (c) => ({ on: c.aug28 }) },
       { id: 'judge', group: 'special', icon: ICONS.gavel, glow: true,
         ru: ['Судья', 'Проверить 20 и более забегов на speedrun.com'], en: ['Judge', 'Verify 20 or more runs on speedrun.com'],
-        check: () => ({ on: false, note: '0 / 20' }) },
+        check: (c) => ({ on: (c.st.verifier || 0) >= 20, cur: c.st.verifier || 0, max: 20 }) },
       { id: 'tourist', group: 'special', icon: ICONS.tourist, glow: false,
         ru: ['Турист', 'Пройти 3+ категории, не попав в топ-15 ни в одной'], en: ['Tourist', 'Finish 3+ categories without placing Top 15 in any'],
         check: (c) => ({ on: c.tourist }) },
@@ -123,7 +123,7 @@
         check: (c) => ({ on: c.secondAll }) },
       { id: 'elusive', group: 'special', icon: ICONS.bolt, glow: true,
         ru: ['Неуловимый', '10 забегов в The Kitchen быстрее 7:00 (все 10)'], en: ['Elusive', '10 runs in The Kitchen under 7:00 (all 10)'],
-        check: (c) => ({ on: false, cur: c.counts['il:The Kitchen'] || 0, max: 10, note: `${c.counts['il:The Kitchen'] || 0} / 10` }) },
+        check: (c) => ({ on: (c.st.kitchen7 || 0) >= 10, cur: c.st.kitchen7 || 0, max: 10 }) },
 
       { id: 'first_run', group: 'runs', icon: ICONS.flag, glow: false,
         ru: ['Начало', 'Завершить свой первый забег'], en: ['The Beginning', 'Complete your first run'],
@@ -166,7 +166,7 @@
         check: (c) => ({ on: c.maxCatRuns > 50, cur: c.maxCatRuns, max: 51 }) },
       { id: 'march', group: 'runs', icon: ICONS.run, glow: false,
         ru: ['Марш-бросок', 'Завершить 5 забегов за один день'], en: ['Forced March', 'Complete 5 runs in a single day'],
-        check: () => ({ on: false, note: '0 / 5' }) },
+        check: (c) => ({ on: (c.st.day5 || 0) >= 5, cur: c.st.day5 || 0, max: 5 }) },
     ];
   }
 
@@ -217,6 +217,7 @@
 
     return {
       p, worldRow, place, hist, counts,
+      st: (sid && window.HISTORY_STATS && window.HISTORY_STATS[sid]) || {},
       totalRuns: Object.values(counts).reduce((s, v) => s + v, 0),
       catCount: Object.values(counts).filter(v => v > 0).length,
       maxCatRuns: Math.max(0, ...Object.values(counts)),
@@ -307,9 +308,14 @@
     }
     const list = evaluated(buildContext(p));
     const earned = list.filter(a => a.on).length;
-    const section = (grp, title) => `
-      <h4 class="pfe-ach-grp">${esc(title)}</h4>
-      <div class="pfe-ach-grid modal">${list.filter(a => a.group === grp).map(a => achTile(a, true)).join('')}</div>`;
+    const section = (grp, title) => {
+      const items = list.filter(a => a.group === grp);
+      if (!items.length) return '';
+      return `<section class="pfe-ach-section">
+        <h4 class="pfe-ach-grp">${esc(title)}</h4>
+        <div class="pfe-ach-grid modal">${items.map(a => achTile(a, true)).join('')}</div>
+      </section>`;
+    };
     modal.innerHTML = `
       <div class="pfe-ach-modal-head">
         <h3>${esc(tr('showAll'))}</h3>
@@ -322,6 +328,8 @@
       </div>`;
     modal.querySelector('.pfe-ach-close').addEventListener('click', () => modal.close());
     modal.showModal();
+    const body = modal.querySelector('.pfe-ach-modal-body');
+    if (body) body.scrollTop = 0;
   }
 
   function renderRecent(slot, p) {

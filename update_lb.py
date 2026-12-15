@@ -123,6 +123,38 @@ def fetch_all_runs(cat_id=None, level_id=None):
 
     return all_runs
 
+def fetch_examiner_counts():
+    """Сколько забегов игры проверил каждый модератор (для достижения «Судья»).
+
+    В объекте run speedrun.com не отдаёт поле examiner, поэтому считаем через
+    фильтр runs?examiner=<user>&game=<game>&status=verified. Список кандидатов
+    берём из moderators игры — проверять забеги может только модерация.
+    Ошибки не роняют снапшот: статистика достижений просто останется нулевой.
+    """
+    try:
+        game = fetch_api(f"games/{GAME_ID}")
+        moderators = list((game or {}).get("moderators", {}).keys())
+    except RuntimeError as e:
+        print(f"  [!] Модераторы не загрузились: {e}")
+        return {}
+
+    counts = {}
+    for uid in moderators:
+        total = 0
+        offset = 0
+        try:
+            for _ in range(50):
+                data = fetch_api(f"runs?game={GAME_ID}&examiner={uid}&status=verified&max=200&offset={offset}")
+                total += len(data)
+                if len(data) < 200:
+                    break
+                offset += 200
+        except RuntimeError as e:
+            print(f"  [!] Проверки модератора {uid} не загрузились: {e}")
+            continue
+        counts[uid] = total
+    return counts
+
 def rank_best(best):
     """best: key -> (t, avatar, extra).
 
@@ -159,6 +191,39 @@ def add_points(players, key, name, avatar, pts, category, place=None, label=None
         d["avatar"] = avatar
 
 import bisect
+from datetime import datetime, timezone, timedelta
+
+def build_wr_stats(wr_runs):
+    now = datetime.now(timezone.utc)
+    cutoff_3y = (now - timedelta(days=3 * 365.25)).isoformat().replace("+00:00", "Z")
+    duels = {}
+    mario = set()
+    ex_wr = set()
+    current_wr = {}
+    wr_3y = set()
+
+    for entries in wr_runs.values():
+        entries.sort(key=lambda e: e[0])
+        holder = None
+        holder_ts = None
+        wr_t = float("inf")
+        for ts, t, sid in entries:
+            if t < wr_t - 1e-6:
+                if holder is not None and sid != holder:
+                    d = duels.setdefault(sid, {})
+                    d[holder] = d.get(holder, 0) + 1
+                    if 0 < wr_t - t <= 0.0101:
+                        mario.add(sid)
+                    ex_wr.add(holder)
+                holder = sid
+                holder_ts = ts
+                wr_t = t
+        if holder is not None:
+            current_wr[holder] = current_wr.get(holder, 0) + 1
+            if holder_ts and holder_ts < cutoff_3y:
+                wr_3y.add(holder)
+
+    return duels, mario, ex_wr, current_wr, wr_3y
 
 def build_history(raw, wr_runs):
     wr_timeline = {}
@@ -167,7 +232,7 @@ def build_history(raw, wr_runs):
         ts_list = []
         best_list = []
         cur = float("inf")
-        for ts, t in entries:
+        for ts, t, _sid in entries:
             if t < cur: cur = t
             ts_list.append(ts)
             best_list.append(cur)
@@ -196,11 +261,11 @@ def build_history(raw, wr_runs):
             out[sid] = player_h
     return out
 
-def process_runs(runs, category, players, cplayers, label=None, history=None, wr_runs=None, counts=None, seen=None):
-    _process(runs, category, players, False, label, history, wr_runs, counts, seen)
+def process_runs(runs, category, players, cplayers, label=None, history=None, wr_runs=None, counts=None, seen=None, extra_stats=None):
+    _process(runs, category, players, False, label, history, wr_runs, counts, seen, extra_stats)
     _process(runs, category, cplayers, True, label)
 
-def _process(runs, category, target, console, label=None, history=None, wr_runs=None, counts=None, seen=None):
+def _process(runs, category, target, console, label=None, history=None, wr_runs=None, counts=None, seen=None, extra_stats=None):
     best = {}
     names = {}
     ckey = CAT_KEYS.get(category, category)
@@ -243,6 +308,13 @@ def _process(runs, category, target, console, label=None, history=None, wr_runs=
                 seen.add(dedupe)
                 cat_counts = counts.setdefault(key, {})
                 cat_counts[hkey] = cat_counts.get(hkey, 0) + 1
+                if extra_stats is not None:
+                    day = run.get("date")
+                    if day:
+                        days = extra_stats["day_counts"].setdefault(key, {})
+                        days[day] = days.get(day, 0) + 1
+                    if hkey == "il:The Kitchen" and float(t) < 420:
+                        extra_stats["kitchen7"][key] = extra_stats["kitchen7"].get(key, 0) + 1
 
         links = (run.get("videos") or {}).get("links") or []
         video = (links[0].get("uri") if links and isinstance(links[0], dict) else "") or ""
@@ -257,7 +329,7 @@ def _process(runs, category, target, console, label=None, history=None, wr_runs=
                 sort_ts = ts if "T" in ts else ts + "T00:00:00Z"
                 history.setdefault(key, {}).setdefault(hkey, []).append((sort_ts, float(t), run.get("id") or ""))
                 if wr_runs is not None:
-                    wr_runs.setdefault(hkey, []).append((sort_ts, float(t)))
+                    wr_runs.setdefault(hkey, []).append((sort_ts, float(t), key))
 
     for key, place, t, avatar, extra in rank_best(best):
         pts = calc_pts(place, category)
@@ -285,13 +357,12 @@ def main():
     raw_history = {}
     raw_wr_runs = {}
     raw_counts = {}
+    raw_extra = {"day_counts": {}, "kitchen7": {}}
     seen_runs = set()
 
-    # Данные профиля (история рекордов + счётчики забегов) собираются только
-    # из основного ПК-среза, ровно как и график активности.
     def process_pc(runs, category, label=None):
         process_runs(runs, category, players, cplayers, label,
-                     raw_history, raw_wr_runs, raw_counts, seen_runs)
+                     raw_history, raw_wr_runs, raw_counts, seen_runs, raw_extra)
 
     print("\n--- Сбор данных ---")
     print("Main Any%...")
@@ -347,6 +418,22 @@ def main():
     if len(result_world) < MIN_WORLD_PLAYERS:
         raise RuntimeError(f"Подозрительно мало игроков ({len(result_world)} < {MIN_WORLD_PLAYERS}) — snapshot не опубликован")
 
+    duels, mario, ex_wr, current_wr, wr_3y = build_wr_stats(raw_wr_runs)
+    verifier = fetch_examiner_counts()
+    all_sids = set(players.keys()) | set(current_wr.keys()) | set(raw_counts.keys()) | set(verifier.keys())
+    history_stats = {}
+    for sid in all_sids:
+        history_stats[sid] = {
+            "day5": max(raw_extra["day_counts"].get(sid, {}).values(), default=0),
+            "kitchen7": raw_extra["kitchen7"].get(sid, 0),
+            "era": current_wr.get(sid, 0),
+            "duels": max(duels.get(sid, {}).values(), default=0),
+            "mario": sid in mario,
+            "exwr": sid in ex_wr,
+            "wr3y": sid in wr_3y,
+            "verifier": verifier.get(sid, 0),
+        }
+
     meta = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
 
     write_js("world_data.js", [("LB_META", meta), ("WORLD_DATA", result_world)])
@@ -357,10 +444,15 @@ def main():
         json.dump(build_history(raw_history, raw_wr_runs), f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\nwindow.HISTORY_COUNTS = ")
         json.dump(raw_counts, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\nwindow.HISTORY_STATS = ")
+        json.dump(history_stats, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
 
     total_runs = sum(sum(c.values()) for c in raw_counts.values())
     print(f"Забегов в статистике профилей: {total_runs} у {len(raw_counts)} игроков")
+    print(f"Достижения: экс-рекордсменов {sum(1 for s in history_stats.values() if s['exwr'])}, "
+          f"с 10+ WR одновременно {sum(1 for s in history_stats.values() if s['era'] >= 10)}, "
+          f"судей (20+ проверок) {sum(1 for s in history_stats.values() if s['verifier'] >= 20)}")
 
     print(f"Консольных игроков: {len(result_console)}")
     print(f"\n✅ Готово! Мировых игроков: {len(result_world)}. Русских игроков: {len(result_ru)}")
