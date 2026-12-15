@@ -159,9 +159,7 @@
     if (!data) return null;
     const items = SOCIALS.map((s) => ({ s, v: parseSocial(s.id, data[s.id]) })).filter((x) => x.v);
     if (!items.length) return null;
-    const box = el('div', 'pf-stat pf-socials');
-    box.append(el('span', 'pf-stat-l', tr('socials')));
-    const row = el('div', 'pf-socials-row');
+    const box = el('div', 'pf-socials');
     items.forEach(({ s, v }) => {
       let node;
       if (s.copy) { node = el('button', 'pf-social'); node.type = 'button'; }
@@ -195,9 +193,8 @@
         };
         node.addEventListener('click', copy);
       }
-      row.append(node);
+      box.append(node);
     });
-    box.append(row);
     return box;
   }
 
@@ -323,7 +320,7 @@
       st.append(s2);
     }
     const socBlock = socialsBlock(p);
-    if (socBlock) st.append(socBlock);
+    if (socBlock) { overview.append(socBlock); overview.classList.add('has-socials'); }
     overview.append(st);
     if (p.created_at) overview.append(el('p', 'pf-since', tr('since') + new Date(p.created_at).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ru-RU')));
 

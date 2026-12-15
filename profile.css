@@ -305,8 +305,32 @@ a.pf-record:hover { background: rgba(255, 255, 255, 0.03); border-color: var(--b
   .pf-record { padding: 12px 4px; }
 }
 
-.pf-socials { gap: 8px; }
-.pf-socials-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pf-pane-overview.has-socials {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 32px;
+  align-items: start;
+}
+.pf-pane-overview.has-socials > .pf-bio { grid-column: 1; }
+.pf-pane-overview.has-socials > .pf-stats,
+.pf-pane-overview.has-socials > .pf-since { grid-column: 1 / -1; }
+.pf-socials {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  max-width: 200px;
+}
+.pf-card { container-type: inline-size; }
+@container (max-width: 760px) {
+  .pf-pane-overview.has-socials { grid-template-columns: minmax(0, 1fr); }
+  .pf-pane-overview.has-socials > .pf-stats { order: 2; }
+  .pf-pane-overview.has-socials > .pf-since { order: 3; }
+  .pf-socials { grid-column: 1; grid-row: auto; order: 1; justify-content: flex-start; max-width: none; margin-top: 2px; }
+}
 .pf-social {
   position: relative;
   display: grid;
