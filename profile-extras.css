@@ -36,6 +36,7 @@
 .pfe-ach.soft-glow { box-shadow: 0 0 10px color-mix(in srgb, var(--pf) 16%, transparent); }
 .pfe-prog { color: #f0b45a !important; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pfe-ach-modal { display: flex; flex-direction: column; width: min(880px, calc(100vw - 32px)); max-height: 88vh; padding: 0; overflow: hidden; color: var(--text); background: rgba(18, 20, 25, 0.98); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); }
+.pfe-ach-modal:not([open]) { display: none; }
 .pfe-ach-grid.modal .pfe-ach { align-items: flex-start; }
 .pfe-ach-grid.modal .pfe-ach-txt b, .pfe-ach-grid.modal .pfe-ach-txt small { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
 .pfe-ach-modal::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(6px); }
