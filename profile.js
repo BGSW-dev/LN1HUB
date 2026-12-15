@@ -159,8 +159,8 @@
     if (!data) return null;
     const items = SOCIALS.map((s) => ({ s, v: parseSocial(s.id, data[s.id]) })).filter((x) => x.v);
     if (!items.length) return null;
-    const box = el('div', 'pf-socials');
-    box.append(el('span', 'pf-socials-title', tr('socials')));
+    const box = el('div', 'pf-stat pf-socials');
+    box.append(el('span', 'pf-stat-l', tr('socials')));
     const row = el('div', 'pf-socials-row');
     items.forEach(({ s, v }) => {
       let node;
@@ -322,10 +322,10 @@
       s2.append(el('span', 'pf-stat-l', 'speedrun.com' + (p.src_verified ? ' ✓' : '')), el('b', null, p.src_name), el('small', null, p.src_verified ? tr('verified') : tr('unverified')));
       st.append(s2);
     }
+    const socBlock = socialsBlock(p);
+    if (socBlock) st.append(socBlock);
     overview.append(st);
     if (p.created_at) overview.append(el('p', 'pf-since', tr('since') + new Date(p.created_at).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ru-RU')));
-    const socBlock = socialsBlock(p);
-    if (socBlock) { overview.append(socBlock); overview.classList.add('has-socials'); }
 
     const records = el('div', 'pf-pane-records'); records.hidden = d.show_records === false; records.append(el('h3', 'pf-section-title', tr('records')));
     const list = el('div', 'pf-records');
