@@ -431,7 +431,7 @@
 
   
   const grid = document.getElementById('lbn-grid');
-  let currentOpen = 'pc';
+  let currentOpen = null;
   let switching = false;
   function setOpen(which, animate = true) {
     if (which === currentOpen || switching) return;
@@ -458,7 +458,7 @@
     }, 170);
   }
   grid.querySelectorAll('.lbn-strip').forEach((b) => b.addEventListener('click', () => setOpen(b.dataset.open)));
-  setOpen('pc');
+  setOpen('pc', false);
   setTimeout(() => root.classList.add('lbn-ready'), 1500); 
 
   
