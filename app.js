@@ -42,7 +42,7 @@
     const desc = latest.excerpt ? getLangVal(latest.excerpt, l) : (typeof latest.desc === 'object' ? getLangVal(latest.desc, l) : latest.desc);
     const date = latest.published_at ? latest.published_at.split('-').reverse().join('.') : latest.date;
     container.innerHTML = `
-      <div class="news-img"${latest.image_url ? ` style="background-image:url('${esc(latest.image_url)}');background-size:cover;"` : ''}></div>
+      ${latest.image_url ? `<img class="news-img" src="${esc(latest.image_url)}" alt="">` : '<div class="news-img"></div>'}
       <div class="news-text">
         <h4>${esc(title)}</h4>
         <p>${esc(desc || '')}</p>
