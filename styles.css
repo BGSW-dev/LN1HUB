@@ -215,15 +215,15 @@ img, svg { display: block; }
 .hero-title { margin: 0; color: #e5e7eb; font-family: 'Oswald', sans-serif; font-size: clamp(3.5rem, 7.2vw, 7.4rem); font-weight: 500; line-height: 1; letter-spacing: -0.025em; text-transform: uppercase; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.8); }
 .hero-subtitle { margin-top: 14px; color: var(--accent); font-family: 'Oswald', sans-serif; font-size: clamp(1.1rem, 1.7vw, 1.55rem); font-weight: 400; letter-spacing: 0.28em; line-height: 1.3; text-transform: uppercase; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
-.hero-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 18px; margin-top: 36px; }
-.hero-plate { position: relative; display: block; min-height: 210px; overflow: hidden; color: var(--text); text-align: left; text-decoration: none; background: #14161b var(--plate-img) center 30% / cover no-repeat; border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-1); transition: transform var(--duration) var(--ease), border-color var(--duration), box-shadow var(--duration); }
+.hero-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 430px)); justify-content: center; gap: 20px; margin-top: 38px; }
+.hero-plate { position: relative; display: block; min-height: 265px; overflow: hidden; color: var(--text); text-align: left; text-decoration: none; background: #14161b var(--plate-img) var(--plate-pos, center) / cover no-repeat; border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-1); transition: transform var(--duration) var(--ease), border-color var(--duration), box-shadow var(--duration); }
 .hero-plate:hover { transform: translateY(-4px); border-color: var(--accent-line); box-shadow: var(--shadow-2), var(--glow); }
-.hero-plate-shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(12, 13, 16, 0.92) 0%, rgba(12, 13, 16, 0.65) 52%, rgba(12, 13, 16, 0.2) 100%); transition: opacity var(--duration); }
-.hero-plate:hover .hero-plate-shade { opacity: 0.85; }
-.hero-plate-body { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 210px; padding: 24px 26px; }
-.hero-plate-kicker { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-.hero-plate-title { margin-top: 6px; font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.1; text-transform: uppercase; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8); }
-.hero-plate-desc { margin-top: 6px; max-width: 26ch; font-size: 0.82rem; line-height: 1.4; color: #c6c9d1; }
+.hero-plate-shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(12, 13, 16, 0.92) 0%, rgba(12, 13, 16, 0.62) 52%, rgba(12, 13, 16, 0.15) 100%); transition: opacity var(--duration); }
+.hero-plate:hover .hero-plate-shade { opacity: 0.88; }
+.hero-plate-body { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 265px; padding: 28px 30px; }
+.hero-plate-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.hero-plate-title { margin-top: 6px; font-family: 'Oswald', sans-serif; font-size: 2.4rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.1; text-transform: uppercase; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8); }
+.hero-plate-desc { margin-top: 7px; max-width: 28ch; font-size: 0.88rem; line-height: 1.4; color: #c6c9d1; }
 .hero-plate-arrow { position: absolute; right: 20px; bottom: 20px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; color: var(--accent); background: rgba(14, 15, 18, 0.65); border: 1px solid var(--border-strong); border-radius: 50%; backdrop-filter: blur(6px); transition: color var(--duration-fast), background var(--duration-fast), transform var(--duration-fast); }
 .hero-plate-arrow svg { width: 17px; height: 17px; }
 .hero-plate:hover .hero-plate-arrow { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); transform: translateX(3px); }

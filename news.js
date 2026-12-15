@@ -95,8 +95,10 @@
   function openReader(p, isPreview = false) {
     const l = lang();
     const title = getLangVal(p.title, l);
-    const rawBody = typeof p.body === 'string' ? p.body : (getLangVal(p.body, l) || getLangVal(p.body, l === 'ru' ? 'en' : 'ru'));
-    const body = rawBody || getLangVal(p.excerpt, l);
+    const other = l === 'ru' ? 'en' : 'ru';
+    const rawBody = typeof p.body === 'string' ? p.body : (getLangVal(p.body, l) || getLangVal(p.body, other));
+    const rawExcerpt = typeof p.excerpt === 'string' ? p.excerpt : (getLangVal(p.excerpt, l) || getLangVal(p.excerpt, other));
+    const body = rawBody || rawExcerpt;
     const extras = Array.isArray(p.extra_images) ? p.extra_images : [];
     const links = Array.isArray(p.links) ? p.links : [];
     const linkedFile = filesList.find(f => f.id === p.file_id);

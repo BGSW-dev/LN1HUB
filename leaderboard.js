@@ -432,20 +432,30 @@
   
   const grid = document.getElementById('lbn-grid');
   let currentOpen = 'pc';
+  let switching = false;
   function setOpen(which, animate = true) {
-    grid.dataset.open = which;
+    if (which === currentOpen || switching) return;
+    const prevPanel = document.getElementById(currentOpen === 'pc' ? 'lbn-pc' : 'lbn-console');
     const activePanel = document.getElementById(which === 'pc' ? 'lbn-pc' : 'lbn-console');
-    document.getElementById('lbn-pc').classList.toggle('collapsed', which !== 'pc');
-    document.getElementById('lbn-console').classList.toggle('collapsed', which !== 'co');
-    if (animate && which !== currentOpen) {
+    currentOpen = which;
+    if (!animate) {
+      grid.dataset.open = which;
+      document.getElementById('lbn-pc').classList.toggle('collapsed', which !== 'pc');
+      document.getElementById('lbn-console').classList.toggle('collapsed', which !== 'co');
+      return;
+    }
+    switching = true;
+    prevPanel.classList.add('lbn-leaving');
+    setTimeout(() => {
+      grid.dataset.open = which;
+      document.getElementById('lbn-pc').classList.toggle('collapsed', which !== 'pc');
+      document.getElementById('lbn-console').classList.toggle('collapsed', which !== 'co');
+      prevPanel.classList.remove('lbn-leaving');
       animNext = true;
       if (which === 'pc') renderPC(); else renderConsole();
-      activePanel.classList.remove('lbn-enter');
-      void activePanel.offsetWidth;
       activePanel.classList.add('lbn-enter');
-      setTimeout(() => activePanel.classList.remove('lbn-enter'), 600);
-    }
-    currentOpen = which;
+      setTimeout(() => { activePanel.classList.remove('lbn-enter'); switching = false; }, 650);
+    }, 170);
   }
   grid.querySelectorAll('.lbn-strip').forEach((b) => b.addEventListener('click', () => setOpen(b.dataset.open)));
   setOpen('pc');
