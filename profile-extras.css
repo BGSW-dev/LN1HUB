@@ -34,7 +34,7 @@
 .pfe-ach.glow { box-shadow: 0 0 16px color-mix(in srgb, var(--pf) 28%, transparent), inset 0 0 10px color-mix(in srgb, var(--pf) 6%, transparent); border-color: color-mix(in srgb, var(--pf) 48%, transparent); }
 .pfe-ach.glow .pfe-ach-ico { color: #ffd700; background: rgba(255, 215, 0, 0.14); box-shadow: 0 0 10px rgba(255, 215, 0, 0.22); }
 .pfe-ach.soft-glow { box-shadow: 0 0 10px color-mix(in srgb, var(--pf) 16%, transparent); }
-.pfe-prog { color: #f0b45a !important; font-variant-numeric: tabular-nums; }
+.pfe-prog { color: #f0b45a !important; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pfe-ach-modal { width: min(860px, calc(100vw - 32px)); max-height: 86vh; padding: 0; color: var(--text); background: rgba(18, 20, 25, 0.98); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); }
 .pfe-ach-modal::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(6px); }
 .pfe-ach-modal-head { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--border); }
