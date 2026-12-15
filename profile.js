@@ -528,9 +528,22 @@
         const piePanel = el('div', 'pf-pie-panel');
         piePanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
         if (window.LNProfilePie) window.LNProfilePie.mount(piePanel, shown);
-        profileCharts = { key: chartsKey, histPanel, piePanel };
+        const duoPanel = el('div', 'pfe-duo');
+        const rankPanel = el('div', 'pfe-card');
+        rankPanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
+        const achPanel = el('div', 'pfe-card');
+        achPanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
+        duoPanel.append(rankPanel, achPanel);
+        const recentPanel = el('div', 'pfe-recent');
+        recentPanel.style.setProperty('--pf', hex(shown.accent || '#f2c230'));
+        if (window.LNProfileExtras) {
+          window.LNProfileExtras.renderRank(rankPanel, shown);
+          window.LNProfileExtras.renderAchievements(achPanel, shown);
+          window.LNProfileExtras.renderRecent(recentPanel, shown);
+        }
+        profileCharts = { key: chartsKey, histPanel, piePanel, duoPanel, recentPanel };
       }
-      left.append(profileCharts.histPanel, profileCharts.piePanel);
+      left.append(profileCharts.duoPanel, profileCharts.histPanel, profileCharts.piePanel, profileCharts.recentPanel);
     }
     wrap.append(left);
     if (canEdit && editing) wrap.append(editor());
