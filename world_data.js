@@ -1,5 +1,5 @@
 window.LB_META = {
-  "updated": "2026-12-14T13:14:19Z"
+  "updated": "2026-12-16T08:26:20Z"
 };
 window.WORLD_DATA = [
   {
@@ -5329,7 +5329,7 @@ window.WORLD_DATA = [
     "sid": "8qrd11oj"
   },
   {
-    "name": "Koin182",
+    "name": "Ssoup17",
     "points": 72.0,
     "avatar": null,
     "cats": {
