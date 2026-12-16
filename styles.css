@@ -133,10 +133,6 @@ img, svg { display: block; }
 .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255, 255, 255, 0.025); }
 .nav-links a.active::after, .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 .nav-links a svg { width: 15px; height: 15px; }
-.nav-links a:first-child { padding-left: 0; }
-.nav-links a:last-child { padding-right: 0; }
-.nav-links a:first-child::after { left: 0; }
-.nav-links a:last-child::after { right: 0; }
 .nav-links a.active svg { color: var(--accent); }
 .main-navbar svg { flex-shrink: 0; stroke-linecap: round; stroke-linejoin: round; }
 .nav-controls { display: flex; align-items: center; justify-content: flex-end; justify-self: end; gap: 9px; min-width: 0; }
