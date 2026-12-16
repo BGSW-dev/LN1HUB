@@ -175,7 +175,7 @@ Perform any other action or manipulation that is generally considered to be disa
           <div class="kb-rules-actions">
             <span class="kb-rules-status" id="kb-rules-status"></span>
             <button type="button" class="kb-rules-edit" id="kb-rules-edit" hidden>${esc(tr('edit'))}</button>
-            <button type="button" class="kb-rules-close" id="kb-rules-close" aria-label="${esc(tr('close'))}">×</button>
+            <button type="button" class="kb-rules-close" id="kb-rules-close" aria-label="${esc(tr('close'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
         </div>
         <div class="kb-rules-tabs" role="tablist">

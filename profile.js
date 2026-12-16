@@ -351,7 +351,7 @@
   function ensureModal() { if (modal) return modal; modal = document.createElement('dialog'); modal.className = 'pf-modal'; document.body.append(modal); modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); }); return modal; }
   function openPicker(type) {
     const m = ensureModal(); const shell = el('div', 'pf-modal-shell'); const head = el('div', 'pf-modal-head'); const title = el('h2', 'pf-modal-title');
-    const close = el('button', 'pf-modal-close', '×'); close.type = 'button'; close.setAttribute('aria-label', tr('close')); close.addEventListener('click', () => m.close());
+    const close = el('button', 'pf-modal-close'); close.type = 'button'; close.setAttribute('aria-label', tr('close')); close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'; close.addEventListener('click', () => m.close());
     head.append(title, close); const grid = el('div', 'pf-option-grid'); shell.append(head, grid); m.replaceChildren(shell);
     const add = (label, preview, selected, onSelect) => { const b = el('button', 'pf-option' + (selected ? ' selected' : '')); b.type = 'button'; b.append(preview, el('span', null, label)); b.addEventListener('click', () => { onSelect(); refreshEditorSelections(); m.close(); }); grid.append(b); };
     const ini = (draft.display_name || draft.username || '?').charAt(0).toUpperCase();

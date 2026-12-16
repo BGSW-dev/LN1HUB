@@ -247,7 +247,7 @@
       <div class="lbn-rules-shell">
         <div class="lbn-rules-head">
           <h2 id="lbn-rules-title">${esc(tr('lbn_rules_title'))}</h2>
-          <button class="lbn-rules-close" id="lbn-rules-close" type="button" aria-label="${esc(tr('modal_ok'))}">×</button>
+          <button class="lbn-rules-close" id="lbn-rules-close" type="button" aria-label="${esc(tr('modal_ok'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <div class="lbn-rules-body">
           <h3>${esc(txt.base)}</h3>
