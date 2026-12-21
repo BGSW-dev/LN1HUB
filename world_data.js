@@ -1,5 +1,5 @@
 window.LB_META = {
-  "updated": "2026-12-20T21:17:11Z"
+  "updated": "2026-12-21T04:47:22Z"
 };
 window.WORLD_DATA = [
   {
@@ -552,7 +552,7 @@ window.WORLD_DATA = [
   },
   {
     "name": "dosufura",
-    "points": 1857.0,
+    "points": 1890.0,
     "avatar": "https://www.speedrun.com/static/user/jmpov2ej/image?v=30da432",
     "cats": {
       "any": 460.0,
@@ -560,7 +560,7 @@ window.WORLD_DATA = [
       "restricted": 560.0,
       "rope": 5.0,
       "hundred": 450.0,
-      "il": 312.0
+      "il": 345.0
     },
     "det": {
       "any": [
@@ -618,12 +618,12 @@ window.WORLD_DATA = [
           "w": "https://www.speedrun.com/little_nightmares/runs/z5dgw0gm"
         },
         {
-          "p": 11,
-          "pts": 107.0,
+          "p": 7,
+          "pts": 140.0,
           "l": "The Guest Hall",
-          "t": 323,
-          "v": "https://www.twitch.tv/videos/1180232020",
-          "w": "https://www.speedrun.com/little_nightmares/runs/mk51woxm"
+          "t": 273.12,
+          "v": "https://youtu.be/Xg51FBrLUYs",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y6165nqm"
         },
         {
           "p": 15,
@@ -1006,11 +1006,11 @@ window.WORLD_DATA = [
   },
   {
     "name": "Crazydiamonde",
-    "points": 970.0,
+    "points": 960.0,
     "avatar": null,
     "cats": {
       "any": 350.0,
-      "il": 620.0
+      "il": 610.0
     },
     "det": {
       "any": [
@@ -1048,8 +1048,8 @@ window.WORLD_DATA = [
           "w": "https://www.speedrun.com/little_nightmares/runs/z05pl48m"
         },
         {
-          "p": 8,
-          "pts": 130.0,
+          "p": 9,
+          "pts": 120.0,
           "l": "The Guest Hall",
           "t": 289.04,
           "v": "https://www.twitch.tv/videos/645444892",
@@ -1449,61 +1449,6 @@ window.WORLD_DATA = [
     "sid": "j2121mo8"
   },
   {
-    "name": "VisionElf",
-    "points": 644.0,
-    "avatar": "https://www.speedrun.com/static/user/v81k2epj/image?v=e7b5731",
-    "cats": {
-      "any": 185.0,
-      "il": 459.0
-    },
-    "det": {
-      "any": [
-        {
-          "p": 63,
-          "pts": 185.0,
-          "t": 2394.64,
-          "v": "https://www.twitch.tv/videos/1000446734",
-          "w": "https://www.speedrun.com/little_nightmares/runs/y995ekny"
-        }
-      ],
-      "il": [
-        {
-          "p": 17,
-          "pts": 89.0,
-          "l": "The Prison",
-          "t": 523.21,
-          "v": "https://www.twitch.tv/videos/1017886972",
-          "w": "https://www.speedrun.com/little_nightmares/runs/mr118d4z"
-        },
-        {
-          "p": 7,
-          "pts": 140.0,
-          "l": "The Kitchen",
-          "t": 462.17,
-          "v": "https://youtu.be/AgWWpV3CHOs",
-          "w": "https://www.speedrun.com/little_nightmares/runs/y8drkqxz"
-        },
-        {
-          "p": 9,
-          "pts": 120.0,
-          "l": "The Guest Hall",
-          "t": 303.14,
-          "v": "https://youtu.be/6g1XTlsCcRw",
-          "w": "https://www.speedrun.com/little_nightmares/runs/zp13qlgz"
-        },
-        {
-          "p": 10,
-          "pts": 110.0,
-          "l": "The Lady's Quarters",
-          "t": 247.68,
-          "v": "https://youtu.be/IqIExieQQxY",
-          "w": "https://www.speedrun.com/little_nightmares/runs/y6drw7pm"
-        }
-      ]
-    },
-    "sid": "v81k2epj"
-  },
-  {
     "name": "Just_Ben",
     "points": 644.0,
     "avatar": null,
@@ -1549,6 +1494,61 @@ window.WORLD_DATA = [
       ]
     },
     "sid": "x722vzy8"
+  },
+  {
+    "name": "VisionElf",
+    "points": 634.0,
+    "avatar": "https://www.speedrun.com/static/user/v81k2epj/image?v=e7b5731",
+    "cats": {
+      "any": 185.0,
+      "il": 449.0
+    },
+    "det": {
+      "any": [
+        {
+          "p": 63,
+          "pts": 185.0,
+          "t": 2394.64,
+          "v": "https://www.twitch.tv/videos/1000446734",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y995ekny"
+        }
+      ],
+      "il": [
+        {
+          "p": 17,
+          "pts": 89.0,
+          "l": "The Prison",
+          "t": 523.21,
+          "v": "https://www.twitch.tv/videos/1017886972",
+          "w": "https://www.speedrun.com/little_nightmares/runs/mr118d4z"
+        },
+        {
+          "p": 7,
+          "pts": 140.0,
+          "l": "The Kitchen",
+          "t": 462.17,
+          "v": "https://youtu.be/AgWWpV3CHOs",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y8drkqxz"
+        },
+        {
+          "p": 10,
+          "pts": 110.0,
+          "l": "The Guest Hall",
+          "t": 303.14,
+          "v": "https://youtu.be/6g1XTlsCcRw",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zp13qlgz"
+        },
+        {
+          "p": 10,
+          "pts": 110.0,
+          "l": "The Lady's Quarters",
+          "t": 247.68,
+          "v": "https://youtu.be/IqIExieQQxY",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y6drw7pm"
+        }
+      ]
+    },
+    "sid": "v81k2epj"
   },
   {
     "name": "DozoKing",
@@ -2015,11 +2015,11 @@ window.WORLD_DATA = [
   },
   {
     "name": "kidtrouble999",
-    "points": 437.0,
+    "points": 434.0,
     "avatar": "https://www.speedrun.com/static/user/xz71plnj/image?v=3b57029",
     "cats": {
       "any": 140.0,
-      "il": 297.0
+      "il": 294.0
     },
     "det": {
       "any": [
@@ -2041,8 +2041,8 @@ window.WORLD_DATA = [
           "w": "https://www.speedrun.com/little_nightmares/runs/yjwe91nm"
         },
         {
-          "p": 10,
-          "pts": 110.0,
+          "p": 11,
+          "pts": 107.0,
           "l": "The Guest Hall",
           "t": 322,
           "v": "https://youtu.be/p_QeQ_k0g1g",
@@ -4439,27 +4439,6 @@ window.WORLD_DATA = [
     "sid": "8d461598"
   },
   {
-    "name": "ilymatys",
-    "points": 140.0,
-    "avatar": "https://www.speedrun.com/static/user/81q4y53j/image?v=68ebb7f",
-    "cats": {
-      "il": 140.0
-    },
-    "det": {
-      "il": [
-        {
-          "p": 7,
-          "pts": 140.0,
-          "l": "The Guest Hall",
-          "t": 288.19,
-          "v": "https://m.youtube.com/watch?v=ve078qkl8rU",
-          "w": "https://www.speedrun.com/little_nightmares/runs/zn00w17y"
-        }
-      ]
-    },
-    "sid": "81q4y53j"
-  },
-  {
     "name": "drivebyfruiting",
     "points": 136.5,
     "avatar": "https://www.speedrun.com/static/user/86rkk6w8/image?v=1c487f6",
@@ -4518,6 +4497,27 @@ window.WORLD_DATA = [
       ]
     },
     "sid": "jm0dq9n8"
+  },
+  {
+    "name": "ilymatys",
+    "points": 130.0,
+    "avatar": "https://www.speedrun.com/static/user/81q4y53j/image?v=68ebb7f",
+    "cats": {
+      "il": 130.0
+    },
+    "det": {
+      "il": [
+        {
+          "p": 8,
+          "pts": 130.0,
+          "l": "The Guest Hall",
+          "t": 288.19,
+          "v": "https://m.youtube.com/watch?v=ve078qkl8rU",
+          "w": "https://www.speedrun.com/little_nightmares/runs/zn00w17y"
+        }
+      ]
+    },
+    "sid": "81q4y53j"
   },
   {
     "name": "OceanaSky",
