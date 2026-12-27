@@ -1,5 +1,5 @@
 window.LB_META = {
-  "updated": "2026-12-27T04:58:22Z"
+  "updated": "2026-12-27T12:53:15Z"
 };
 window.WORLD_DATA = [
   {
