@@ -2138,5 +2138,25 @@ window.CONSOLE_DATA = [
       ]
     },
     "sid": "xykvm3n8"
+  },
+  {
+    "name": "evilbendy1",
+    "points": 4.9,
+    "avatar": "https://www.speedrun.com/static/user/j211mmn8/image?v=2c78e5a",
+    "cats": {
+      "rope": 4.9
+    },
+    "det": {
+      "rope": [
+        {
+          "p": 14,
+          "pts": 4.9,
+          "t": 366.79,
+          "v": "https://www.youtube.com/live/tU8euyjE1A4?is=ACIgZeIkBSUkcyZR",
+          "w": "https://www.speedrun.com/little_nightmares/runs/y4drwkky"
+        }
+      ]
+    },
+    "sid": "j211mmn8"
   }
 ];
