@@ -1,5 +1,5 @@
 window.LB_META = {
-  "updated": "2026-12-31T23:18:04Z"
+  "updated": "2027-01-01T05:58:26Z"
 };
 window.WORLD_DATA = [
   {
@@ -7925,9 +7925,9 @@ window.WORLD_DATA = [
     "sid": "864p5mwj"
   },
   {
-    "name": "ankZin",
+    "name": "Anakiin_",
     "points": 2.0,
-    "avatar": "https://www.speedrun.com/static/user/8qn30ro8/image?v=72bf42b",
+    "avatar": "https://www.speedrun.com/static/user/8qn30ro8/image?v=1cc2b77",
     "cats": {
       "any": 2.0
     },
